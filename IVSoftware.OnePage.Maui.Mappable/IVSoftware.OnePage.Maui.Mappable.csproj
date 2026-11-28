@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+
+		<UseMaui>true</UseMaui>
+		<MauiVersion>10.0.110</MauiVersion>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Enable XAML source generation for faster build times and improved performance.
+		     This generates C# code from XAML at compile time instead of runtime inflation.
+		     To disable, remove this line.
+		     For individual files, you can override by setting Inflator metadata:
+		       <MauiXaml Update="MyPage.xaml" Inflator="Default" /> (reverts to defaults: Runtime for Debug, XamlC for Release)
+		       <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+
+  <PropertyGroup>
+    <Title>IVSoftware.OnePage.Maui.Mappable</Title>
+    <PackageId>IVSoftware.OnePage.Maui.Mappable</PackageId>
+    <Description>.NET MAUI class library for OnePage mappable components. Initial beta package scaffold.</Description>
+    <PackageTags>onepage;maui;cross-platform;android;ios;maccatalyst;windows;mappable;prisma</PackageTags>
+    <RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Mappable.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Mappable.git</PackageProjectUrl>
+    <RootNamespace>IVSoftware.OnePage.Maui.Mappable</RootNamespace>
+
+    <BaseVersion>1.0.0</BaseVersion>
+    <VersionPrefix>$(BaseVersion)</VersionPrefix>
+    <VersionSuffix>beta.0</VersionSuffix>
+    <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Authors>Thomas C. Gregor</Authors>
+    <Owners>IVSoftware LLC</Owners>
+    <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReleaseNotes>Initial 1.0.0-beta.0 package scaffold for OnePage mappable components on .NET MAUI. No stable API guarantee.</PackageReleaseNotes>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="/" />
+    <None Remove="img\ivs-nuget-logo.8.png" />
+    <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="ivs-nuget-logo.8.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
+    <PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
+    <PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.1-beta" />
+    <PackageReference Include="IVSoftware.Portable.Threading" Version="2.0.0" />
+    <PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Platforms\Android\" />
+    <Folder Include="Platforms\iOS\" />
+    <Folder Include="Platforms\MacCatalyst\" />
+    <Folder Include="Platforms\Windows\" />
+  </ItemGroup>
+</Project>
