@@ -6,7 +6,7 @@ sibling Portable.Mappable source project. Keep the two checkouts in their curren
 sibling arrangement. The shared resolver is process-wide, so this assembly runs
 without parallelization.
 
-The bench also links the prototype's `AuthorityINPC` enum and declares the same
+The bench also links the prototype's `AuthorityINPC` enum and `AuthorityDictionary<T>` utility and declares the same
 installed AuthorityEpochProvider 1.0.3 used by the MAUI library's resolved graph.
 A verification-only `OPMappable` type alias keeps the preexisting baseline source
 and its assertions unchanged while exercising the renamed internal prototype.
@@ -30,8 +30,8 @@ maintained PreviewType hook during pair construction. Count has
 independent MAUI BindableProperty storage. An explicit contract property adapts the
 inherited MAUI Color property to numeric ARGB. Neither getter simply returns the
 portable peer's stored value. Component-specific notification overrides apply
-values and suppress the corresponding projected echo; the production PCI layer
-continues to own notification claiming and forwarding.
+values; the prototype's boundary-owned property epoch handles projected native
+callbacks and publishes PCI once. The fixture has no projection echo guard.
 
 `Nemesis_TwoWayPropertyTests` captures explicit state and ordered notification
 snapshots across portable Count/color assignments, native Count/color assignments,
@@ -40,8 +40,8 @@ It asserts actual native color channels and translucent alpha, five native prope
 events, five events at each PCI endpoint, exact sender/argument identity, one shared
 owner/XOP, and retained application BindingContext.
 
-The existing baseline class and production implementations are unchanged by this
-increment. The bench appears in the developer-facing Mappable solution. Open
+The existing baseline assertions and notification snapshots remain unchanged.
+The bench appears in the developer-facing Mappable solution. Open
 `verification/PCI.slnf` to build only this verification project and its portable
 dependency; the MAUI library/demo projects are intentionally excluded from that
 filter and its test count.
@@ -149,3 +149,33 @@ reassigns that same owner. This rerun did not change attachment behavior or test
 Evidence: `TestResults/pci-native-projection-fix.trx` and
 `TestResults/pci-native-projection-fix.log`. This is handler-free managed MAUI
 verification; no application deployment or launch was performed.
+
+## November 29 boundary authority and idempotent attachment
+
+The approved prototype now acquires per-property authority at the portable-event,
+native-event, and local CallerMemberName entry boundaries, before virtual value
+projection. The existing AuthorityDictionary retains one provider per property;
+each epoch retains the initiating sender/arguments plus native and PCI publication
+flags. A projected native callback records delivery in the same epoch without
+starting another virtual projection. The shared pipeline supplies the native
+notification only if projection has not already supplied it, and marks PCI
+publication before invoking its synchronous subscribers. The two PCI marker types
+are unchanged. Different properties retain independent epochs.
+
+Portable attachment now installs one named subscription and treats retaining the
+same owner as idempotent. The fixture's own projection guard was removed so its
+unchanged assertions exercise boundary suppression in the prototype itself.
+No baseline assertions, expected traces, dependency versions or sources changed.
+
+ASTRALIS, November 29: the filtered Debug solution build passed with zero warnings
+and errors. The direct executable passed all eight cases, zero failed or skipped:
+five baseline cases plus the two-property round trip and both dependent-property
+directions. This includes same-peer reaffirmation, one native event and one PCI
+event per endpoint for Count and BackgroundColor, synchronous dependent delivery,
+exact forwarded origins/senders/argument identity, silent equal-value assignments,
+and retained application BindingContext/XOP.
+
+Evidence: `TestResults/pci-boundary-authority.trx` and
+`TestResults/pci-boundary-authority.log`. The included verification project and
+portable dependency are the build scope; application targets are excluded by the
+solution filter. Native Android/iOS handlers and application RTS were not exercised.

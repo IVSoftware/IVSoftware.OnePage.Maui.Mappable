@@ -16,6 +16,7 @@
     <ProjectReference Include="../../../IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable.csproj" />
     <Compile Include="../../IVSoftware.OnePage.Maui.Mappable/OPTMappableView.cs" Link="OPTMappableView.cs" />
     <Compile Include="../../IVSoftware.OnePage.Maui.Mappable/Enums/AuthorityINPC.cs" Link="AuthorityINPC.cs" />
+    <Compile Include="../../IVSoftware.OnePage.Maui.Mappable/Util/AuthorityDictionary.cs" Link="AuthorityDictionary.cs" />
     <Using Include="IVSoftware.OnePage.Maui.OPTMappableView" Alias="OPMappable" />
     <Using Include="Microsoft.Maui.Controls" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
