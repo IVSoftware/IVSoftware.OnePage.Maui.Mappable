@@ -20,7 +20,7 @@ public sealed class Nemesis_TwoWayPropertyTests
     [TestMethod]
     public void CountAndBackgroundColorRoundTripThroughThePortableContract()
     {
-        var impl = new OnePageTestPCIImpl();
+        var impl = OnePageTestPCI.CreatePortablePair();
         Assert.IsInstanceOfType<OnePageTestPCI>(impl.PlatformContext);
         var native = (OnePageTestPCI)impl.PlatformContext;
         IOnePageTestPCI portable = impl;

@@ -14,12 +14,36 @@ namespace IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis;
 /// - Only the adapter converts numeric ARGB to MAUI Color; the portable contract remains independent.
 /// - The inherited MAUI notification remains observable while mapped projection echoes stop here.
 /// </remarks>
-public sealed class OnePageTestPCI : OPMappable, IOnePageTestPCI
+internal sealed class OnePageTestPCI : OPMappable, IOnePageTestPCI
 {
     /// <summary>
     /// Retains the specialized portable instance supplied by the existing resolver.
     /// </summary>
     public OnePageTestPCI(IOnePagePortableContext portable) : base(portable) { }
+
+    /// <summary>
+    /// Selects the internal native fixture through the maintained application preview seam.
+    /// </summary>
+    internal static OnePageTestPCIImpl CreatePortablePair()
+    {
+        Framework.PreviewType += localPreview;
+        try
+        {
+            return new OnePageTestPCIImpl();
+        }
+        finally
+        {
+            Framework.PreviewType -= localPreview;
+        }
+
+        void localPreview(object? sender, PreviewTypeEventArgs e)
+        {
+            if (e.BestImpl == typeof(OnePageTestPCIImpl))
+            {
+                e.BestUI = typeof(OnePageTestPCI);
+            }
+        }
+    }
 
     /// <summary>
     /// Stores count independently in the native MAUI property system.

@@ -190,25 +190,27 @@ namespace IVSoftware.OnePage.Maui
 
                     using (authority.RequestAuthority(AuthorityINPC.New))
                     {
-                        switch (authority.Authority)
-                        {
-                            case AuthorityINPC.Native:
-                                break;
-                            case AuthorityINPC.New:
-                                base.OnPropertyChanged(eUnk.PropertyName);
-                                break;
-                            default:
-                                this.ThrowHard<NotSupportedException>(
-                                    $"The {authority.Authority.ToFullKey()} case is not supported.");
-                                break;
-                        }
-
                         switch (eUnk)
                         {
                             case PortablePropertyChangedEventArgs e:
+                                // Native value projection supplies its own MAUI notification.
                                 PropertyChanged?.Invoke(sender, e);
                                 break;
                             default:
+                                switch (authority.Authority)
+                                {
+                                    case AuthorityINPC.Native:
+                                        // The native event has already been raised.
+                                        break;
+                                    case AuthorityINPC.New:
+                                        base.OnPropertyChanged(eUnk.PropertyName);
+                                        break;
+                                    default:
+                                        this.ThrowHard<NotSupportedException>(
+                                            $"The {authority.Authority.ToFullKey()} case is not supported.");
+                                        break;
+                                }
+
                                 PropertyChanged?.Invoke(
                                     sender, new PlatformPropertyChangedEventArgs(this, eUnk));
                                 break;
