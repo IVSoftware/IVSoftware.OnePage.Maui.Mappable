@@ -1,4 +1,5 @@
 ﻿using IVSoftware.OnePage.Maui.Mappable.Enums;
+using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable;
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.OnePage.Portable.Policies;
@@ -228,26 +229,6 @@ namespace IVSoftware.OnePage.Maui
         /// </remarks>
         public new event PropertyChangedEventHandler? PropertyChanged;
 
-        class AuthorityDictionary : Dictionary<string, AuthorityEpochProvider<AuthorityINPC>>
-        {
-            public new AuthorityEpochProvider<AuthorityINPC> this[string key]
-            {
-                get
-                {
-                    if (!TryGetValue(key, out var authority))
-                    {
-                        authority = new AuthorityEpochProvider<AuthorityINPC>();
-                        base[key] = authority;
-                    }
-                    return authority;
-                }
-                set
-                {
-                    base[key] = value;
-                }
-            }
-        }
-
-        AuthorityDictionary Authority { get; } = new();
+        AuthorityDictionary<AuthorityINPC> Authority { get; } = new();
     }
 }
