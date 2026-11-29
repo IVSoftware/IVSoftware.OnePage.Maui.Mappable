@@ -6,7 +6,8 @@ sibling Portable.Mappable source project. Keep the two checkouts in their curren
 sibling arrangement. The shared resolver is process-wide, so this assembly runs
 without parallelization.
 
-The bench also links the prototype's `AuthorityINPC` enum and `AuthorityDictionary<T>` utility and declares the same
+The bench also links `IMauiPropertyChangedInterop`, `MauiPropertyChangedInterop`,
+`PropertyChangeNotification`, the `AuthorityINPC` enum and `AuthorityDictionary<T>` utility, and declares the same
 installed AuthorityEpochProvider 1.0.3 used by the MAUI library's resolved graph.
 A verification-only `OPMappable` type alias keeps the preexisting baseline source
 and its assertions unchanged while exercising the renamed internal prototype.
@@ -30,8 +31,8 @@ maintained PreviewType hook during pair construction. Count has
 independent MAUI BindableProperty storage. An explicit contract property adapts the
 inherited MAUI Color property to numeric ARGB. Neither getter simply returns the
 portable peer's stored value. Component-specific notification overrides apply
-values; the prototype's boundary-owned property epoch handles projected native
-callbacks and publishes PCI once. The fixture has no projection echo guard.
+values; the composed implementer's boundary-owned property epoch handles projected
+native callbacks and publishes PCI once. The fixture has no projection echo guard.
 
 `Nemesis_TwoWayPropertyTests` captures explicit state and ordered notification
 snapshots across portable Count/color assignments, native Count/color assignments,
@@ -222,3 +223,59 @@ Evidence: `TestResults/pci-participation-precheck.trx`,
 `TestResults/pci-participation-precheck.log`, and
 `TestResults/pci-participation-precheck-assertions.txt`.
 Native Android/iOS handlers and application RTS remain unverified.
+
+## November 29 composed implementer and platform snippet
+
+`OPTMappableView` now retains one lazily created `MauiPropertyChangedInterop`.
+The implementer owns reciprocal attachment, the single native/portable input
+subscriptions, origin claims, per-property authority, participation pre-checks,
+and publication flags. The control implements `IMauiPropertyChangedInterop`
+(which includes the platform-context contract) and supplies two callbacks:
+its protected native raiser and its virtual `(sender, e)` projection method.
+Its explicit PublishPropertyChanged implementation only invokes its PCI event
+with the prepared sender/arguments. Component-specific overrides still project
+values and call base; the projection override point and native inheritance remain.
+
+The CallerMemberName entry still creates raw BCL arguments. NativePublished and
+PciPublished remain independent facts; the dictionary and winning Authority still
+govern the routes. Same-peer reaffirmation installs no additional subscription.
+All three test-source SHA256 hashes are unchanged. No portable production source,
+assertion, snapshot, dependency version, or package source was changed.
+
+The direct executable passed eight cases, zero failures/skips, including both
+Count-handler-to-BackgroundColor directions and same-peer reaffirmation.
+Evidence: `TestResults/pci-composed-interop.trx`, its `.log`, and
+`TestResults/pci-composed-interop-assertions.txt`.
+
+`../../Snippets/opplatform.snippet` contains the complete Visual Studio snippet.
+Expand `opplatform`, set `name` and the native `base` (ContentView by default;
+Button is selectable), and provide the corresponding concrete `NameImpl` with
+an IOnePagePlatformContext constructor. The alternate constructor accepts an
+existing IOnePagePortableContext for portable-first construction. Keep one helper
+per control; no authority or subscription code belongs in each generated lateral.
+Specialized value projection belongs in the retained virtual overload.
+
+The exact expansion compiled as ContentView with a compile-only portable peer in
+an external artifact directory; no Button fixture was added. The preview used the
+same 50 installed packages as this bench, restored with the empty-source config.
+The serial preview build succeeded with one transitive MSTEST0001 warning on
+the compile-only assembly. The focused PCI build and suite succeeded; no warning
+policy or assertions were weakened.
+Native Android/iOS handlers and application RTS remain unverified.
+
+### Author's PCI factory getter
+
+The author replaced the separate CreateInterop method with the `PCI` factory
+getter and nullable `_pci` backing field. Its first access constructs the helper
+inline with the native raiser and virtual projection callbacks. The prototype
+was tested as supplied; no source edit to that getter was required.
+`opplatform.snippet` now uses the same getter and routes all calls through `PCI`.
+The expanded snippet compiled successfully as ContentView, with the same single
+transitive MSTest analyzer warning on the compile-only preview assembly.
+
+Direct executable: eight passed, zero failed/skipped; both dependent-property
+directions and same-peer reaffirmation remain green. The three assertion-source
+hashes are unchanged. Evidence: `TestResults/pci-factory-getter.trx`, its `.log`,
+and `TestResults/pci-factory-getter-assertions.txt`. The Button exercise remains
+pending. The external ivsoftware-21.snippet catalog was not modified because its
+sandbox write approval was declined; the updated standalone snippet is ready here.

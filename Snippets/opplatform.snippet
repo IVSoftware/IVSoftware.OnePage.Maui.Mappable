@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+    <CodeSnippet Format="1.0.0">
+        <Header>
+            <Title>Canonical OnePage Platform Lateral</Title>
+            <Author>IVSoftware,LLC</Author>
+            <Shortcut>opplatform</Shortcut>
+            <Description>Composed MAUI PCI. Choose a native base and supply the matching NameImpl portable peer.</Description>
+        </Header>
+        <Snippet>
+            <Declarations>
+                <Literal>
+                    <ID>name</ID>
+                    <ToolTip>Name of the lateral class; its portable peer is NameImpl.</ToolTip>
+                    <Default>Name</Default>
+                </Literal>
+                <Literal>
+                    <ID>base</ID>
+                    <ToolTip>Native MAUI base class, such as ContentView or Button.</ToolTip>
+                    <Default>ContentView</Default>
+                </Literal>
+            </Declarations>
+            <Code Language="CSharp"><![CDATA[using IVSoftware.OnePage.Maui;
+using IVSoftware.OnePage.Maui.Mappable.Util;
+using IVSoftware.OnePage.Portable;
+using IVSoftware.Portable.Xml.Linq;
+using Microsoft.Maui.Controls;
+using System;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
+
+/// <summary>
+/// Presents a portable OnePage peer through the chosen native MAUI control.
+/// </summary>
+public partial class $name$ : $base$, IMauiPropertyChangedInterop
+{
+    /// <summary>
+    /// Creates the portable peer around this platform endpoint.
+    /// </summary>
+    public $name$()
+    {
+        PCI.Attach(new $name$Impl(this));
+    }
+
+    /// <summary>
+    /// Retains the supplied portable peer without creating another owner.
+    /// </summary>
+    public $name$(IOnePagePortableContext portable)
+    {
+        PCI.Attach(portable);
+    }
+
+    /// <summary>
+    /// Factory getter for PCI.
+    /// </summary>
+    private MauiPropertyChangedInterop PCI
+    {
+        get
+        {
+            if (_pci is null)
+            {
+                _pci = new(this, propertyName => base.OnPropertyChanged(propertyName), OnPropertyChanged);
+            }
+            return _pci;
+        }
+    }
+    MauiPropertyChangedInterop? _pci = null;
+
+    /// <summary>
+    /// Exposes the single portable behavior and model owner.
+    /// </summary>
+    public IOnePagePortableContext PortableContext => PCI.PortableContext;
+
+    /// <summary>
+    /// Delegates identity assignment to the portable owner.
+    /// </summary>
+    public Enum OnePageId { get => PortableContext.OnePageId; set => PortableContext.OnePageId = value; }
+
+    /// <summary>
+    /// Exposes the portable owner's canonical model node.
+    /// </summary>
+    public XElement XOP => PortableContext.XOP;
+
+    /// <summary>
+    /// Delegates model admission to the portable owner.
+    /// </summary>
+    public XElement PXOP { get => PortableContext.PXOP; set => PortableContext.PXOP = value; }
+
+    /// <summary>
+    /// Exposes the portable owner's lookup scope.
+    /// </summary>
+    public DualKeyLookup? DKL => PortableContext.DKL;
+
+    /// <summary>
+    /// Identifies this control as the platform endpoint.
+    /// </summary>
+    public IOnePagePlatformContext PlatformContext => this;
+
+    IOnePagePortableContext IOnePagePlatformContext.PortableContext
+    {
+        get => PortableContext;
+        set => PCI.Attach(value);
+    }
+
+    /// <summary>
+    /// Enters a raw local notification through the composed PCI boundary.
+    /// </summary>
+    protected new virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
+        PCI.OnPropertyChanged(propertyName);
+
+    /// <summary>
+    /// Projects component-specific values in overrides, then completes PCI through base.
+    /// </summary>
+    protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs e) =>
+        PCI.OnPropertyChanged(sender, e);
+
+    /// <summary>
+    /// Publishes PCI independently of the inherited native notification event.
+    /// </summary>
+    public new event PropertyChangedEventHandler? PropertyChanged;
+
+    void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification) =>
+        PropertyChanged?.Invoke(notification.Sender, notification.Args);
+
+    $end$
+}
+]]></Code>
+        </Snippet>
+    </CodeSnippet>
+</CodeSnippets>
