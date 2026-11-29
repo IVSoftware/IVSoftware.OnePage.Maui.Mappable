@@ -1,16 +1,22 @@
 # Prisma PCI adapter checks
 
-Gabriel's focused MSTest bench compiles the current internal `OPTMappableView.cs` unchanged
-against MAUI Controls 10.0.110's platform-neutral .NET 10 target and references the
-sibling Portable.Mappable source project. Keep the two checkouts in their current
-sibling arrangement. The shared resolver is process-wide, so this assembly runs
-without parallelization.
+Gabriel's focused MSTest bench owns `Fixtures/OPTMappableView.cs` and
+`Fixtures/OPTMappableButton.cs`, exercising the composed PCI implementer against
+MAUI Controls 10.0.110's platform-neutral .NET 10 target. The production
+`OPTMappableView.cs` retains only the maintainer's `opmaui` snippet pointer.
+The bench references the sibling Portable.Mappable source project; keep the two
+checkouts in their current sibling arrangement. The shared resolver is process-wide,
+so this assembly runs without parallelization.
 
-The bench also links `IMauiPropertyChangedInterop`, `MauiPropertyChangedInterop`,
-`PropertyChangeNotification`, the `AuthorityINPC` enum and `AuthorityDictionary<T>` utility, and declares the same
-installed AuthorityEpochProvider 1.0.3 used by the MAUI library's resolved graph.
-A verification-only `OPMappable` type alias keeps the preexisting baseline source
-and its assertions unchanged while exercising the renamed internal prototype.
+The bench links the production `IMauiPropertyChangedInterop`,
+`MauiPropertyChangedInterop`, `PropertyChangeNotification`, `AuthorityINPC`, and
+`AuthorityDictionary<T>` sources, and declares the same installed
+AuthorityEpochProvider 1.0.3 used by the MAUI library's resolved graph.
+A verification-only `OPMappable` alias selects the test-owned ContentView fixture.
+The production OPMappableImpl is abstract; the verification-only `OPMappableImpl`
+alias selects `Nemesis_TestMappableImpl`, a concrete subclass that delegates both
+constructors to that production base without adding state or notification behavior.
+These aliases preserve the existing test sources and their assertions unchanged.
 
 The original five checks cover both construction directions, one retained owner/XOP,
 unclaimed CallerMemberName arguments, real native MAUI property notifications,
@@ -279,3 +285,69 @@ hashes are unchanged. Evidence: `TestResults/pci-factory-getter.trx`, its `.log`
 and `TestResults/pci-factory-getter-assertions.txt`. The Button exercise remains
 pending. The external ivsoftware-21.snippet catalog was not modified because its
 sandbox write approval was declined; the updated standalone snippet is ready here.
+
+## November 29 OPTMappableButton PCI coverage
+
+`Nemesis_OnePageTestPCIButton` inherits the actual snippet-created
+`OPTMappableButton`, retains the existing portable test contract/implementation,
+and supplies independent MAUI BindableProperty Count storage plus numeric ARGB
+adaptation of Button's native BackgroundColor. Its override applies portable values
+and calls the inherited completion path; no fixture echo guard is added.
+
+Four new cases exercise the Button while all eight existing cases remain unchanged:
+
+- Both construction entry points retain one reciprocal owner/XOP; platform-first
+  construction bypasses discovery, and portable-first discovery selects the Button.
+- The two-way round trip retains the existing expected state/ordered event snapshots,
+  native color/alpha assertions, five native events, five PCI events per endpoint,
+  exact sender/argument identity, silent equal values, and application BindingContext.
+  Reaffirming both laterals before the sequence must not duplicate subscriptions.
+- Two dependent-property rows start Count from opposite endpoints. The platform PCI
+  Count handler changes color through the other endpoint before Count returns.
+  Every native/PCI Count and BackgroundColor event is counted. Each property must
+  produce exactly one native notification and one PCI notification per endpoint,
+  with synchronous color delivery, preserved origin and sender/argument identity,
+  matching values and silent equal assignments.
+
+The three added source files are discovered by the existing PCI.Tests project in
+`verification/PCI.slnf`; no dependency, project wiring or implementation change was
+needed. All five preexisting C# test/fixture files retain their pre-increment SHA256
+hashes, including every assertion and expected snapshot.
+
+Filtered Debug build passed with zero warnings/errors after correcting a new test's
+peer reaffirmation to use the existing explicit portable-context setter. The first
+build emitted the two existing portable resolver nullable warnings; warning policy
+was unchanged. Direct executable: 12 passed, zero failed/skipped (five unchanged
+baseline cases and seven Nemesis cases, four of them new Button cases).
+Evidence: `TestResults/pci-button.trx`, `TestResults/pci-button.log`, and
+`TestResults/pci-button-assertions.txt`.
+
+This proves handler-free managed MAUI Button interop. Android/iOS native handlers,
+UI binding/rendering and application deployment/startup were not exercised.
+
+## November 29 test-owned platform fixtures and abstract portable base
+
+The ContentView and Button platform laterals now live in `Fixtures/` within this
+MSTest project. The ContentView source was recovered from this Prisma repository's
+current HEAD, and the Button uses the same canonical snippet implementation already
+exercised by the suite. Both retain the PCI factory getter and virtual projection
+overload. The old link to the production placeholder was removed; SDK default
+Compile inclusion picks up the local fixture files.
+
+`Nemesis_TestMappableImpl` supplies the concrete portable test peer required now
+that production OPMappableImpl is abstract. The test-project alias handles existing
+direct construction and portable fixture inheritance without editing the eight
+existing C# test/fixture files. Both constructors simply use the production base.
+The production abstract implementation and snippet-pointer file retain their exact
+pre-increment hashes. No production source or dependency was changed.
+
+Filtered Debug build succeeded with two existing nullable warnings in the portable
+resolver. The direct executable passed all twelve cases, zero failures/skips,
+including both ContentView/Button property directions, same-peer reaffirmation,
+bilateral construction, and both Count-handler-to-BackgroundColor directions for
+each control. Native/PCI counts, origins, sender/argument identity, expected state
+and ordered notification snapshots remain unchanged.
+
+Evidence: `TestResults/pci-test-owned-fixtures.trx`, its `.log`, and
+`TestResults/pci-test-owned-fixtures-assertions.txt`. This remains handler-free
+managed MAUI verification; native Android/iOS UI and application RTS were not run.
