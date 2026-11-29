@@ -159,9 +159,11 @@ namespace IVSoftware.OnePage.Maui
 
         private void OnBaseClassPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            using (Authority.RequestAuthority(AuthorityINPC.Native))
+            var authority = Authority[e.PropertyName ?? string.Empty];
+
+            using (authority.RequestAuthority(AuthorityINPC.Native))
             {
-                switch (Authority.Authority)
+                switch (authority.Authority)
                 {
                     case AuthorityINPC.Native:
                         OnPropertyChanged(sender, e);
@@ -169,41 +171,50 @@ namespace IVSoftware.OnePage.Maui
                     case AuthorityINPC.New:
                         break;
                     default:
-                        this.ThrowHard<NotSupportedException>($"The {Authority.Authority.ToFullKey()} case is not supported.");
+                        this.ThrowHard<NotSupportedException>(
+                            $"The {authority.Authority.ToFullKey()} case is not supported.");
                         break;
                 }
             }
         }
 
-        /// <summary>
-        /// Claims native changes, preserves portable changes, and stops returning platform markers.
-        /// </summary>
         protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs eUnk)
         {
-            using (Authority.RequestAuthority(AuthorityINPC.New))
+            switch (eUnk)
             {
-                switch (Authority.Authority)
-                {
-                    case AuthorityINPC.Native:
-                        break;
-                    case AuthorityINPC.New:
-                        base.OnPropertyChanged(eUnk.PropertyName);
-                        break;
-                    default:
-                        this.ThrowHard<NotSupportedException>($"The {Authority.Authority.ToFullKey()} case is not supported.");
-                        break;
-                }
-                switch (eUnk)
-                {
-                    case PlatformPropertyChangedEventArgs:
-                        break;
-                    case PortablePropertyChangedEventArgs e:
-                        PropertyChanged?.Invoke(sender, e);
-                        break;
-                    default:
-                        PropertyChanged?.Invoke(sender, new PlatformPropertyChangedEventArgs(this, eUnk));
-                        break;
-                }
+                case PlatformPropertyChangedEventArgs:
+                    // This notification has completed its round trip.
+                    break;
+                default:
+                    var authority = Authority[eUnk.PropertyName ?? string.Empty];
+
+                    using (authority.RequestAuthority(AuthorityINPC.New))
+                    {
+                        switch (authority.Authority)
+                        {
+                            case AuthorityINPC.Native:
+                                break;
+                            case AuthorityINPC.New:
+                                base.OnPropertyChanged(eUnk.PropertyName);
+                                break;
+                            default:
+                                this.ThrowHard<NotSupportedException>(
+                                    $"The {authority.Authority.ToFullKey()} case is not supported.");
+                                break;
+                        }
+
+                        switch (eUnk)
+                        {
+                            case PortablePropertyChangedEventArgs e:
+                                PropertyChanged?.Invoke(sender, e);
+                                break;
+                            default:
+                                PropertyChanged?.Invoke(
+                                    sender, new PlatformPropertyChangedEventArgs(this, eUnk));
+                                break;
+                        }
+                    }
+                    break;
             }
         }
 
@@ -215,6 +226,26 @@ namespace IVSoftware.OnePage.Maui
         /// </remarks>
         public new event PropertyChangedEventHandler? PropertyChanged;
 
-        AuthorityEpochProvider Authority { get; } = new AuthorityEpochProvider<AuthorityINPC>();
+        class AuthorityDictionary : Dictionary<string, AuthorityEpochProvider<AuthorityINPC>>
+        {
+            public new AuthorityEpochProvider<AuthorityINPC> this[string key]
+            {
+                get
+                {
+                    if (!TryGetValue(key, out var authority))
+                    {
+                        authority = new AuthorityEpochProvider<AuthorityINPC>();
+                        base[key] = authority;
+                    }
+                    return authority;
+                }
+                set
+                {
+                    base[key] = value;
+                }
+            }
+        }
+
+        AuthorityDictionary Authority { get; } = new();
     }
 }
