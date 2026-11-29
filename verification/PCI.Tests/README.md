@@ -179,3 +179,26 @@ Evidence: `TestResults/pci-boundary-authority.trx` and
 `TestResults/pci-boundary-authority.log`. The included verification project and
 portable dependency are the build scope; application targets are excluded by the
 solution filter. Native Android/iOS handlers and application RTS were not exercised.
+
+## November 29 explicit winning-authority arbitration
+
+The prototype now reads `authority.Authority` inside each checked-out scope to
+govern dispatch and publication. A Native winner admits the native route to
+projection and PCI processing; a New participant joins without starting that
+projection again. A New winner admits the local/portable route; a native callback
+records actual native delivery without taking over projection. Only the New
+winner can request a missing native publication in the shared pipeline. The Native
+winner already has native delivery and proceeds directly to PCI publication.
+
+`IsZero()` initializes epoch payload only. It no longer selects the forwarding
+route. `ProjectionStarted` prevents repeated projection by same-authority nested
+participants; the native and PCI publication flags remain separate delivery facts.
+Same-peer attachment remains idempotent. All existing assertions, snapshots,
+fixtures, dependencies and package sources were preserved in this increment.
+
+ASTRALIS, November 29: filtered Debug build passed with zero warnings/errors;
+the direct executable passed all eight cases, zero failures/skips, including
+both Count-handler-to-BackgroundColor directions and same-peer reaffirmation.
+Evidence: `TestResults/pci-winning-authority.trx` and
+`TestResults/pci-winning-authority.log`. This remains handler-free managed MAUI
+verification; application RTS and native Android/iOS handlers were not exercised.

@@ -187,20 +187,44 @@ namespace IVSoftware.OnePage.Maui
         private void DispatchPropertyChanged(object? sender, PropertyChangedEventArgs e, AuthorityINPC origin)
         {
             var authority = Authority[e.PropertyName ?? string.Empty];
-            bool first = authority.IsZero();
+            bool initializeContext = authority.IsZero();
 
             using (authority.RequestAuthority(origin))
             {
-                var notification = GetNotification(authority, first, sender, e);
+                var notification = GetNotification(authority, initializeContext, sender, e);
                 if (origin == AuthorityINPC.Native)
                 {
                     notification.NativePublished = true;
                 }
 
-                if (first)
+                switch (authority.Authority)
                 {
-                    // Nested native callbacks record delivery without starting another projection.
-                    OnPropertyChanged(sender, e);
+                    case AuthorityINPC.Native:
+                        if (origin == AuthorityINPC.Native)
+                        {
+                            localProject();
+                        }
+                        break;
+                    case AuthorityINPC.New:
+                        if (origin == AuthorityINPC.New)
+                        {
+                            localProject();
+                        }
+                        break;
+                    default:
+                        this.ThrowHard<NotSupportedException>(
+                            $"The {authority.Authority.ToFullKey()} case is not supported.");
+                        break;
+                }
+
+                void localProject()
+                {
+                    // Matching the winning authority does not make a nested request the first entrant.
+                    if (!notification.ProjectionStarted)
+                    {
+                        notification.ProjectionStarted = true;
+                        OnPropertyChanged(notification.Sender, notification.Args);
+                    }
                 }
             }
         }
@@ -217,31 +241,32 @@ namespace IVSoftware.OnePage.Maui
                     break;
                 default:
                     var authority = Authority[eUnk.PropertyName ?? string.Empty];
-                    bool first = authority.IsZero();
+                    bool initializeContext = authority.IsZero();
 
                     using (authority.RequestAuthority(AuthorityINPC.New))
                     {
-                        var notification = GetNotification(authority, first, sender, eUnk);
-                        if (!notification.NativePublished)
+                        var notification = GetNotification(authority, initializeContext, sender, eUnk);
+                        // Also admit direct calls to this overload as an already-started projection.
+                        notification.ProjectionStarted = true;
+                        switch (authority.Authority)
                         {
-                            // Set before invoking subscribers because native callbacks are synchronous.
-                            notification.NativePublished = true;
-                            base.OnPropertyChanged(notification.Args.PropertyName);
-                        }
-
-                        if (!notification.PciPublished)
-                        {
-                            notification.PciPublished = true;
-                            switch (notification.Args)
-                            {
-                                case PortablePropertyChangedEventArgs e:
-                                    PropertyChanged?.Invoke(notification.Sender, e);
-                                    break;
-                                default:
-                                    PropertyChanged?.Invoke(notification.Sender,
-                                        new PlatformPropertyChangedEventArgs(this, notification.Args));
-                                    break;
-                            }
+                            case AuthorityINPC.Native:
+                                // The winning native entry already raised MAUI's event.
+                                PublishPropertyChanged(notification);
+                                break;
+                            case AuthorityINPC.New:
+                                if (!notification.NativePublished)
+                                {
+                                    // Record admission before synchronous native subscribers can reenter.
+                                    notification.NativePublished = true;
+                                    base.OnPropertyChanged(notification.Args.PropertyName);
+                                }
+                                PublishPropertyChanged(notification);
+                                break;
+                            default:
+                                this.ThrowHard<NotSupportedException>(
+                                    $"The {authority.Authority.ToFullKey()} case is not supported.");
+                                break;
                         }
                     }
                     break;
@@ -256,13 +281,34 @@ namespace IVSoftware.OnePage.Maui
         /// </remarks>
         public new event PropertyChangedEventHandler? PropertyChanged;
 
+        /// <summary>
+        /// Publishes once after the winning authority has qualified the notification path.
+        /// </summary>
+        private void PublishPropertyChanged(PropertyChangeNotification notification)
+        {
+            if (!notification.PciPublished)
+            {
+                notification.PciPublished = true;
+                switch (notification.Args)
+                {
+                    case PortablePropertyChangedEventArgs e:
+                        PropertyChanged?.Invoke(notification.Sender, e);
+                        break;
+                    default:
+                        PropertyChanged?.Invoke(notification.Sender,
+                            new PlatformPropertyChangedEventArgs(this, notification.Args));
+                        break;
+                }
+            }
+        }
+
         private const string NotificationContextKey = nameof(OPTMappableView) + ".Notification";
 
         private static PropertyChangeNotification GetNotification(
-            AuthorityEpochProvider<AuthorityINPC> authority, bool first,
+            AuthorityEpochProvider<AuthorityINPC> authority, bool initializeContext,
             object? sender, PropertyChangedEventArgs args)
         {
-            if (first)
+            if (initializeContext)
             {
                 authority[NotificationContextKey] = new PropertyChangeNotification(sender, args);
             }
@@ -293,6 +339,11 @@ namespace IVSoftware.OnePage.Maui
             /// Preserves the initiating arguments for PCI publication.
             /// </summary>
             public PropertyChangedEventArgs Args { get; }
+
+            /// <summary>
+            /// Prevents another winning-side participant from starting the same projection again.
+            /// </summary>
+            public bool ProjectionStarted { get; set; }
 
             /// <summary>
             /// Records native delivery or admission before invoking synchronous native subscribers.
