@@ -188,6 +188,8 @@ namespace IVSoftware.OnePage.Maui
         {
             var authority = Authority[e.PropertyName ?? string.Empty];
             bool initializeContext = authority.IsZero();
+            // Read before checkout: this request must not count itself as a previous visit.
+            bool alreadyParticipating = authority.HasRequestedAuthority(origin);
 
             using (authority.RequestAuthority(origin))
             {
@@ -200,31 +202,21 @@ namespace IVSoftware.OnePage.Maui
                 switch (authority.Authority)
                 {
                     case AuthorityINPC.Native:
-                        if (origin == AuthorityINPC.Native)
+                        if (origin == AuthorityINPC.Native && !alreadyParticipating)
                         {
-                            localProject();
+                            OnPropertyChanged(notification.Sender, notification.Args);
                         }
                         break;
                     case AuthorityINPC.New:
-                        if (origin == AuthorityINPC.New)
+                        if (origin == AuthorityINPC.New && !alreadyParticipating)
                         {
-                            localProject();
+                            OnPropertyChanged(notification.Sender, notification.Args);
                         }
                         break;
                     default:
                         this.ThrowHard<NotSupportedException>(
                             $"The {authority.Authority.ToFullKey()} case is not supported.");
                         break;
-                }
-
-                void localProject()
-                {
-                    // Matching the winning authority does not make a nested request the first entrant.
-                    if (!notification.ProjectionStarted)
-                    {
-                        notification.ProjectionStarted = true;
-                        OnPropertyChanged(notification.Sender, notification.Args);
-                    }
                 }
             }
         }
@@ -246,8 +238,6 @@ namespace IVSoftware.OnePage.Maui
                     using (authority.RequestAuthority(AuthorityINPC.New))
                     {
                         var notification = GetNotification(authority, initializeContext, sender, eUnk);
-                        // Also admit direct calls to this overload as an already-started projection.
-                        notification.ProjectionStarted = true;
                         switch (authority.Authority)
                         {
                             case AuthorityINPC.Native:
@@ -339,11 +329,6 @@ namespace IVSoftware.OnePage.Maui
             /// Preserves the initiating arguments for PCI publication.
             /// </summary>
             public PropertyChangedEventArgs Args { get; }
-
-            /// <summary>
-            /// Prevents another winning-side participant from starting the same projection again.
-            /// </summary>
-            public bool ProjectionStarted { get; set; }
 
             /// <summary>
             /// Records native delivery or admission before invoking synchronous native subscribers.

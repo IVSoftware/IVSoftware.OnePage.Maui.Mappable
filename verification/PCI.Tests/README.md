@@ -202,3 +202,23 @@ both Count-handler-to-BackgroundColor directions and same-peer reaffirmation.
 Evidence: `TestResults/pci-winning-authority.trx` and
 `TestResults/pci-winning-authority.log`. This remains handler-free managed MAUI
 verification; application RTS and native Android/iOS handlers were not exercised.
+
+## November 29 participation pre-check
+
+`DispatchPropertyChanged` now calls `HasRequestedAuthority(origin)` before checking
+out the incoming token. The winning `Authority` still qualifies the Native/New
+route; an already-active participant does not begin another virtual projection.
+The initiating synchronous scope retains its token through projection and subscriber
+execution. This replaces `ProjectionStarted`; that flag and its assignments were
+removed. NativePublished and PciPublished remain separate delivery facts, since
+active participation is not a record of completed publication. IsZero remains
+limited to epoch-context initialization.
+
+Filtered Debug build: zero warnings/errors. Direct executable: eight passed,
+zero failed/skipped, including both Count-to-BackgroundColor directions and
+same-peer reaffirmation. All three test source files retained their pre-change
+SHA256 hashes, preserving the assertions and expected snapshots byte-for-byte.
+Evidence: `TestResults/pci-participation-precheck.trx`,
+`TestResults/pci-participation-precheck.log`, and
+`TestResults/pci-participation-precheck-assertions.txt`.
+Native Android/iOS handlers and application RTS remain unverified.
