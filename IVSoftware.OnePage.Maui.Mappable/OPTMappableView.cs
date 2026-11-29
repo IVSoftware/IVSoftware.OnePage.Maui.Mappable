@@ -1,8 +1,11 @@
-﻿using IVSoftware.OnePage.Portable;
+﻿using IVSoftware.OnePage.Maui.Mappable.Enums;
+using IVSoftware.OnePage.Portable;
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.OnePage.Portable.Policies;
 using IVSoftware.Portable.Common.Exceptions;
+using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
@@ -12,7 +15,10 @@ namespace IVSoftware.OnePage.Maui
     /// <summary>
     /// Presents one portable mappable owner without occupying the application's BindingContext.
     /// </summary>
-    public class OPMappable
+    /// <remarks>
+    /// Internal prototype only
+    /// </remarks>
+    internal class OPTMappableView
         : ContentView
         , IOnePageMappable
         , IOnePagePlatformContext
@@ -20,18 +26,23 @@ namespace IVSoftware.OnePage.Maui
         /// <summary>
         /// Creates the portable peer around this existing platform endpoint.
         /// </summary>
-        public OPMappable()
+        public OPTMappableView()
         {
-            base.PropertyChanged += OnPropertyChanged;
+            // Subscribe to native INPC. Forward to (sender e) version.
+            base.PropertyChanged += OnBaseClassPropertyChanged;
+
+            // We know this type at compile time.
             ((IOnePagePlatformContext)this).PortableContext = new OPMappableImpl(this);
         }
 
         /// <summary>
         /// Retains and attaches the supplied portable peer without creating another owner.
         /// </summary>
-        public OPMappable(IOnePagePortableContext opimpl)
+        public OPTMappableView(IOnePagePortableContext opimpl)
         {
-            base.PropertyChanged += OnPropertyChanged;
+            // Subscribe to native INPC. Forward to (sender e) version.
+            base.PropertyChanged += OnBaseClassPropertyChanged;
+
             if (opimpl is not null)
             {
                 ((IOnePagePlatformContext)this).PortableContext = opimpl;
@@ -48,11 +59,40 @@ namespace IVSoftware.OnePage.Maui
         /// <summary>
         /// Retains the portable owner of identity and model admission.
         /// </summary>
-        public IOnePageMappable PortableContext
-        { 
-            get;
-            private set;
-        } = null!;
+        public IOnePagePortableContext PortableContext
+        {
+            get => _portableContext;
+            private set
+            {
+                if(value is IOnePagePortableContext valid)
+                {
+                    _portableContext = valid;
+                }
+                else
+                {
+                    // Throw pattern is non-terminal if handled.
+                    this.ThrowHard<InvalidCastException>($"PortableContext must be {nameof(IOnePagePortableContext)}");
+                    // We warned you
+                    _portableContext = new OPMappableImpl();
+                }
+                _portableContext.PropertyChanged += (sender, eUnk) =>
+                {
+                    switch (eUnk)
+                    {
+                        case PortablePropertyChangedEventArgs e:
+                            OnPropertyChanged(sender, e);
+                            break;
+                        case PlatformPropertyChangedEventArgs:
+                            // Circularity stops here
+                            break;
+                        default:
+                            OnPropertyChanged(sender, new PortablePropertyChangedEventArgs(this, eUnk));
+                            break;
+                    }
+                };
+            }
+        }
+        private IOnePagePortableContext _portableContext = null!;
 
         /// <summary>
         /// Delegates declared identity assignment to the portable owner.
@@ -114,27 +154,49 @@ namespace IVSoftware.OnePage.Maui
             }
         }
 
-        /// <summary>
-        /// Raises raw BCL arguments for the platform pipeline to claim.
-        /// </summary>
-        protected new virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
-            OnPropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        private void OnBaseClassPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.Native))
+            {
+                switch (AuthorityProviderINPC.Authority)
+                {
+                    case AuthorityINPC.Native:
+                        break;
+                    case AuthorityINPC.New:
+                        break;
+                    default:
+                        this.ThrowHard<NotSupportedException>($"The {AuthorityProviderINPC.Authority.ToFullKey()} case is not supported.");
+                        break;
+                }
+            }
+        }
 
         /// <summary>
         /// Claims native changes, preserves portable changes, and stops returning platform markers.
         /// </summary>
         protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs eUnk)
         {
-            switch (eUnk)
+            using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
             {
-                case PlatformPropertyChangedEventArgs:
-                    break;
-                case PortablePropertyChangedEventArgs e:
-                    PropertyChanged?.Invoke(sender, e);
-                    break;
-                default:
-                    PropertyChanged?.Invoke(sender, new PlatformPropertyChangedEventArgs(this, eUnk));
-                    break;
+                switch (eUnk)
+                {
+                    case PlatformPropertyChangedEventArgs:
+                        break;
+                    case PortablePropertyChangedEventArgs e:
+                        using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
+                        {
+                            base.OnPropertyChanged(eUnk.PropertyName);
+                        }
+                        PropertyChanged?.Invoke(sender, e);
+                        break;
+                    default:
+                        using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
+                        {
+                            base.OnPropertyChanged(eUnk.PropertyName);
+                        }
+                        PropertyChanged?.Invoke(sender, new PlatformPropertyChangedEventArgs(this, eUnk));
+                        break;
+                }
             }
         }
 
@@ -146,7 +208,6 @@ namespace IVSoftware.OnePage.Maui
         /// </remarks>
         public new event PropertyChangedEventHandler? PropertyChanged;
 
-        void IOnePagePlatformContext.OnPortablePropertyChanged(object? sender, PortablePropertyChangedEventArgs e) =>
-            OnPropertyChanged(sender, e);
+        AuthorityEpochProvider AuthorityProviderINPC { get; } = new AuthorityEpochProvider<AuthorityINPC>();
     }
 }
