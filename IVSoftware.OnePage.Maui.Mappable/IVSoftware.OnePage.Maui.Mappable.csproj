@@ -51,7 +51,7 @@
     <Authors>Thomas C. Gregor</Authors>
     <Owners>IVSoftware LLC</Owners>
     <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile>ReadMe.md</PackageReadmeFile>
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
@@ -65,7 +65,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\README.md" Pack="true" PackagePath="/" />
+    <None Remove="ReadMe.md;snippets/opmaui.snippet" />
+    <None Include="ReadMe.md" Pack="true" PackagePath="/" />
+    <None Include="snippets/opmaui.snippet" Pack="true" PackagePath="snippets/" />
     <None Remove="img\ivs-nuget-logo.8.png" />
     <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="ivs-nuget-logo.8.png" />
   </ItemGroup>
