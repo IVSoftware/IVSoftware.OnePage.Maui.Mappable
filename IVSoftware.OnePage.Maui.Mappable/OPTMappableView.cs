@@ -121,9 +121,12 @@ namespace IVSoftware.OnePage.Maui
 
         IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext.PortableContext;
 
+        /// <summary>
+        /// Exposes explicit public setter.
+        /// </summary>
         IOnePagePortableContext IOnePagePlatformContext.PortableContext
         {
-            get => (IOnePagePortableContext)PortableContext;
+            get => PortableContext;
             set
             {
                 if (value is not null)
@@ -156,16 +159,17 @@ namespace IVSoftware.OnePage.Maui
 
         private void OnBaseClassPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.Native))
+            using (Authority.RequestAuthority(AuthorityINPC.Native))
             {
-                switch (AuthorityProviderINPC.Authority)
+                switch (Authority.Authority)
                 {
                     case AuthorityINPC.Native:
+                        OnPropertyChanged(sender, e);
                         break;
                     case AuthorityINPC.New:
                         break;
                     default:
-                        this.ThrowHard<NotSupportedException>($"The {AuthorityProviderINPC.Authority.ToFullKey()} case is not supported.");
+                        this.ThrowHard<NotSupportedException>($"The {Authority.Authority.ToFullKey()} case is not supported.");
                         break;
                 }
             }
@@ -176,24 +180,27 @@ namespace IVSoftware.OnePage.Maui
         /// </summary>
         protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs eUnk)
         {
-            using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
+            using (Authority.RequestAuthority(AuthorityINPC.New))
             {
+                switch (Authority.Authority)
+                {
+                    case AuthorityINPC.Native:
+                        break;
+                    case AuthorityINPC.New:
+                        base.OnPropertyChanged(eUnk.PropertyName);
+                        break;
+                    default:
+                        this.ThrowHard<NotSupportedException>($"The {Authority.Authority.ToFullKey()} case is not supported.");
+                        break;
+                }
                 switch (eUnk)
                 {
                     case PlatformPropertyChangedEventArgs:
                         break;
                     case PortablePropertyChangedEventArgs e:
-                        using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
-                        {
-                            base.OnPropertyChanged(eUnk.PropertyName);
-                        }
                         PropertyChanged?.Invoke(sender, e);
                         break;
                     default:
-                        using (AuthorityProviderINPC.RequestAuthority(AuthorityINPC.New))
-                        {
-                            base.OnPropertyChanged(eUnk.PropertyName);
-                        }
                         PropertyChanged?.Invoke(sender, new PlatformPropertyChangedEventArgs(this, eUnk));
                         break;
                 }
@@ -208,6 +215,6 @@ namespace IVSoftware.OnePage.Maui
         /// </remarks>
         public new event PropertyChangedEventHandler? PropertyChanged;
 
-        AuthorityEpochProvider AuthorityProviderINPC { get; } = new AuthorityEpochProvider<AuthorityINPC>();
+        AuthorityEpochProvider Authority { get; } = new AuthorityEpochProvider<AuthorityINPC>();
     }
 }
