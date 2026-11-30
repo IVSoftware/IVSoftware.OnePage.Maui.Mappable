@@ -44,7 +44,7 @@ public sealed class MauiPropertyChangedInterop
     private IOnePagePortableContext? _portableContext;
 
     /// <summary>
-    /// Establishes the reciprocal pair once and treats the same owner as an idempotent attachment.
+    /// Wires the reciprocal pair without publishing the host's PortableContext change.
     /// </summary>
     public void Attach(IOnePagePortableContext portable)
     {
@@ -63,10 +63,6 @@ public sealed class MauiPropertyChangedInterop
                 if (!ReferenceEquals(portable.PlatformContext, _host))
                 {
                     portable.PlatformContext = _host;
-                }
-                if (changed)
-                {
-                    OnPropertyChanged(nameof(PortableContext));
                 }
             }
             else
