@@ -5,7 +5,7 @@ using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using System.Reflection;
 
-namespace IVSoftware.OnePage.Maui.Mappable
+namespace IVSoftware.OnePage.Maui
 {
     public enum HandleMauiNativePropertyResult
     {
