@@ -1,4 +1,5 @@
-﻿using IVSoftware.OnePage.Portable.PCI;
+﻿using IVSoftware.OnePage.Portable;
+using IVSoftware.OnePage.Portable.PCI;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
@@ -17,11 +18,11 @@ namespace IVSoftware.OnePage.Maui.Mappable
         public static void HandleMauiNativePropertyChange(
             this BindableObject @this,
             string? propertyName,
-            PCIAuthorityDictionary? authorities,
             ref PCIOfflineQueue? nativeQueue,
             Action<string?> publishNative,
             PropertyChangedEventHandler publishPlatform)
         {
+            var authorities = (@this as IOnePagePortableContext)?.PCIAuthorities;
             if (authorities is null)
             {
                 (nativeQueue ??= new PCIOfflineQueue()).Enqueue(propertyName);
