@@ -29,9 +29,9 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
-using IVSoftware.OnePage.Maui;
+using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable;
+using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Xml.Linq;
 using Microsoft.Maui.Controls;
 
@@ -86,3 +86,19 @@ peer. The pair shares one portable owner and one model node.
 For component-specific values, override the `(sender, e)` method, apply the values,
 and call `base.OnPropertyChanged(sender, e)`. PCI coordinates the notifications;
 your component supplies the value projection.
+
+
+## OnePage XAML namespace
+
+Use the same declaration for OnePage Mappable and Clickables:
+
+```xml
+xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
+```
+
+MAUI PCI helpers live in `IVSoftware.OnePage.Maui.Mappable`; the capability name
+stays singular. This assembly registers its own namespaces and the referenced
+Portable Mappable namespaces through `XmlnsDefinition`. Portable libraries remain
+independent of MAUI. The URI, including its trailing slash, stays stable across
+package versions. Each package contributes its own registrations without creating
+a dependency on every other OnePage package.

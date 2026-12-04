@@ -1,11 +1,11 @@
-﻿using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using System.Reflection;
 
-namespace IVSoftware.OnePage.Maui
+namespace IVSoftware.OnePage.Maui.Mappable
 {
     public enum HandleMauiNativePropertyResult
     {

@@ -1,8 +1,8 @@
 using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable;
+using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Attributes;
 
-namespace IVSoftware.OnePage.Maui;
+namespace IVSoftware.OnePage.Maui.Mappable;
 
 /// <summary>
 /// Supplies the control-owned publication seam for composed MAUI property-change interop.

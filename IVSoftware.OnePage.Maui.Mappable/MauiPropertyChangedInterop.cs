@@ -1,15 +1,15 @@
 using IVSoftware.OnePage.Maui.Mappable.Enums;
 using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.Events;
-using IVSoftware.OnePage.Portable.Policies;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Policies;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace IVSoftware.OnePage.Maui;
+namespace IVSoftware.OnePage.Maui.Mappable;
 
 /// <summary>
 /// Coordinates one MAUI control's portable attachment and synchronous PCI notification epochs.
