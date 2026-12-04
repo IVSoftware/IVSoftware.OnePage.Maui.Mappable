@@ -1,10 +1,62 @@
 ﻿using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.Portable.Common.Exceptions;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using System.ComponentModel;
 using System.Reflection;
 
 namespace IVSoftware.OnePage.Maui.Mappable
 {
     public static partial class Extensions
     {
+        /// <summary>
+        /// Routes a native MAUI notification through the portable peer's shared authority.
+        /// </summary>
+        /// <remarks>
+        /// The control owns its pending notifications and replays them after peer attachment.
+        /// </remarks>
+        public static void HandleMauiNativePropertyChange(
+            this BindableObject @this,
+            string? propertyName,
+            PCIAuthorityDictionary? authorities,
+            ref PCIOfflineQueue? nativeQueue,
+            Action<string?> publishNative,
+            PropertyChangedEventHandler publishPlatform)
+        {
+            if (authorities is null)
+            {
+                (nativeQueue ??= new PCIOfflineQueue()).Enqueue(propertyName);
+                publishNative(propertyName);
+                return;
+            }
+
+            propertyName ??= string.Empty;
+            var auth = authorities[propertyName];
+            var provenance = @this.IsTwoWayBindingSlotAhead(propertyName)
+                ? Provenance.Bindable
+                : Provenance.Native;
+            using (auth.RequestAuthority(provenance))
+            {
+                switch (auth.Authority)
+                {
+                    case Provenance.Bindable:
+                        @this.UpdateTwoWayBinding(auth.Authority, propertyName);
+                        break;
+                    case Provenance.Native:
+                        if (!auth.HasRequestedAuthority(Provenance.Platform))
+                        {
+                            publishPlatform(@this, new PropertyChangedEventArgs(propertyName));
+                        }
+                        break;
+                    case Provenance.Portable:
+                    case Provenance.Platform:
+                        break;
+                    default:
+                        @this.ThrowHard<NotSupportedException>($"The {auth.Authority.ToFullKey()} case is not supported.");
+                        break;
+                }
+            }
+        }
+
         /// <summary>
         /// Detects a native notification whose two-way bindable slot has a new value.
         /// </summary>
