@@ -7,6 +7,11 @@ using System.Reflection;
 
 namespace IVSoftware.OnePage.Maui.Mappable
 {
+    public enum HandleMauiNativePropertyResult
+    {
+        Offline,
+        TwoWay,
+    }
     public static partial class Extensions
     {
         /// <summary>
@@ -15,46 +20,50 @@ namespace IVSoftware.OnePage.Maui.Mappable
         /// <remarks>
         /// The control owns its pending notifications and replays them after peer attachment.
         /// </remarks>
-        public static void HandleMauiNativePropertyChange(
+        public static HandleMauiNativePropertyResult HandleMauiNativePropertyChange(
             this BindableObject @this,
             string? propertyName,
-            ref PCIOfflineQueue? nativeQueue,
             Action<string?> publishNative,
             PropertyChangedEventHandler publishPlatform)
         {
-            var authorities = (@this as IOnePagePortableContext)?.PCIAuthorities;
-            if (authorities is null)
-            {
-                (nativeQueue ??= new PCIOfflineQueue()).Enqueue(propertyName);
-                publishNative(propertyName);
-                return;
-            }
-
             propertyName ??= string.Empty;
-            var auth = authorities[propertyName];
-            var provenance = @this.IsTwoWayBindingSlotAhead(propertyName)
-                ? Provenance.Bindable
-                : Provenance.Native;
-            using (auth.RequestAuthority(provenance))
+            var auth =
+                ((@this as IOnePagePlatformContext)
+                ?.PortableContext   // MAUI Component bootstrap initializations before Portable context exists.
+                ?.PCIAuthorities)
+                ?[propertyName];
+            if (auth is null)
             {
-                switch (auth.Authority)
+                publishNative(propertyName);
+                return  HandleMauiNativePropertyResult.Offline;
+            }
+            else
+            {
+                var provenance = @this.IsTwoWayBindingSlotAhead(propertyName)
+                    ? Provenance.Bindable
+                    : Provenance.Native;
+                using (auth.RequestAuthority(provenance))
                 {
-                    case Provenance.Bindable:
-                        @this.UpdateTwoWayBinding(auth.Authority, propertyName);
-                        break;
-                    case Provenance.Native:
-                        if (!auth.HasRequestedAuthority(Provenance.Platform))
-                        {
-                            publishPlatform(@this, new PropertyChangedEventArgs(propertyName));
-                        }
-                        break;
-                    case Provenance.Portable:
-                    case Provenance.Platform:
-                        break;
-                    default:
-                        @this.ThrowHard<NotSupportedException>($"The {auth.Authority.ToFullKey()} case is not supported.");
-                        break;
+                    switch (auth.Authority)
+                    {
+                        case Provenance.Bindable:
+                            @this.UpdateTwoWayBinding(auth.Authority, propertyName);
+                            break;
+                        case Provenance.Native:
+                            if (!auth.HasRequestedAuthority(Provenance.Platform))
+                            {
+                                publishPlatform(@this, new PropertyChangedEventArgs(propertyName));
+                            }
+                            break;
+                        case Provenance.Portable:
+                        case Provenance.Platform:
+                            break;
+                        default:
+                            @this.ThrowHard<NotSupportedException>($"The {auth.Authority.ToFullKey()} case is not supported.");
+                            break;
+                    }
                 }
+                return HandleMauiNativePropertyResult.TwoWay;
             }
         }
 
