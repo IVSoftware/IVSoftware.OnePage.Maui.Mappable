@@ -47,7 +47,10 @@ namespace IVSoftware.OnePage.Maui.Mappable
                     switch (auth.Authority)
                     {
                         case Provenance.Bindable:
-                            @this.UpdateTwoWayBinding(auth.Authority, propertyName);
+                            if (!@this.UpdateTwoWayBinding(auth.Authority, propertyName))
+                            {
+                                publishNative(propertyName);
+                            }
                             break;
                         case Provenance.Native:
                             if (!auth.HasRequestedAuthority(Provenance.Platform))
@@ -73,7 +76,6 @@ namespace IVSoftware.OnePage.Maui.Mappable
         public static bool IsTwoWayBindingSlotAhead(this BindableObject @this, string? propertyName)
         {
             return FindBindingProperties(@this, propertyName) is { } binding &&
-                binding.Slot.DefaultBindingMode == BindingMode.TwoWay &&
                 !binding.Slot.IsReadOnly &&
                 !Equals(binding.Clr.GetValue(@this), @this.GetValue(binding.Slot));
         }
