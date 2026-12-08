@@ -116,7 +116,7 @@ public sealed class BindingSlotTests
 
         public PortablePeer Portable { get; }
 
-        public InheritedNativeBinding[] InheritedNativeBindings => [];
+        public event EventHandler? PlatformComponentCreated;
 
         IOnePagePortableContext IOnePagePlatformContext.PortableContext
         {
