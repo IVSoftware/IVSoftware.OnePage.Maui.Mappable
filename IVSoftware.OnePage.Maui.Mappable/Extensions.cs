@@ -160,14 +160,53 @@ namespace IVSoftware.OnePage.Maui.Mappable
                 foreach (var property in contract.GetProperties())
                 {
                     if (property.Name != propertyName ||
-                        property.GetCustomAttribute<OnePageTypeExchangeAbstractionAttribute>() is not { } declaration ||
-                        property is not { CanRead: true, CanWrite: true } ||
-                        // Renamed properties need notification-name translation as a separate increment.
-                        (declaration.Portable is { } portableName && portableName != propertyName) ||
-                        (declaration.HasNativeBinding && FindBindingProperties(target, propertyName) is null) ||
-                        peer.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance)
-                            is not { GetMethod.IsPublic: true, SetMethod.IsPublic: true } portableProperty ||
-                        property.PropertyType != portableProperty.PropertyType)
+                        property is not { CanRead: true, CanWrite: true })
+                    {
+                        continue;
+                    }
+
+                    // Match any closed form of the generic TEA attribute.
+                    var declaration = property.GetCustomAttributes(inherit: false)
+                        .SingleOrDefault(attribute =>
+                            attribute.GetType() is { IsGenericType: true } attributeType &&
+                            attributeType.GetGenericTypeDefinition() ==
+                                typeof(OnePageTypeExchangeAbstractionAttribute<>));
+
+                    if (declaration is null)
+                    {
+                        continue;
+                    }
+
+                    var declarationType = declaration.GetType();
+                    var portableContract = declarationType.GetGenericArguments()[0];
+                    var portableName = (string)declarationType
+                        .GetProperty(nameof(OnePageTypeExchangeAbstractionAttribute<object>.PropertyName))!
+                        .GetValue(declaration)!;
+                    var hasNativeBinding = (bool)declarationType
+                        .GetProperty(nameof(OnePageTypeExchangeAbstractionAttribute<object>.HasNativeBinding))!
+                        .GetValue(declaration)!;
+
+                    if (!portableContract.IsInstanceOfType(peer) ||
+                        // Renamed properties still require notification-name translation.
+                        portableName != propertyName ||
+                        (hasNativeBinding && FindBindingProperties(target, propertyName) is null))
+                    {
+                        continue;
+                    }
+
+                    // Resolve through the declared contract, including inherited interfaces.
+                    var portableProperty = new[] { portableContract }
+                        .Concat(portableContract.GetInterfaces())
+                        .SelectMany(type =>
+                            type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                        .FirstOrDefault(candidate =>
+                            candidate.Name == portableName &&
+                            candidate.GetIndexParameters().Length == 0 &&
+                            candidate.GetMethod?.IsPublic == true &&
+                            candidate.SetMethod?.IsPublic == true &&
+                            candidate.PropertyType == property.PropertyType);
+
+                    if (portableProperty is null)
                     {
                         continue;
                     }
