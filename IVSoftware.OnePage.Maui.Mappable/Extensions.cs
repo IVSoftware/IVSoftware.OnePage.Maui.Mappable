@@ -89,6 +89,7 @@ namespace IVSoftware.OnePage.Maui.Mappable
         /// <returns>True if a value was copied.</returns>
         public static bool UpdateTwoWayBinding(this BindableObject @this, Provenance auth, string? propertyName)
         {
+
             if (auth is not (Provenance.Bindable or Provenance.Portable) ||
                 FindBindingProperties(@this, propertyName) is not { } binding)
             {
