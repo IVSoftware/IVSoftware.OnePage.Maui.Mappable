@@ -27,7 +27,7 @@ public enum OPSynchronizationBlankId { Create, }
         /// <summary>
         /// Retains the supplied platform peer without discovering another.
         /// </summary>		
-        [Agent(AgentGuidance.ExplicitApproval)]
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
         public OPSynchronizationBlankImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
@@ -45,7 +45,7 @@ public enum OPSynchronizationBlankId { Create, }
         /// <summary>
         /// Exposes the platform peer through the shared component contract.
         /// </summary>		
-        [Agent(AgentGuidance.ExplicitApproval)]
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
         public new IOnePageSynchronizationBlank? PlatformContext
         {
             get => (IOnePageSynchronizationBlank?)base.PlatformContext;
@@ -54,7 +54,7 @@ public enum OPSynchronizationBlankId { Create, }
         /// <summary>
         /// Keeps component-specific reactions within the shared property authority epoch.
         /// </summary>		
-        [Agent(AgentGuidance.ExplicitApproval)]
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
         protected override void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             var auth = PCIAuthorities[e.PropertyName ?? string.Empty];

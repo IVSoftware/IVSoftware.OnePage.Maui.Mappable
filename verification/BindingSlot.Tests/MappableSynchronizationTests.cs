@@ -165,7 +165,7 @@ public sealed class MappableSynchronizationTests
         bar.Clear();
         Assert.AreEqual(source.InputText, bar.SearchEntry.Text);
         bar.ItemsSource = null;
-        await source;
+        // Clear changed state synchronously; it did not request another query to await.
     }
 
     // The generated parent supplies construction, identity, and the ordinary PCI override.
