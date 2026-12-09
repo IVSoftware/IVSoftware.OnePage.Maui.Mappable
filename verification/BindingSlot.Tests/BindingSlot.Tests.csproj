@@ -16,6 +16,7 @@
     <Compile Include="../../IVSoftware.OnePage.Maui.Mappable/Extensions.cs" Link="Production/Extensions.cs" />
     <Compile Include="../../../IVSoftware.OnePage.Maui.Views/IVSoftware.OnePage.Maui.Views/Interface.cs" Link="Production/StatusBarTEA.cs" />
     <ProjectReference Include="../../../IVSoftware.OnePage.Portable.Views/IVSoftware.OnePage.Portable.Views/IVSoftware.OnePage.Portable.Views.csproj" />
+    <ProjectReference Include="../../../IVSoftware.OnePage.Portable.NavSearchBar/IVSoftware.OnePage.Portable.NavSearchBar/IVSoftware.OnePage.Portable.NavSearchBar.csproj" />
     <Using Include="Microsoft.Maui.Controls" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>

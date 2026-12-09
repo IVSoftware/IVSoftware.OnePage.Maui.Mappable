@@ -1,6 +1,5 @@
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
@@ -92,23 +91,11 @@ namespace IVSoftware.OnePage.Maui.Mappable
         public static bool UpdateTwoWayBinding(this BindableObject @this, Provenance auth, string? propertyName)
         {
 
-            // Inherited properties exchange with the peer, not with their own native slot.
-            if (auth is Provenance.Native or Provenance.Bindable or Provenance.Portable &&
-                FindTypeExchangeProperties(@this, propertyName) is { } exchange)
+            // The portable base owns peer discovery, direction, comparison, and setter delivery.
+            if (@this is IOnePagePlatformContext { PortableContext: OPMappableImpl portable } platform &&
+                portable.SynchronizePlatformProperty(platform, propertyName, auth,
+                    name => FindBindingProperties(@this, name) is not null))
             {
-                var fromPlatform = auth != Provenance.Portable;
-                var source = fromPlatform ? exchange.Platform : exchange.Portable;
-                var destination = fromPlatform ? exchange.Portable : exchange.Platform;
-                object sourceOwner = fromPlatform ? @this : exchange.Peer;
-                object destinationOwner = fromPlatform ? exchange.Peer : @this;
-                var value = source.GetValue(sourceOwner);
-                if (Equals(value, destination.GetValue(destinationOwner)))
-                {
-                    return false;
-                }
-
-                // The receiving setter publishes under the existing shared authority epoch.
-                destination.SetValue(destinationOwner, value);
                 return true;
             }
 
@@ -135,87 +122,6 @@ namespace IVSoftware.OnePage.Maui.Mappable
             }
 
             return true;
-        }
-
-        /// <summary>
-        /// Resolves explicitly listed, same-name properties on the two peers.
-        /// </summary>
-        private static (PropertyInfo Platform, PropertyInfo Portable, IOnePagePortableContext Peer)? FindTypeExchangeProperties(
-            BindableObject target, string? propertyName)
-        {
-            if (string.IsNullOrEmpty(propertyName) ||
-                target is not IOnePageTypeExchangeAbstraction ||
-                target is not IOnePagePlatformContext { PortableContext: { } peer })
-            {
-                return null;
-            }
-
-            foreach (var contract in target.GetType().GetInterfaces())
-            {
-                if (!typeof(IOnePageTypeExchangeAbstraction).IsAssignableFrom(contract))
-                {
-                    continue;
-                }
-
-                foreach (var property in contract.GetProperties())
-                {
-                    if (property.Name != propertyName ||
-                        property is not { CanRead: true, CanWrite: true })
-                    {
-                        continue;
-                    }
-
-                    // Match any closed form of the generic TEA attribute.
-                    var declaration = property.GetCustomAttributes(inherit: false)
-                        .SingleOrDefault(attribute =>
-                            attribute.GetType() is { IsGenericType: true } attributeType &&
-                            attributeType.GetGenericTypeDefinition() ==
-                                typeof(OnePageTypeExchangeAbstractionAttribute<>));
-
-                    if (declaration is null)
-                    {
-                        continue;
-                    }
-
-                    var declarationType = declaration.GetType();
-                    var portableContract = declarationType.GetGenericArguments()[0];
-                    var portableName = (string)declarationType
-                        .GetProperty(nameof(OnePageTypeExchangeAbstractionAttribute<object>.PropertyName))!
-                        .GetValue(declaration)!;
-                    var hasNativeBinding = (bool)declarationType
-                        .GetProperty(nameof(OnePageTypeExchangeAbstractionAttribute<object>.HasNativeBinding))!
-                        .GetValue(declaration)!;
-
-                    if (!portableContract.IsInstanceOfType(peer) ||
-                        // Renamed properties still require notification-name translation.
-                        portableName != propertyName ||
-                        (hasNativeBinding && FindBindingProperties(target, propertyName) is null))
-                    {
-                        continue;
-                    }
-
-                    // Resolve through the declared contract, including inherited interfaces.
-                    var portableProperty = new[] { portableContract }
-                        .Concat(portableContract.GetInterfaces())
-                        .SelectMany(type =>
-                            type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                        .FirstOrDefault(candidate =>
-                            candidate.Name == portableName &&
-                            candidate.GetIndexParameters().Length == 0 &&
-                            candidate.GetMethod?.IsPublic == true &&
-                            candidate.SetMethod?.IsPublic == true &&
-                            candidate.PropertyType == property.PropertyType);
-
-                    if (portableProperty is null)
-                    {
-                        continue;
-                    }
-
-                    return (property, portableProperty, peer);
-                }
-            }
-
-            return null;
         }
 
         private static (PropertyInfo Clr, BindableProperty Slot)? FindBindingProperties(
