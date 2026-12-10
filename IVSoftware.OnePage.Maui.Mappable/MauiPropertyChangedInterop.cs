@@ -1,8 +1,12 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Maui.Mappable.Enums;
 using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Mappable.Policies;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Policies;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;

@@ -1,3 +1,5 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable;
 using IVSoftware.Portable.Common.Exceptions;
@@ -80,7 +82,7 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
     /// <summary>
     /// Exposes the portable owner's lookup scope.
     /// </summary>
-    public DualKeyLookup? DKL => PortableContext.DKL;
+    public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
 
     /// <summary>
     /// Identifies this control as the platform endpoint.

@@ -40,4 +40,7 @@
     <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
+  </ItemGroup>
 </Project>

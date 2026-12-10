@@ -24,4 +24,7 @@
     <Using Include="Microsoft.Maui.Controls" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
-﻿using IVSoftware.Portable.Disposable;
+﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.Portable.Disposable;
 
 namespace IVSoftware.OnePage.Maui.Mappable.Util
 {

@@ -1,3 +1,6 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using System.ComponentModel;
 using IVSoftware.OnePage.Maui;
 using IVSoftware.OnePage.Portable;

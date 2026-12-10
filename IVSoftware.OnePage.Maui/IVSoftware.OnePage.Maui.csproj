@@ -35,11 +35,14 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
-	  <ProjectReference Include="..\IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables.csproj" />
+	  <ProjectReference Include="../../IVSoftware.OnePage.Maui.Clickables/IVSoftware.OnePage.Maui.Clickables/IVSoftware.OnePage.Maui.Clickables.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiFont Include="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
 	</ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
+  </ItemGroup>
 </Project>

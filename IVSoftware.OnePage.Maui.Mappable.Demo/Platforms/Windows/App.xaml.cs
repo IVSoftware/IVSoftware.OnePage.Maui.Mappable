@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using Microsoft.UI.Windowing;
 
 namespace IVSoftware.OnePage.Maui.Mappable.Demo.WinUI;

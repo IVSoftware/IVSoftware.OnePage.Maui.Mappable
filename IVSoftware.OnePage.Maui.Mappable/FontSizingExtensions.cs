@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using Microsoft.Maui.Platform;
 
 namespace IVSoftware.OnePage.Maui.Mappable;
