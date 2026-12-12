@@ -5,7 +5,6 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using IVSoftware.OnePage.Maui.Views;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Views;

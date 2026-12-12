@@ -31,11 +31,15 @@ namespace IVSoftware.OnePage.Maui.Mappable
             PropertyChangedEventHandler publishPlatform)
         {
             propertyName ??= string.Empty;
-            var auth =
-                ((@this as IOnePagePlatformContext)
-                ?.PortableContext   // MAUI Component bootstrap initializations before Portable context exists.
-                ?.PCIAuthorities)
-                ?[propertyName];
+            var platform = @this as IOnePagePlatformContext;
+            var portable = platform?.PortableContext;
+            var exchange = portable is OPMappableImpl owner
+                ? owner.GetDeclaredPlatformPropertyExchange(platform!, propertyName,
+                    name => FindBindingProperties(@this, name) is not null)
+                : null;
+            var nativeAlias = exchange is { } names && names.Platform != names.Portable &&
+                propertyName == names.Platform;
+            var auth = portable?.PCIAuthorities[exchange?.Portable ?? propertyName];
             if (auth is null)
             {
                 publishNative(propertyName);
@@ -51,19 +55,35 @@ namespace IVSoftware.OnePage.Maui.Mappable
                     switch (auth.Authority)
                     {
                         case Provenance.Bindable:
-                            if (!@this.UpdateTwoWayBinding(auth.Authority, propertyName))
+                            if (nativeAlias)
+                            {
+                                @this.UpdateTwoWayBinding(auth.Authority, propertyName);
+                                publishNative(propertyName);
+                            }
+                            else if (!@this.UpdateTwoWayBinding(auth.Authority, propertyName))
                             {
                                 publishNative(propertyName);
                             }
                             break;
                         case Provenance.Native:
-                            if (!auth.HasRequestedAuthority(Provenance.Platform) &&
-                                !@this.UpdateTwoWayBinding(auth.Authority, propertyName))
+                            if (!auth.HasRequestedAuthority(Provenance.Platform))
                             {
-                                publishPlatform(@this, new PropertyChangedEventArgs(propertyName));
+                                if (nativeAlias)
+                                {
+                                    @this.UpdateTwoWayBinding(auth.Authority, propertyName);
+                                    publishNative(propertyName);
+                                }
+                                else if (!@this.UpdateTwoWayBinding(auth.Authority, propertyName))
+                                {
+                                    publishPlatform(@this, new PropertyChangedEventArgs(propertyName));
+                                }
                             }
                             break;
                         case Provenance.Portable:
+                            // A portable alias setter changed the native slot; publish that native name once.
+                            // The original portable sender and arguments continue through their unchanged pipeline.
+                            if (nativeAlias) publishNative(propertyName);
+                            break;
                         case Provenance.Platform:
                             break;
                         default:
