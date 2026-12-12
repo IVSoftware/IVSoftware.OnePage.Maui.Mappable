@@ -96,7 +96,4 @@
   <ItemGroup>
     <MauiFont Include="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
-  </ItemGroup>
 </Project>

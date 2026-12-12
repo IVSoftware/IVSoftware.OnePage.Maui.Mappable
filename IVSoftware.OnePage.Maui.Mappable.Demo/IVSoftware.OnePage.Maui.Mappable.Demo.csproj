@@ -28,8 +28,7 @@
 
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\appicon.png" Resize="true" BaseSize="512,512" Color="#002B36" />
-    <MauiIcon Update="Resources\AppIcon\appicon.png" Color="#00000000"
-              Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+    <MauiIcon Update="Resources\AppIcon\appicon.png" Color="#00000000" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
     <MauiSplashScreen Include="Resources\Images\onepage.png" Color="#002B36" BaseSize="220,220" />
     <MauiImage Include="Resources\Images\onepage.png" Resize="true" BaseSize="220,220" />
     <MauiFont Include="Resources\Fonts\*.ttf" />
@@ -38,9 +37,5 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
   </ItemGroup>
 </Project>
