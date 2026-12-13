@@ -1,0 +1,82 @@
+[
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\IVSoftware.OnePage.Maui.Mappable\\IMauiPropertyChangedInterop.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\production\\IMauiPropertyChangedInterop.cs.txt",
+    "SHA256": "8AA8D88195A79832D40526DA3E266EF049CE00416082844831AA7A8D7969C0F9"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\IVSoftware.OnePage.Maui.Mappable\\MauiPropertyChangedInterop.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\production\\MauiPropertyChangedInterop.cs.txt",
+    "SHA256": "0C7A8D0475B00EBD64ED77B772068CD1548D969DC2A8A4FCFC28797236E6C267"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\IVSoftware.OnePage.Maui.Mappable\\Util\\PropertyChangeNotification.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\production\\Util\\PropertyChangeNotification.cs.txt",
+    "SHA256": "15D9BD1BCA2ABE32991C312DC41DB5F0716FCE276CC85CF406E465D79ADD5F04"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\IVSoftware.OnePage.Maui.Mappable\\Util\\AuthorityDictionary.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\production\\Util\\AuthorityDictionary.cs.txt",
+    "SHA256": "33836D544CF4478BB4DA1B17B558A34B6C856F4B2581C0869FA6D245E79129BF"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\IVSoftware.OnePage.Maui.Mappable\\Enums\\AuthorityINPC.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\production\\Enums\\AuthorityINPC.cs.txt",
+    "SHA256": "6A7962AA252A7CAF66FDF956FE61538227462B676DF1AC7BC8A4C11D9D733A71"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\PciTests.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\PciTests.cs.txt",
+    "SHA256": "33FBF29C4A5B0B9DC7F32D11FAA33D11DD907980B6695501495352720DF925CE"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Fixtures\\OPTMappableButton.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Fixtures\\OPTMappableButton.cs.txt",
+    "SHA256": "A3E3011EEA40B86BE58D1CD19A1CDE80C5D5CB04EB5729516F29A214F40B4393"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Fixtures\\OPTMappableView.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Fixtures\\OPTMappableView.cs.txt",
+    "SHA256": "F317E22ECBA37B247F97CAC16DEB4745328F4F4CC6EA18245F507D29602815E5"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_ButtonDependentPropertyTests.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_ButtonDependentPropertyTests.cs.txt",
+    "SHA256": "CDB18B835028987FCC6AC0355014CCB9B851D031E082B7BFA0F315D7C8B2D38A"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_ButtonTwoWayPropertyTests.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_ButtonTwoWayPropertyTests.cs.txt",
+    "SHA256": "52189A3ED311C0571224DD3DBC27781BF147633B418E8AEED8CAA5E2D01F8352"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_DependentPropertyTests.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_DependentPropertyTests.cs.txt",
+    "SHA256": "CB14DEA6E8F705D9403001A6BDB37EBA871696318288F41C9CC141CDE10B40C9"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_OnePageTestPCI.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_OnePageTestPCI.cs.txt",
+    "SHA256": "796DAA4B709493B1C760BA67C5F3C4761E8C21A70ACC895B4F180CB5B263DF1F"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_OnePageTestPCIButton.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_OnePageTestPCIButton.cs.txt",
+    "SHA256": "7027AF85D2E983E3919EA44FD9A856D7B52A092EB8261CCF4BDA6443CD5B86E9"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_OnePageTestPCIImpl.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_OnePageTestPCIImpl.cs.txt",
+    "SHA256": "70748C8D58A64208CFC8FD018918B2EEEA025578C2CD3B4BF98BEDB2FEC350D7"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_TestMappableImpl.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_TestMappableImpl.cs.txt",
+    "SHA256": "B36DA407ED2E1A3E12A8151B75E4C147E7CFCA951D1348A35DA442B90106E7AC"
+  },
+  {
+    "Original": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\Nemesis\\Nemesis_TwoWayPropertyTests.cs",
+    "Archive": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Mappable\\verification\\archive\\composed-pci-20261213\\bench\\Nemesis\\Nemesis_TwoWayPropertyTests.cs.txt",
+    "SHA256": "7B844E2EC8A599A98FBF2AFBC5E97A22A4BAA9B112498CB1DF48907145E2BD3F"
+  }
+]

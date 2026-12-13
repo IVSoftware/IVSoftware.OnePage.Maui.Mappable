@@ -1,7 +1,12 @@
+// Nemesis verification ownership.
+// The maintainer confirmed this project is agent-authored, not handwritten,
+// and assigned ongoing maintenance to Nemesis on December 13, 2026.
+// See this project's AGENTS.md; existing assertions and witnesses stay intact.
+
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using System.ComponentModel;
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Events;
 using Microsoft.Maui.Graphics;
 
 namespace IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis;

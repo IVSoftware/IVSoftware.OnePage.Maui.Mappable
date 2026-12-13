@@ -1,11 +1,16 @@
+// Nemesis verification ownership.
+// The maintainer confirmed this project is agent-authored, not handwritten,
+// and assigned ongoing maintenance to Nemesis on December 13, 2026.
+// See this project's AGENTS.md; existing assertions and witnesses stay intact.
+
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using System.ComponentModel;
 using IVSoftware.OnePage.Maui;
-using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.Events;
-using IVSoftware.OnePage.Portable.Common;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Common;
 
 [assembly: DoNotParallelize]
 
@@ -14,6 +19,11 @@ namespace IVSoftware.OnePage.Maui.Mappable.Verification;
 /// <summary>
 /// Checks the production adapter source against real handler-free MAUI controls.
 /// </summary>
+/// <remarks>
+/// - Authorship: Nemesis; adopted agent-authored baseline for ongoing maintenance.
+/// - The maintainer confirmed non-handwritten provenance and assigned ownership on December 13, 2026.
+/// - This records current ownership without claiming which agent created the original baseline.
+/// </remarks>
 [TestClass]
 public sealed class PciTests
 {
@@ -47,7 +57,7 @@ public sealed class PciTests
         void Preview(object? sender, PreviewTypeEventArgs e)
         {
             previews++;
-            e.BestUI = typeof(OPMappable);
+            e.BestPlatformContext = typeof(OPMappable);
         }
     }
 
@@ -161,7 +171,7 @@ public sealed class PciTests
 
     private static void AssertPair(OPMappable platform)
     {
-        var portable = platform.PortableContext.PortableContext;
+        var portable = platform.PortableContext;
         Assert.AreSame(platform, platform.PlatformContext);
         Assert.AreSame(platform, portable.PlatformContext);
         Assert.AreSame(portable, ((IOnePagePlatformContext)platform).PortableContext);

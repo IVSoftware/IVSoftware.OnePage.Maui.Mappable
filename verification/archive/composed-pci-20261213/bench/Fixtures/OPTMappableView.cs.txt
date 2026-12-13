@@ -1,7 +1,14 @@
+// Nemesis verification ownership.
+// The maintainer confirmed this project is agent-authored, not handwritten,
+// and assigned ongoing maintenance to Nemesis on December 13, 2026.
+// See this project's AGENTS.md; existing assertions and witnesses stay intact.
+
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable;
+using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
 using System.ComponentModel;
@@ -16,7 +23,12 @@ namespace IVSoftware.OnePage.Maui;
 /// <remarks>
 /// Internal prototype only. The composed implementer owns attachment and notification arbitration.
 /// </remarks>
-internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
+/// <remarks>
+/// - Authorship: Nemesis; adopted agent-authored baseline for ongoing maintenance.
+/// - The maintainer confirmed non-handwritten provenance and assigned ownership on December 13, 2026.
+/// - This records current ownership without claiming which agent created the original baseline.
+/// </remarks>
+internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop, IOnePageMappable
 {
     /// <summary>
     /// Creates the portable peer around this existing platform endpoint.
@@ -24,6 +36,7 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
     public OPTMappableView()
     {
         PCI.Attach(new OPMappableImpl(this));
+        NotifyPlatformComponentCreated();
     }
 
     /// <summary>
@@ -34,11 +47,13 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
         if (portable is not null)
         {
             PCI.Attach(portable);
+            NotifyPlatformComponentCreated();
         }
         else
         {
             this.ThrowHard<ArgumentNullException>("The portable argument must supply a portable peer.");
             PCI.Attach(new OPMappableImpl(this));
+            NotifyPlatformComponentCreated();
         }
     }
 
@@ -62,7 +77,9 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
     /// <summary>
     /// Exposes the portable owner retained by the composed implementer.
     /// </summary>
-    public IOnePagePortableContext PortableContext => PCI.PortableContext;
+    public OPMappableImpl PortableContext => (OPMappableImpl)PCI.PortableContext;
+
+    IOnePagePortableContext IOnePageMappable.PortableContext => PCI.PortableContext;
 
     /// <summary>
     /// Delegates identity assignment to the portable owner.
@@ -73,6 +90,16 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
     /// Exposes the portable owner's canonical model node.
     /// </summary>
     public XElement XOP => PortableContext.XOP;
+
+    /// <summary>
+    /// Exposes the bound attribute retained by the portable owner.
+    /// </summary>
+    public XBoundAttribute XBA => PortableContext.XBA;
+
+    /// <summary>
+    /// Exposes the component contract resolved by the portable owner.
+    /// </summary>
+    public Type? DerivedOnePageInterface => PortableContext.DerivedOnePageInterface;
 
     /// <summary>
     /// Delegates model admission to the portable owner.
@@ -91,7 +118,7 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
 
     IOnePagePortableContext IOnePagePlatformContext.PortableContext
     {
-        get => PortableContext;
+        get => PCI.PortableContext;
         set => PCI.Attach(value);
     }
 
@@ -114,4 +141,36 @@ internal class OPTMappableView : ContentView, IMauiPropertyChangedInterop
 
     void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification) =>
         PropertyChanged?.Invoke(notification.Sender, notification.Args);
+
+    /// <summary>
+    /// Announces an attached native component while handler-free fixtures remain silent.
+    /// </summary>
+    public event EventHandler? PlatformComponentCreated;
+
+    /// <summary>
+    /// Observes native handler lifetimes through the shared MAUI abstraction.
+    /// </summary>
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        NotifyPlatformComponentCreated();
+    }
+
+    private void NotifyPlatformComponentCreated()
+    {
+        if (Handler?.PlatformView is { } platformComponent)
+        {
+            if (_pci?.PortableContext is not null &&
+                !ReferenceEquals(_createdPlatformComponent, platformComponent))
+            {
+                _createdPlatformComponent = platformComponent;
+                PlatformComponentCreated?.Invoke(this, EventArgs.Empty);
+            }
+        }
+        else
+        {
+            _createdPlatformComponent = null;
+        }
+    }
+    private object? _createdPlatformComponent;
 }

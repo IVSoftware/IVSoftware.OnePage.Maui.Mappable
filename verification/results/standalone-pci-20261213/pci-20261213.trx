@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a9171081-dfee-4a13-9479-e2ba7e9ef355" name="tgreg@ASTRALIS 2026-12-13 13:25:55.4142250" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T13:25:51.523659Z" queuing="2026-12-13T13:25:51.523659Z" start="2026-12-13T13:25:51.523659Z" finish="2026-12-13T13:25:55.4146873Z" />
+  <TestSettings name="default" id="2d09c746-acc1-41dc-894e-1bc43c8bf2e6">
+    <Deployment runDeploymentRoot="tgreg_ASTRALIS_2026-12-13_13_25_55.4142250" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="acc6d86b-bf9c-4362-a00c-4c510ab33eab" testId="16dfce0e-a79c-882b-90c7-2c1416aa1e45" testName="BilateralConstructionPreservesOneOwnerAndXop" computerName="ASTRALIS" duration="00:00:01.8445437" startTime="2026-12-13T13:25:53.4782592+00:00" endTime="2026-12-13T13:25:55.3353718+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="acc6d86b-bf9c-4362-a00c-4c510ab33eab" />
+    <UnitTestResult executionId="59389dd9-89b0-4e76-8424-393036fb0781" testId="14dfd279-d69d-8b45-93a0-47daf898e329" testName="LocalHelperIsUnclaimedUntilTheTwoArgumentPipeline" computerName="ASTRALIS" duration="00:00:00.0014026" startTime="2026-12-13T13:25:55.3387429+00:00" endTime="2026-12-13T13:25:55.3404188+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="59389dd9-89b0-4e76-8424-393036fb0781" />
+    <UnitTestResult executionId="1679f802-20a8-40e9-8c5a-8423d222335b" testId="10fe7785-76dc-8c7e-934e-6eeb1738bf26" testName="NativeAndPortableChangesCrossOnceWithoutEcho" computerName="ASTRALIS" duration="00:00:00.0429091" startTime="2026-12-13T13:25:55.3405061+00:00" endTime="2026-12-13T13:25:55.3834961+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="1679f802-20a8-40e9-8c5a-8423d222335b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.HasCount failed. Expected collection of size 1. Actual: 0. 'collection' expression: 'forwardedNative'.</Message>
+          <StackTrace>   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertCountFailed(String assertionName, Int32 expectedCount, Int32 actualCount, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.Count.cs:line 345
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.HasCount[T](String assertionName, Int32 expected, IEnumerable`1 collection, String message, String collectionExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.Count.cs:line 330
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.HasCount[T](Int32 expected, IEnumerable`1 collection, String message, String collectionExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.Count.cs:line 260
+   at IVSoftware.OnePage.Maui.Mappable.Verification.PciTests.NativeAndPortableChangesCrossOnceWithoutEcho() in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\PciTests.cs:line 108
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a613bdad-aaa9-45f1-a4c3-3134281b3556" testId="1ee6ede2-9c52-84a2-924e-b8f84c634601" testName="PlatformClaimsRawForwardsPortableAndStopsPlatformMarkers" computerName="ASTRALIS" duration="00:00:00.0007184" startTime="2026-12-13T13:25:55.3837443+00:00" endTime="2026-12-13T13:25:55.3845422+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="a613bdad-aaa9-45f1-a4c3-3134281b3556" />
+    <UnitTestResult executionId="1244ffef-33e7-4152-9f7c-3da401822e75" testId="14d5f99c-43f4-8710-beef-9f90915834f6" testName="ForeignOwnerIsRejectedWithoutChangingEitherPair" computerName="ASTRALIS" duration="00:00:00.0025419" startTime="2026-12-13T13:25:55.3846112+00:00" endTime="2026-12-13T13:25:55.3876369+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="1244ffef-33e7-4152-9f7c-3da401822e75" />
+    <UnitTestResult executionId="8526932d-0cb6-45eb-9397-16e8f19deedf" testId="12ceeb75-99ff-8324-bbca-aa3effea2ddc" testName="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" computerName="ASTRALIS" duration="00:00:00.0064840" startTime="2026-12-13T13:25:55.3878579+00:00" endTime="2026-12-13T13:25:55.3956166+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="8526932d-0cb6-45eb-9397-16e8f19deedf">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.AreEqual failed. Expected:&lt;7&gt;. Actual:&lt;0&gt;. 'expected' expression: 'nextCount', 'actual' expression: 'platform.Count'.</Message>
+          <StackTrace>   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertAreEqualFailed(Object expected, Object actual, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 665
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, IEqualityComparer`1 comparer, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 492
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 405
+   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonDependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Boolean portableFirst) in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_ButtonDependentPropertyTests.cs:line 94
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="32d6949d-bc81-4575-91f2-a81488b58f5b" testId="1a6a28c2-4eb4-87aa-9fe8-bb101dd62065" testName="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" computerName="ASTRALIS" duration="00:00:00.0018105" startTime="2026-12-13T13:25:55.3956694+00:00" endTime="2026-12-13T13:25:55.3975286+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="32d6949d-bc81-4575-91f2-a81488b58f5b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.AreEqual failed. Expected:&lt;7&gt;. Actual:&lt;0&gt;. 'expected' expression: 'nextCount', 'actual' expression: 'impl.Count'.</Message>
+          <StackTrace>   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertAreEqualFailed(Object expected, Object actual, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 665
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, IEqualityComparer`1 comparer, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 492
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 405
+   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonDependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Boolean portableFirst) in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_ButtonDependentPropertyTests.cs:line 93
+   at InvokeStub_Nemesis_ButtonDependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="80c57fc5-fa84-4075-b0c6-cbd8d296293f" testId="1c6852df-e0c5-8d1f-b793-c57e11e29d8e" testName="CountAndBackgroundColorRoundTripThroughThePortableContract" computerName="ASTRALIS" duration="00:00:00.0041944" startTime="2026-12-13T13:25:55.3975792+00:00" endTime="2026-12-13T13:25:55.4018299+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="80c57fc5-fa84-4075-b0c6-cbd8d296293f">
+      <Output>
+        <ErrorInfo>
+          <Message>Test method IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonTwoWayPropertyTests.CountAndBackgroundColorRoundTripThroughThePortableContract threw exception:
+System.NullReferenceException: Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonTwoWayPropertyTests.CountAndBackgroundColorRoundTripThroughThePortableContract() in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_ButtonTwoWayPropertyTests.cs:line 78
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0b72d947-7533-4260-8002-a3471fa11c96" testId="115ce6b7-8a46-8dee-a364-8172202fb51c" testName="ButtonBilateralConstructionRetainsOneOwnerAndXop" computerName="ASTRALIS" duration="00:00:00.0007511" startTime="2026-12-13T13:25:55.4019000+00:00" endTime="2026-12-13T13:25:55.4026881+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Passed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="0b72d947-7533-4260-8002-a3471fa11c96" />
+    <UnitTestResult executionId="f4ed54f9-8c73-499c-8c46-b96eb657ed7c" testId="1f75c150-60f1-865c-bb3b-9f2ca4065063" testName="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" computerName="ASTRALIS" duration="00:00:00.0016332" startTime="2026-12-13T13:25:55.4027431+00:00" endTime="2026-12-13T13:25:55.4044378+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="f4ed54f9-8c73-499c-8c46-b96eb657ed7c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.AreEqual failed. Expected:&lt;7&gt;. Actual:&lt;0&gt;. 'expected' expression: 'nextCount', 'actual' expression: 'platform.Count'.</Message>
+          <StackTrace>   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertAreEqualFailed(Object expected, Object actual, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 665
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, IEqualityComparer`1 comparer, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 492
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 405
+   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_DependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Boolean portableFirst) in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_DependentPropertyTests.cs:line 94
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="65c7b83f-f2de-4332-afff-0f480552f12e" testId="181a11df-2f78-8206-957a-4e13090729c2" testName="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" computerName="ASTRALIS" duration="00:00:00.0006746" startTime="2026-12-13T13:25:55.4044930+00:00" endTime="2026-12-13T13:25:55.4052056+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="65c7b83f-f2de-4332-afff-0f480552f12e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.AreEqual failed. Expected:&lt;7&gt;. Actual:&lt;0&gt;. 'expected' expression: 'nextCount', 'actual' expression: 'impl.Count'.</Message>
+          <StackTrace>   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertAreEqualFailed(Object expected, Object actual, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 665
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, IEqualityComparer`1 comparer, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 492
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 405
+   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_DependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Boolean portableFirst) in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_DependentPropertyTests.cs:line 93
+   at InvokeStub_Nemesis_DependentPropertyTests.CountHandlerChangesBackgroundColorOnceInBothDirections(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5be28378-1f70-4416-b334-c5cf3bfe19d4" testId="13f359ec-b616-8294-ae40-7c098345283b" testName="CountAndBackgroundColorRoundTripThroughThePortableContract" computerName="ASTRALIS" duration="00:00:00.0012610" startTime="2026-12-13T13:25:55.4052531+00:00" endTime="2026-12-13T13:25:55.4070534+00:00" testType="13CDC9D9-DDB5-4fa4-A97D-D965CCFC6D4B" outcome="Failed" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" relativeResultsDirectory="5be28378-1f70-4416-b334-c5cf3bfe19d4">
+      <Output>
+        <ErrorInfo>
+          <Message>Test method IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_TwoWayPropertyTests.CountAndBackgroundColorRoundTripThroughThePortableContract threw exception:
+System.NullReferenceException: Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_TwoWayPropertyTests.CountAndBackgroundColorRoundTripThroughThePortableContract() in D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\Nemesis\Nemesis_TwoWayPropertyTests.cs:line 71
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="BilateralConstructionPreservesOneOwnerAndXop" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="16dfce0e-a79c-882b-90c7-2c1416aa1e45">
+      <Execution id="acc6d86b-bf9c-4362-a00c-4c510ab33eab" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.PciTests" name="BilateralConstructionPreservesOneOwnerAndXop" />
+    </UnitTest>
+    <UnitTest name="LocalHelperIsUnclaimedUntilTheTwoArgumentPipeline" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="14dfd279-d69d-8b45-93a0-47daf898e329">
+      <Execution id="59389dd9-89b0-4e76-8424-393036fb0781" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.PciTests" name="LocalHelperIsUnclaimedUntilTheTwoArgumentPipeline" />
+    </UnitTest>
+    <UnitTest name="NativeAndPortableChangesCrossOnceWithoutEcho" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="10fe7785-76dc-8c7e-934e-6eeb1738bf26">
+      <Execution id="1679f802-20a8-40e9-8c5a-8423d222335b" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.PciTests" name="NativeAndPortableChangesCrossOnceWithoutEcho" />
+    </UnitTest>
+    <UnitTest name="PlatformClaimsRawForwardsPortableAndStopsPlatformMarkers" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="1ee6ede2-9c52-84a2-924e-b8f84c634601">
+      <Execution id="a613bdad-aaa9-45f1-a4c3-3134281b3556" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.PciTests" name="PlatformClaimsRawForwardsPortableAndStopsPlatformMarkers" />
+    </UnitTest>
+    <UnitTest name="ForeignOwnerIsRejectedWithoutChangingEitherPair" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="14d5f99c-43f4-8710-beef-9f90915834f6">
+      <Execution id="1244ffef-33e7-4152-9f7c-3da401822e75" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.PciTests" name="ForeignOwnerIsRejectedWithoutChangingEitherPair" />
+    </UnitTest>
+    <UnitTest name="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="12ceeb75-99ff-8324-bbca-aa3effea2ddc">
+      <Execution id="8526932d-0cb6-45eb-9397-16e8f19deedf" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonDependentPropertyTests" name="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" />
+    </UnitTest>
+    <UnitTest name="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="1a6a28c2-4eb4-87aa-9fe8-bb101dd62065">
+      <Execution id="32d6949d-bc81-4575-91f2-a81488b58f5b" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonDependentPropertyTests" name="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" />
+    </UnitTest>
+    <UnitTest name="CountAndBackgroundColorRoundTripThroughThePortableContract" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="1c6852df-e0c5-8d1f-b793-c57e11e29d8e">
+      <Execution id="80c57fc5-fa84-4075-b0c6-cbd8d296293f" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonTwoWayPropertyTests" name="CountAndBackgroundColorRoundTripThroughThePortableContract" />
+    </UnitTest>
+    <UnitTest name="ButtonBilateralConstructionRetainsOneOwnerAndXop" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="115ce6b7-8a46-8dee-a364-8172202fb51c">
+      <Execution id="0b72d947-7533-4260-8002-a3471fa11c96" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_ButtonTwoWayPropertyTests" name="ButtonBilateralConstructionRetainsOneOwnerAndXop" />
+    </UnitTest>
+    <UnitTest name="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="1f75c150-60f1-865c-bb3b-9f2ca4065063">
+      <Execution id="f4ed54f9-8c73-499c-8c46-b96eb657ed7c" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_DependentPropertyTests" name="CountHandlerChangesBackgroundColorOnceInBothDirections (True)" />
+    </UnitTest>
+    <UnitTest name="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="181a11df-2f78-8206-957a-4e13090729c2">
+      <Execution id="65c7b83f-f2de-4332-afff-0f480552f12e" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_DependentPropertyTests" name="CountHandlerChangesBackgroundColorOnceInBothDirections (False)" />
+    </UnitTest>
+    <UnitTest name="CountAndBackgroundColorRoundTripThroughThePortableContract" storage="d:\codex\ivsoftware\onepage (prisma)\ivsoftware.onepage.maui.mappable\verification\ivsoftware.onepage.maui.mappable.nemesis.tests\bin\debug\net10.0\ivsoftware.onepage.maui.mappable.nemesis.tests.dll" id="13f359ec-b616-8294-ae40-7c098345283b">
+      <Execution id="5be28378-1f70-4416-b334-c5cf3bfe19d4" />
+      <TestMethod codeBase="D:\Codex\IVSoftware\OnePage (Prisma)\IVSoftware.OnePage.Maui.Mappable\verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\bin\Debug\net10.0\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.dll" adapterTypeName="executor://MSTestExtension/4.0.2" className="IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis.Nemesis_TwoWayPropertyTests" name="CountAndBackgroundColorRoundTripThroughThePortableContract" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="16dfce0e-a79c-882b-90c7-2c1416aa1e45" executionId="acc6d86b-bf9c-4362-a00c-4c510ab33eab" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="14dfd279-d69d-8b45-93a0-47daf898e329" executionId="59389dd9-89b0-4e76-8424-393036fb0781" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="10fe7785-76dc-8c7e-934e-6eeb1738bf26" executionId="1679f802-20a8-40e9-8c5a-8423d222335b" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="1ee6ede2-9c52-84a2-924e-b8f84c634601" executionId="a613bdad-aaa9-45f1-a4c3-3134281b3556" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="14d5f99c-43f4-8710-beef-9f90915834f6" executionId="1244ffef-33e7-4152-9f7c-3da401822e75" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="12ceeb75-99ff-8324-bbca-aa3effea2ddc" executionId="8526932d-0cb6-45eb-9397-16e8f19deedf" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="1a6a28c2-4eb4-87aa-9fe8-bb101dd62065" executionId="32d6949d-bc81-4575-91f2-a81488b58f5b" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="1c6852df-e0c5-8d1f-b793-c57e11e29d8e" executionId="80c57fc5-fa84-4075-b0c6-cbd8d296293f" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="115ce6b7-8a46-8dee-a364-8172202fb51c" executionId="0b72d947-7533-4260-8002-a3471fa11c96" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="1f75c150-60f1-865c-bb3b-9f2ca4065063" executionId="f4ed54f9-8c73-499c-8c46-b96eb657ed7c" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="181a11df-2f78-8206-957a-4e13090729c2" executionId="65c7b83f-f2de-4332-afff-0f480552f12e" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestEntry testId="13f359ec-b616-8294-ae40-7c098345283b" executionId="5be28378-1f70-4416-b334-c5cf3bfe19d4" testListId="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8C84FA94-04C1-424b-9868-57A2D4851A1D" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="5" failed="7" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <RunInfos>
+      <RunInfo computerName="ASTRALIS" outcome="Error" timestamp="2026-12-13T13:25:55.420416">
+        <Text>Exit code indicates failure: '2'. Please refer to https://aka.ms/testingplatform/exitcodes for more information.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

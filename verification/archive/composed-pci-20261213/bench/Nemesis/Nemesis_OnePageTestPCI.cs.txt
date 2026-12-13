@@ -1,10 +1,15 @@
+// Nemesis verification ownership.
+// The maintainer confirmed this project is agent-authored, not handwritten,
+// and assigned ongoing maintenance to Nemesis on December 13, 2026.
+// See this project's AGENTS.md; existing assertions and witnesses stay intact.
+
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using System.ComponentModel;
 using IVSoftware.OnePage.Maui;
-using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Events;
 using Microsoft.Maui.Graphics;
 
 namespace IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis;
@@ -41,9 +46,9 @@ internal sealed class OnePageTestPCI : OPMappable, IOnePageTestPCI
 
         void localPreview(object? sender, PreviewTypeEventArgs e)
         {
-            if (e.BestImpl == typeof(OnePageTestPCIImpl))
+            if (e.BestPortableContext == typeof(OnePageTestPCIImpl))
             {
-                e.BestUI = typeof(OnePageTestPCI);
+                e.BestPlatformContext = typeof(OnePageTestPCI);
             }
         }
     }

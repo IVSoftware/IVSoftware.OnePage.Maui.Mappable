@@ -1,0 +1,8 @@
+{
+  "solution": {
+    "path": "../IVSoftware.OnePage.Maui.Mappable.sln",
+    "projects": [
+      "verification\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.csproj"
+    ]
+  }
+}

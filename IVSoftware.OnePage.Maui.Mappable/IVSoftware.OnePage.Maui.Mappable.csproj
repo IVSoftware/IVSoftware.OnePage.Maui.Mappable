@@ -52,7 +52,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved.</PackageReleaseNotes>
+    <PackageReleaseNotes>Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved. Retire the unused composed PCI prototype before first publication; the Nemesis-owned canonical snippet bench passes all 12 managed cases.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

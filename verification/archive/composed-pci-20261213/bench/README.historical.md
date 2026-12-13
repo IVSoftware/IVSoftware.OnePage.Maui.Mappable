@@ -1,11 +1,26 @@
-# Prisma PCI adapter checks
+# Nemesis-owned Prisma PCI adapter checks
 
-Gabriel's focused MSTest bench owns `Fixtures/OPTMappableView.cs` and
+
+## Current maintenance ownership — December 13, 2026
+
+The maintainer confirmed that none of this project's code was handwritten and
+assigned the whole IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests project to Nemesis. AGENTS.md records that scope;
+every source file has a top-level Nemesis ownership watermark. The original
+baseline and fixtures also carry class-level adoption remarks. Historical
+receipts below retain their original descriptions and dates.
+
+The compatibility repair preserves assertions, snapshots and test-method names.
+The bench now consumes Portable.Mappable 1.0.0-beta.3 and Interface 1.0.0-beta.0
+from canonical installed NuGet packages, with no maintained dependency project
+references. Both fixtures forward XBA and DerivedOnePageInterface and implement
+PlatformComponentCreated through MAUI's existing handler lifecycle; the checks
+themselves remain handler-free.
+
+The focused MSTest bench owns `Fixtures/OPTMappableView.cs` and
 `Fixtures/OPTMappableButton.cs`, exercising the composed PCI implementer against
 MAUI Controls 10.0.110's platform-neutral .NET 10 target. The production
 `OPTMappableView.cs` retains only the maintainer's `opmaui` snippet pointer.
-The bench references the sibling Portable.Mappable source project; keep the two
-checkouts in their current sibling arrangement. The shared resolver is process-wide,
+The bench consumes the published Portable.Mappable and Interface NuGets. The shared resolver is process-wide,
 so this assembly runs without parallelization.
 
 The bench links the production `IMauiPropertyChangedInterop`,
@@ -49,7 +64,7 @@ owner/XOP, and retained application BindingContext.
 
 The existing baseline assertions and notification snapshots remain unchanged.
 The bench appears in the developer-facing Mappable solution. Open
-`verification/PCI.slnf` to build only this verification project and its portable
+`verification/Nemesis.PCI.slnf` to build only this verification project and its portable
 dependency; the MAUI library/demo projects are intentionally excluded from that
 filter and its test count.
 
@@ -65,7 +80,7 @@ From the Maui.Mappable repository root, restore only installed packages using th
 existing invocation-only empty-source configuration:
 
 ```powershell
-dotnet restore ./verification/PCI.Tests/PCI.Tests.csproj --configfile ../IVSoftware.OnePage.Portable.Mappable/verification/NuGet.WinForms.Offline.Config /p:NuGetAudit=false
+dotnet restore ./verification/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.csproj --configfile ./verification/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests/NuGet.Offline.Config /p:TreatWarningsAsErrors=false /p:WarningsAsErrors=
 ```
 
 Stop on any failed command or package provenance/content-hash conflict. Verify the
@@ -73,13 +88,13 @@ installed packages against canonical nuget.org signatures, hashes and extracted
 contents before building. Never fetch or substitute missing packages automatically.
 
 ```powershell
-dotnet build ./verification/PCI.slnf --no-restore -c Debug /p:SignAssembly=false /p:GeneratePackageOnBuild=false /p:TreatWarningsAsErrors=false /p:WarningsAsErrors=
+dotnet build ./verification/Nemesis.PCI.slnf --no-restore -c Debug /p:SignAssembly=false /p:GeneratePackageOnBuild=false /p:TreatWarningsAsErrors=false /p:WarningsAsErrors=
 ```
 
 After a successful build, run the direct executable; do not use a socket runner:
 
 ```powershell
-./verification/PCI.Tests/bin/Debug/net10.0/PCI.Tests.exe --report-trx --report-trx-filename pci.trx --results-directory ./verification/PCI.Tests/TestResults --timeout 45s
+./verification/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests/bin/Debug/net10.0/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.exe --report-trx --report-trx-filename pci.trx --results-directory ./verification/IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests/TestResults --timeout 45s
 ```
 
 November 28, 2026, ASTRALIS: all five checks passed, zero failures or skips.
@@ -309,8 +324,8 @@ Four new cases exercise the Button while all eight existing cases remain unchang
   with synchronous color delivery, preserved origin and sender/argument identity,
   matching values and silent equal assignments.
 
-The three added source files are discovered by the existing PCI.Tests project in
-`verification/PCI.slnf`; no dependency, project wiring or implementation change was
+The three added source files are discovered by the existing IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests project in
+`verification/Nemesis.PCI.slnf`; no dependency, project wiring or implementation change was
 needed. All five preexisting C# test/fixture files retain their pre-increment SHA256
 hashes, including every assertion and expected snapshot.
 

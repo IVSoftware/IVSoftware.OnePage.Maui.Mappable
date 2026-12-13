@@ -1,8 +1,0 @@
-{
-  "solution": {
-    "path": "../IVSoftware.OnePage.Maui.Mappable.sln",
-    "projects": [
-      "verification\\PCI.Tests\\PCI.Tests.csproj"
-    ]
-  }
-}

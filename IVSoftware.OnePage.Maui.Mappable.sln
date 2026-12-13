@@ -6,9 +6,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Map
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Mappable.Demo", "IVSoftware.OnePage.Maui.Mappable.Demo\IVSoftware.OnePage.Maui.Mappable.Demo.csproj", "{8C2215E5-6653-5475-8FD3-CE8BF7B8581D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Mappable", "..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj", "{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCI.Tests", "verification\PCI.Tests\PCI.Tests.csproj", "{6D1DA22E-A679-4F30-AD64-081944074CAA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests", "verification\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests\IVSoftware.OnePage.Maui.Mappable.Nemesis.Tests.csproj", "{6D1DA22E-A679-4F30-AD64-081944074CAA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -56,18 +54,6 @@ Global
 		{8C2215E5-6653-5475-8FD3-CE8BF7B8581D}.Release|x64.Build.0 = Release|Any CPU
 		{8C2215E5-6653-5475-8FD3-CE8BF7B8581D}.Release|x86.ActiveCfg = Release|Any CPU
 		{8C2215E5-6653-5475-8FD3-CE8BF7B8581D}.Release|x86.Build.0 = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|x64.Build.0 = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|x86.Build.0 = Debug|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|x64.ActiveCfg = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|x64.Build.0 = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|x86.ActiveCfg = Release|Any CPU
-		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

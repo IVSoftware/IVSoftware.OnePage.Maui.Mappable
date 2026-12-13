@@ -73,9 +73,10 @@ work does not silently break the iOS path.
 - `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`: canonical expansion.
 - `IVSoftware.OnePage.Maui.Mappable/Extensions.cs`: native stream qualification,
   CLR/bindable reconciliation and declared property exchange.
-- `IVSoftware.OnePage.Maui.Mappable/MauiPropertyChangedInterop.cs`: the separate
-  composed helper remains an implementation; it is not the canonical generic
-  snippet's API. Do not restore the obsolete README sample around it.
+- The unpublished composed PCI prototype was retired before the first MAUI package.
+  Its sources and old bench are preserved as text under
+  verification/archive/composed-pci-20261213. Use the canonical snippet and
+  Extensions.cs; do not restore the old helper.
 - The sibling Portable Mappable's OPMappableImpl owns identity, peer retention,
   XBA/XOP and offline replay. Its instance PreviewTypeEventArgs supplies candidates.
 - `verification/EntryExchange.Tests` records focused managed exchange coverage.
