@@ -1,0 +1,89 @@
+# Gabriel's MAUI lateral field guide
+
+Updated December 12, 2026. This agent guide is also included in the NuGet.
+It supplements developer instructions and the sibling portable Mappable guide;
+it does not authorize implementation, Git or publication changes.
+Source paths below are relative to this repository.
+
+## What I scaffold
+
+Start with the packaged `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`.
+Expand the sibling Portable Mappable's opportable template with the same bare
+component name. The result is IOnePageName, OPNameImpl and OPName. These are the
+only generic snippet files; the superseded opplatform file has been removed.
+
+Use a native base that fits the component. Do not replace it with a template,
+another control or a different layout just to obtain OnePage behavior.
+The shared component contract derives from IOnePageMappable. The platform owns
+IOnePagePlatformContext; the portable base owns IOnePagePortableContext.
+Keep those roles distinct. The native class forwards XBA, XOP, DKL, OnePageId,
+DerivedOnePageInterface and PXOP to the retained portable owner.
+
+The paired implementation types are public so Common's loaded exported-type
+inventory can discover them. A project reference is not an assembly-load event.
+If the app supplies preview choices, install the handler before construction.
+
+## Construction order I must preserve
+
+1. A platform-first constructor creates the matching Impl with this endpoint.
+2. A portable-first constructor retains the supplied matching Impl. It must not
+   allocate another portable object.
+3. Attachment rejects a different already-retained peer or an Impl already paired
+   elsewhere. Reaffirming the same object is benign.
+4. Subscribe to the retained portable stream, complete reciprocal attachment, run
+   native initialization, mark initialization complete, then publish context change.
+5. NotifyPlatformComponentCreated reports an initialized Handler.PlatformView.
+   Track native reference identity so reconnecting can report a new lifetime
+   without repeating the notification for the same native object.
+
+The current scaffold has a FrameworkEventRaised hook for component-specific
+preview fallback. It is installed before construction needs it. It is not a
+second resolver. Respect a supplied BestPlatformContext and Handled state.
+The stock hook makes no additional selection. Global subscriptions imply
+retained lifetimes; a transient component needs an explicitly designed cleanup
+policy, not an improvised snippet rewrite.
+
+Do not turn handler creation into proof of layout completion or visibility.
+Native-specific work stays on its UI thread and behind the existing abstraction.
+
+## PCI is an authority path, not a BindingContext swap
+
+The native OnPropertyChanged override calls HandleMauiNativePropertyChange.
+Before attachment, native publication still occurs and pending notifications
+are retained for replay. Once attached, the helper qualifies Native versus
+Bindable provenance against the existing portable authority provider.
+
+The (sender, args) projection path calls UpdateTwoWayBinding and enters the
+Platform authority scope before native publication. The portable peer's
+SynchronizePlatformProperty owns validated declared peer exchanges; the MAUI
+adapter supplies native binding checks. Keep sender/argument identity and returning
+alias guards intact. Component-specific conversion or projection belongs to the
+component, not a duplicate generic synchronizer.
+
+The template's hidden SetValue overloads enter Bindable authority for direct
+calls through the generated type. Do not claim that hiding a method intercepts
+every call made through MAUI's base APIs; retain the existing native stream helper.
+
+The app keeps its BindingContext. The portable framework peer is a different
+collaborator and remains usable without a UI. Use shared MAUI APIs so Android
+work does not silently break the iOS path.
+
+## Source anchors and limits
+
+- `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`: canonical expansion.
+- `IVSoftware.OnePage.Maui.Mappable/Extensions.cs`: native stream qualification,
+  CLR/bindable reconciliation and declared property exchange.
+- `IVSoftware.OnePage.Maui.Mappable/MauiPropertyChangedInterop.cs`: the separate
+  composed helper remains an implementation; it is not the canonical generic
+  snippet's API. Do not restore the obsolete README sample around it.
+- The sibling Portable Mappable's OPMappableImpl owns identity, peer retention,
+  XBA/XOP and offline replay. Its instance PreviewTypeEventArgs supplies candidates.
+- `verification/EntryExchange.Tests` records focused managed exchange coverage.
+  Those checks do not establish physical native input or Android/iOS handlers.
+
+Check Agent annotations before changing generated boilerplate or real components.
+The maintainer authorized the current template's import/public-type/XBA/DKL and
+removed-type compatibility corrections, while preserving its attachment, PCI and
+native-lifecycle flow. That exception does not approve unrelated future edits.
+Installed-package checks, direct runners and generated-script signing/warning
+defaults follow the canonical developer First Principles.

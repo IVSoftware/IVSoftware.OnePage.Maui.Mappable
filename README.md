@@ -1,55 +1,33 @@
-> [!WARNING]
-> ```text
->             VERSION 1.0.0 — BETA
->        MORE BETA VERSIONS ARE COMING
->
-> ALL METHODS AND PROPERTIES IN THIS PACKAGE --
->        EVEN THOSE BASED ON REAL CODE --
->           ARE ENTIRELY FICTIONAL.
->
->    REFERENCES TO PUBLISHED NUGET BUNDLES
->        IN THE REAL IVS ECOSYSTEM ARE
->            IMPERSONATED...POORLY.
->
->       THE FOLLOWING CODEBASE CONTAINS
->  COARSE WORKING ASSUMPTIONS AND DUE TO ITS BETA
->       NATURE IT SHOULD NOT BE ADOPTED
->                  BY ANYONE.
-> ```
-
 # IVSoftware.OnePage.Maui.Mappable
 
-.NET MAUI class library for OnePage mappable components.
+The native presentation side of a portable OnePage component. Keep the MAUI
+control's native inheritance and the application's BindingContext while its
+portable lateral owns shared behavior and model identity.
 
-## NuGet package
+Enums describe component identity and relationships. XBoundObject binds the
+retained runtime objects to the shared XElement model. The native lateral
+presents that behavior rather than introducing another model or identity owner.
 
-Package ID: IVSoftware.OnePage.Maui.Mappable
+## Canonical starting point
 
-Version: 1.0.0-beta.0
+Use the package's `snippets/opmaui.snippet` together with `opportable` from
+IVSoftware.OnePage.Portable.Mappable. For the same bare name `StatusView`, they
+produce `IOnePageStatusView`, `OPStatusViewImpl` and `OPStatusView`.
+Only the two canonical snippet files remain; the obsolete opplatform file has been removed.
 
-This initial beta establishes the package scaffold. Component implementations and a stable public API are pending.
+See the package [ReadMe](IVSoftware.OnePage.Maui.Mappable/ReadMe.md) for import and
+usage, [AGENT.README.md](AGENT.README.md) for construction and PCI details, and
+[release notes](RELEASE-NOTES.md) for the snippet/documentation refresh.
 
-Build and generate the package from a Visual Studio Developer Command Prompt:
+## Source scope
 
-    msbuild IVSoftware.OnePage.Maui.Mappable.sln -restore -p:Configuration=Release
+Keep this checkout beside Portable Mappable. Interface contracts come from the
+published IVSoftware.OnePage.Portable.Interface package. The platform library
+references those portable owners. Current helpers coordinate native/bindable
+property notifications, declared peer exchanges and native component lifetime
+reporting. Application navigation policy, domain models and component layout
+remain with their established owners.
 
-The package is generated in IVSoftware.OnePage.Maui.Mappable/bin/Release/. Builds use the IVSoftware metadata and external assembly signing conventions.
-
-## Demo
-
-The root solution contains the library and its sibling `IVSoftware.OnePage.Maui.Mappable.Demo` application.
-Open `IVSoftware.OnePage.Maui.Mappable.sln` in Visual Studio and select
-`IVSoftware.OnePage.Maui.Mappable.Demo` as the startup project.
-
-The demo is a branded starter shell matching the Deck demos. Component implementations
-and interactive examples are pending.
-
-To launch on Windows without assembly signing or NuGet package generation:
-
-    dotnet run --project IVSoftware.OnePage.Maui.Mappable.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false
-
-## Source arrangement
-
-The library references the sibling IVSoftware.OnePage.Portable.Mappable project.
-The demo references its matching platform library. This is a starter shell;
-platform mappable behavior and interactive examples remain pending.
+The demo and platform targets have their own build/runtime validation scope.
+Compiling generated snippet code against the maintained shared MAUI helpers does
+not establish Android/iOS handler behavior or a signed multi-target package release.

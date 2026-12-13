@@ -26,9 +26,6 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-	</ItemGroup>
 
   <PropertyGroup>
     <Title>IVSoftware.OnePage.Maui.Mappable</Title>
@@ -51,11 +48,11 @@
     <Authors>Thomas C. Gregor</Authors>
     <Owners>IVSoftware LLC</Owners>
     <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile>ReadMe.md</PackageReadmeFile>
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Initial 1.0.0-beta.0 package scaffold for OnePage mappable components on .NET MAUI. No stable API guarantee.</PackageReleaseNotes>
+    <PackageReleaseNotes>Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
@@ -65,28 +62,40 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\README.md" Pack="true" PackagePath="/" />
+    <None Remove="ReadMe.md;snippets/opmaui.snippet" />
+    <None Remove="Resources\Fonts\icon-basics\config.json" />
+    <None Remove="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
+    <None Include="ReadMe.md" Pack="true" PackagePath="/" />
+    <None Include="../AGENT.README.md" Pack="true" PackagePath="/" />
+    <None Include="../RELEASE-NOTES.md" Pack="true" PackagePath="/" />
+    <None Include="snippets/opmaui.snippet" Pack="true" PackagePath="snippets/" />
     <None Remove="img\ivs-nuget-logo.8.png" />
+    <EmbeddedResource Include="Resources\Fonts\icon-basics\config.json" />
     <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="ivs-nuget-logo.8.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-beta.3" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
-    <PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
-    <PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.1-beta" />
-    <PackageReference Include="IVSoftware.Portable.Threading" Version="2.0.0" />
-    <PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-  </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+        <PackageReference Include="IVSoftware.Portable.Common" Version="1.1.2" />
+        <PackageReference Include="IVSoftware.Portable.Disposable" Version="2.0.0" />
+        <PackageReference Include="IVSoftware.Portable.Xml.Linq.XBoundObject" Version="2.1.2-rc" />
+        <PackageReference Include="IVSoftware.Portable.Threading" Version="2.0.0" />
+        <PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="2.0.0-rc" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Platforms\Android\" />
     <Folder Include="Platforms\iOS\" />
     <Folder Include="Platforms\MacCatalyst\" />
     <Folder Include="Platforms\Windows\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiFont Include="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
   </ItemGroup>
 </Project>
