@@ -1,104 +1,64 @@
 # IVSoftware.OnePage.Maui.Mappable
 
-Keep the native control you need, and give it a portable peer. The composed
-`MauiPropertyChangedInterop` handles Property Changed Interop (PCI), while your
-control keeps its native inheritance and your app keeps its own `BindingContext`.
+Keep the native control you need, and give its behavior a portable home.
+OnePage's portable peer owns component behavior and model identity; the MAUI
+lateral presents it through a native control while your application keeps its
+own BindingContext.
 
-## Use the snippet
+Declarative enums describe identities and relationships. XBoundObject binds live
+enum and object instances to an inspectable XElement model, so components can
+find collaborators through identity and contracts. A portable component can be
+developed headless and later presented by its native peer.
 
-The package includes `snippets/opmaui.snippet`. Find it in the restored package
-folder, normally beneath `%USERPROFILE%\.nuget\packages`.
+## The canonical pair
 
-In Visual Studio, open **Tools > Code Snippets Manager**, select **Visual C#**, and
-import the file. Type `opmaui` in your C# file and press **Tab** twice. Set `name`
-to match the portable class, such as `StatusView`, and choose a native `base`,
-such as `ContentView` or `Button`. Add the using directives listed at the top of
-the expansion to your file.
-The [Visual Studio import guide](https://learn.microsoft.com/en-us/visualstudio/ide/walkthrough-creating-a-code-snippet?view=visualstudio)
-shows the import steps.
+This package includes `snippets/opmaui.snippet`.
+**IVSoftware.OnePage.Portable.Mappable** includes the matching
+`snippets/opportable.snippet`. These supersede the older generic `opplatform`
+and earlier lateral boilerplate for new Mappable components.
 
-Create `StatusViewImpl` in your portable project with the `opportable` snippet
-from **IVSoftware.OnePage.Portable.Mappable**.
+Import the files with **Tools > Code Snippets Manager > Visual C# > Import**.
+They are in the restored package folders, normally beneath
+`%USERPROFILE%\.nuget\packages`. Type `opportable` or `opmaui` and press **Tab**
+twice.
 
-## Write it yourself
+Use the same bare `name` in both expansions, without prefixes or suffixes:
+`StatusView` produces the shared `IOnePageStatusView` contract, the portable
+`OPStatusViewImpl` and the native `OPStatusView`. Choose the native `base`,
+such as `ContentView` or `Button`, when expanding opmaui. Add the portable
+component's namespace import when the two projects use different namespaces.
 
-With that portable peer in place, this is a complete code-only MAUI control:
+The shared contract derives from IOnePageMappable, not from the portable context
+role. The generated platform forwards XOP, XBA, identity and model admission to
+its retained portable owner. It does not create a second owner for those values.
 
-```csharp
-using System;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Xml.Linq;
-using IVSoftware.OnePage.Maui.Mappable;
-using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable.Mappable;
-using IVSoftware.Portable.Xml.Linq;
-using Microsoft.Maui.Controls;
+Either side can start the pair: `new OPStatusView()` creates its portable peer;
+`new OPStatusViewImpl()` can discover the public native candidate when its
+assembly is loaded. PreviewType gives the application a choice when discovery
+cannot settle a role. The portable object remains valid when no native peer exists.
 
-public class StatusView : ContentView, IMauiPropertyChangedInterop
-{
-    public StatusView() => PCI.Attach(new StatusViewImpl(this));
+## Extend the component
 
-    public StatusView(IOnePagePortableContext portable) => PCI.Attach(portable);
+Keep your component-specific properties and behavior in your partial classes.
+The platform scaffold uses the existing MAUI property-change and two-way-binding
+helpers under the portable peer's shared PCI authority. Keep native initialization,
+reciprocal attachment and PlatformComponentCreated ordering intact.
 
-    private MauiPropertyChangedInterop PCI
-    {
-        get
-        {
-            if (_pci is null)
-            {
-                _pci = new(this, name => base.OnPropertyChanged(name), OnPropertyChanged);
-            }
-            return _pci;
-        }
-    }
-    private MauiPropertyChangedInterop? _pci;
+Native handler availability does not imply completed layout or visibility.
+The current template supplies the common scaffolding; it does not implement
+application navigation, domain storage or component-specific layout.
 
-    public IOnePagePortableContext PortableContext => PCI.PortableContext;
-    public IOnePagePlatformContext PlatformContext => this;
-    public Enum OnePageId { get => PortableContext.OnePageId; set => PortableContext.OnePageId = value; }
-    public XElement XOP => PortableContext.XOP;
-    public XElement PXOP { get => PortableContext.PXOP; set => PortableContext.PXOP = value; }
-    public DualKeyLookup? DKL => PortableContext.DKL;
-
-    IOnePagePortableContext IOnePagePlatformContext.PortableContext
-    {
-        get => PortableContext;
-        set => PCI.Attach(value);
-    }
-
-    protected new virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
-        PCI.OnPropertyChanged(propertyName);
-
-    protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs e) =>
-        PCI.OnPropertyChanged(sender, e);
-
-    public new event PropertyChangedEventHandler? PropertyChanged;
-
-    void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification) =>
-        PropertyChanged?.Invoke(notification.Sender, notification.Args);
-}
-```
-
-Start with `new StatusView()` or let `new StatusViewImpl()` discover the platform
-peer. The pair shares one portable owner and one model node.
-
-For component-specific values, override the `(sender, e)` method, apply the values,
-and call `base.OnPropertyChanged(sender, e)`. PCI coordinates the notifications;
-your component supplies the value projection.
-
+See the packaged `AGENT.README.md` for a source-oriented field guide and
+`RELEASE-NOTES.md` for the snippet/documentation refresh.
 
 ## OnePage XAML namespace
 
-Use the same declaration for OnePage Mappable and Clickables:
+The OnePage packages use this shared namespace URI:
 
 ```xml
 xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
 ```
 
-MAUI PCI helpers live in `IVSoftware.OnePage.Maui.Mappable`; the capability name
-stays singular. This assembly registers its own namespaces and the referenced
-Portable Mappable namespaces through `XmlnsDefinition`. Portable libraries remain
-independent of MAUI. The URI, including its trailing slash, stays stable across
-package versions. Each package contributes its own registrations without creating
-a dependency on every other OnePage package.
+Each contributing package registers its own namespaces. Your new app-owned
+component still uses its own CLR/XAML namespace unless you register that assembly.
+The portable foundation retains no MAUI dependency.

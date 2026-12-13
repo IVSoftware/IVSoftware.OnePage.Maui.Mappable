@@ -5,6 +5,7 @@
 			<Title>Canonical OnePage Platform Lateral</Title>
 			<Author>IVSoftware,LLC</Author>
 			<Shortcut>opmaui</Shortcut>
+            <Description>Canonical native lateral paired with opportable; choose the same bare component name and a native MAUI base.</Description>
 		</Header>
 		<Snippet>
 			<Imports>
@@ -24,16 +25,22 @@
 					<Namespace>IVSoftware.Portable.Common.Attributes</Namespace>
 				</Import>
 				<Import>
-					<Namespace>IVSoftware.OnePage.Portable.Mappable</Namespace>
+					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable</Namespace>
+                </Import>
+                <Import>
+                    <Namespace>IVSoftware.OnePage.Portable.Mappable</Namespace>
 				</Import>
 				<Import>
-					<Namespace>IVSoftware.OnePage.Portable.Mappable.Attributes</Namespace>
+					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable.Attributes</Namespace>
 				</Import>
 				<Import>
 					<Namespace>IVSoftware.OnePage.Portable.Mappable.Events</Namespace>
 				</Import>
 				<Import>
-					<Namespace>IVSoftware.OnePage.Portable.Mappable.PCI</Namespace>
+					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable.PCI</Namespace>
+                </Import>
+                <Import>
+                    <Namespace>IVSoftware.OnePage.Portable.Mappable.PCI</Namespace>
 				</Import>
 				<Import>
 					<Namespace>IVSoftware.Portable.Xml.Linq</Namespace>
@@ -62,13 +69,13 @@
 /// <summary>
 /// Implement IOnePage$name$ in a separate class/file.
 /// </summary>
-partial class OP$name$ : IOnePage$name$ { }
+public partial class OP$name$ : IOnePage$name$ { }
 
 /// <summary>
 /// Presents the portable boilerplate peer through the selected native control.
 /// </summary>
 [Agent(AgentGuidance.ExplicitlyNotApproved)]
-partial class OP$name$ : $base$, IOnePagePlatformContext
+public partial class OP$name$ : $base$, IOnePagePlatformContext
 {
     /// <summary>
     /// Creates the portable peer around this platform endpoint.
@@ -139,7 +146,7 @@ partial class OP$name$ : $base$, IOnePagePlatformContext
 
     public IOnePagePlatformContext PlatformContext => this;
 
-    public InheritedNativeBinding[] InheritedNativeBindings => [];
+
 
     private void InitializeComponent()
     {
@@ -179,13 +186,15 @@ partial class OP$name$ : $base$, IOnePagePlatformContext
 
     public XElement XOP => PortableContext.XOP;
 
+    public XBoundAttribute XBA => PortableContext.XBA;
+
     public XElement PXOP
     {
         get => PortableContext.PXOP;
         set => PortableContext.PXOP = value;
     }
 
-    public DualKeyLookup? DKL => PortableContext.DKL;
+    public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
 
     /// <summary>
     /// Replays pending native notifications after reciprocal peer attachment.
