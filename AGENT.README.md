@@ -10,7 +10,9 @@ Source paths below are relative to this repository.
 Start with the packaged `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`.
 Expand the sibling Portable Mappable's opportable template with the same bare
 component name. The result is IOnePageName, OPNameImpl and OPName. These are the
-only generic snippet files; the superseded opplatform file has been removed.
+paired component templates. MAUI Mappable also ships `snippets/opxbvp.snippet`
+for a two-way bindable-property declaration, making three snippets across the
+two packages. The superseded opplatform file has been removed.
 
 Use a native base that fits the component. Do not replace it with a template,
 another control or a different layout just to obtain OnePage behavior.

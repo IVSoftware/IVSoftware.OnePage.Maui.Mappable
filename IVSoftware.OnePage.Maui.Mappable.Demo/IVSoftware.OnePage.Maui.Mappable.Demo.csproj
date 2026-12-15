@@ -38,4 +38,7 @@
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.4" />
+  </ItemGroup>
 </Project>

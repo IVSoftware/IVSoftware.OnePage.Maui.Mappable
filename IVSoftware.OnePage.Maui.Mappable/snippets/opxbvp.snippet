@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet"><CodeSnippet Format="1.0.0">
+		<Header>
+			<Title>XAML Bindable Var Property PCI</Title>
+			<Author>IVSoftware,LLC</Author>
+			<Shortcut>opxbvp</Shortcut>
+		</Header>
+		<Snippet>
+			<Declarations>
+				<Literal>
+					<ID>type</ID>
+					<Default>Type</Default>
+				</Literal>
+				<Literal>
+					<ID>name</ID>
+					<Default>Name</Default>
+				</Literal>
+				<Literal>
+					<ID>this</ID>
+					<Default>Class</Default>
+				</Literal>
+			</Declarations>
+			<Code Language="CSharp">
+				<![CDATA[public static readonly BindableProperty $name$Property =
+            BindableProperty.Create(
+                nameof($name$),
+                typeof($type$),
+                typeof($this$),
+                defaultValue: null,
+                defaultBindingMode: BindingMode.TwoWay);]]>
+			</Code>
+		</Snippet>
+	</CodeSnippet></CodeSnippets>

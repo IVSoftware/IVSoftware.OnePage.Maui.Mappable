@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
-	<CodeSnippet Format="1.0.0">
+<?xml version="1.0" encoding="utf-8"?><CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet"><CodeSnippet Format="1.0.0">
 		<Header>
 			<Title>Canonical OnePage Platform Lateral</Title>
 			<Author>IVSoftware,LLC</Author>
 			<Shortcut>opmaui</Shortcut>
-            <Description>Canonical native lateral paired with opportable; choose the same bare component name and a native MAUI base.</Description>
 		</Header>
 		<Snippet>
 			<Imports>
@@ -25,10 +22,7 @@
 					<Namespace>IVSoftware.Portable.Common.Attributes</Namespace>
 				</Import>
 				<Import>
-					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable</Namespace>
-                </Import>
-                <Import>
-                    <Namespace>IVSoftware.OnePage.Portable.Mappable</Namespace>
+					<Namespace>IVSoftware.OnePage.Portable.Mappable</Namespace>
 				</Import>
 				<Import>
 					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable.Attributes</Namespace>
@@ -37,10 +31,7 @@
 					<Namespace>IVSoftware.OnePage.Portable.Mappable.Events</Namespace>
 				</Import>
 				<Import>
-					<Namespace>IVSoftware.OnePage.Portable.Interface.Mappable.PCI</Namespace>
-                </Import>
-                <Import>
-                    <Namespace>IVSoftware.OnePage.Portable.Mappable.PCI</Namespace>
+					<Namespace>IVSoftware.OnePage.Portable.Mappable.PCI</Namespace>
 				</Import>
 				<Import>
 					<Namespace>IVSoftware.Portable.Xml.Linq</Namespace>
@@ -51,7 +42,7 @@
 				<Import>
 					<Namespace>IVSoftware.OnePage.Maui.Mappable</Namespace>
 				</Import>
-			</Imports>
+			<Import><Namespace>IVSoftware.OnePage.Portable.Interface.Mappable</Namespace></Import><Import><Namespace>IVSoftware.OnePage.Portable.Interface.Mappable.PCI</Namespace></Import></Imports>
 			<Declarations>
 				<Literal>
 					<ID>name</ID>
@@ -65,11 +56,9 @@
 				</Literal>
 			</Declarations>
 			<Code Language="CSharp">
-				<![CDATA[
-/// <summary>
-/// Implement IOnePage$name$ in a separate class/file.
-/// </summary>
-public partial class OP$name$ : IOnePage$name$ { }
+				<![CDATA[[OnePageSnippetGuidance("Recommended: Copy to a separate file to implement the specialized interface.")]
+partial class OP$name$ : IOnePage$name$ 
+{ }
 
 /// <summary>
 /// Presents the portable boilerplate peer through the selected native control.
@@ -146,8 +135,6 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
 
     public IOnePagePlatformContext PlatformContext => this;
 
-
-
     private void InitializeComponent()
     {
         // Initialize event-to-eventCommand mappings here.
@@ -186,8 +173,6 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
 
     public XElement XOP => PortableContext.XOP;
 
-    public XBoundAttribute XBA => PortableContext.XBA;
-
     public XElement PXOP
     {
         get => PortableContext.PXOP;
@@ -195,6 +180,8 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
     }
 
     public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
+
+    public XBoundAttribute XBA => ((IOnePageMappable)PortableContext).XBA;
 
     /// <summary>
     /// Replays pending native notifications after reciprocal peer attachment.
@@ -277,7 +264,7 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
 
     private void OnPortablePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (ReferenceEquals(sender, _portableContext))
+        if (ReferenceEquals(sender, PortableContext))
         {
             OnPropertyChanged(sender, e);
         }
@@ -324,5 +311,4 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
 ]]>
 			</Code>
 		</Snippet>
-	</CodeSnippet>
-</CodeSnippets>
+	</CodeSnippet></CodeSnippets>

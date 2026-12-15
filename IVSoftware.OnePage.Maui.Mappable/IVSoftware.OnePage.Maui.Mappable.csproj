@@ -52,7 +52,7 @@
     <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved. Retire the unused composed PCI prototype before first publication; the Nemesis-owned canonical snippet bench passes all 12 managed cases.</PackageReleaseNotes>
+    <PackageReleaseNotes>Includes opxbvp for two-way bindable-property declarations. Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved. Retire the unused composed PCI prototype before first publication; the Nemesis-owned canonical snippet bench passes all 12 managed cases.</PackageReleaseNotes>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
@@ -62,13 +62,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="ReadMe.md;snippets/opmaui.snippet" />
+    <None Remove="ReadMe.md;snippets/opmaui.snippet;snippets/opxbvp.snippet" />
     <None Remove="Resources\Fonts\icon-basics\config.json" />
     <None Remove="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
     <None Include="ReadMe.md" Pack="true" PackagePath="/" />
     <None Include="../AGENT.README.md" Pack="true" PackagePath="/" />
     <None Include="../RELEASE-NOTES.md" Pack="true" PackagePath="/" />
     <None Include="snippets/opmaui.snippet" Pack="true" PackagePath="snippets/" />
+    <None Include="snippets/opxbvp.snippet" Pack="true" PackagePath="snippets/" />
     <None Remove="img\ivs-nuget-logo.8.png" />
     <EmbeddedResource Include="Resources\Fonts\icon-basics\config.json" />
     <None Include="img\ivs-nuget-logo.8.png" Pack="true" PackagePath="ivs-nuget-logo.8.png" />
@@ -97,5 +98,8 @@
 
   <ItemGroup>
     <MauiFont Include="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.4" />
   </ItemGroup>
 </Project>
