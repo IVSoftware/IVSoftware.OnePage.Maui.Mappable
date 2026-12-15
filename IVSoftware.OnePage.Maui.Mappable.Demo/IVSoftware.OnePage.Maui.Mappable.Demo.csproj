@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)..\OnePage.Source.props" Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
 
   <PropertyGroup>
     <TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -36,12 +37,14 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj" />
     <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
     <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables.csproj" />
     <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Deck\IVSoftware.OnePage.Maui.Deck\IVSoftware.OnePage.Maui.Deck.csproj" />
     <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.5" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.5" Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
   </ItemGroup>
 </Project>

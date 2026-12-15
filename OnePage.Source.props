@@ -1,0 +1,8 @@
+<Project>
+  <!-- Persistent settings for the IVSoftware.OnePage.Maui.Mappable solution identity. -->
+  <!-- Either source flag selects the compatible Mappable and Interface source chain. -->
+  <PropertyGroup>
+    <OPDebugWithMappableSource>false</OPDebugWithMappableSource>
+    <OPDebugWithInterfaceSource>true</OPDebugWithInterfaceSource>
+  </PropertyGroup>
+</Project>
