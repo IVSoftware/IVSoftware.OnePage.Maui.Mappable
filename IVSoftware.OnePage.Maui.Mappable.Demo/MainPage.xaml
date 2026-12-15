@@ -67,7 +67,10 @@
                 HorizontalTextAlignment="Center"
                 TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
             <op:OPClickableStack
+                x:Name="opstk"
                 Grid.Row="3"
+                BackgroundColor="CornflowerBlue"
+                HeightRequest="40"
                 Configuration="{x:Type op:AddEditDeleteMore}"/>
         </Grid>
     </op:OPDeckHost>
