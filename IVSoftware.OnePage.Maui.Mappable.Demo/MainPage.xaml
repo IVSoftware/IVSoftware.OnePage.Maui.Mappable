@@ -17,7 +17,7 @@
         x:Name="DeckHost">
         <Grid
             Padding="32,28"
-            RowDefinitions="Auto,*,Auto"
+            RowDefinitions="Auto,*,Auto, Auto"
             RowSpacing="24">
             <Label
                 Text="ONEPAGE"
@@ -66,6 +66,9 @@
                 CharacterSpacing="2"
                 HorizontalTextAlignment="Center"
                 TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
+            <op:OPClickableStack
+                Grid.Row="3"
+                Configuration="{x:Type op:AddEditDeleteMore}"/>
         </Grid>
     </op:OPDeckHost>
 </ContentPage>
