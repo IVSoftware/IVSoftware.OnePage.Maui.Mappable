@@ -36,3 +36,24 @@ Verified on Astralis:
 - Android and iOS were not built or run. Existing target frameworks and platform implementation code were preserved. Live Visual Studio IntelliSense was not rechecked in this increment.
 
 Evidence: [source graph and canonical package verification](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/deckhost-source/source-provenance.json>), [build log](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/deckhost-source/build.log>), [startup record](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/deckhost-source/startup.json>), and [startup screenshot](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/deckhost-source/startup.png>).
+
+
+### Dedicated clickable-stack workshop — December 15, 2026
+
+`IVSoftware.OnePage.Maui.OPClickableStack.Demo` is included under `OnePage.Demo.Sources`. This is the focused workshop with a vertical modal stack, horizontal command stack, and demo buttons for cycling their presets, plus click/status feedback.
+
+Its `.csproj` imports the existing `OnePage.Source.props` only for the Mappable solution identity. Conditional package/project references select maintained MAUI Mappable and Interface sources when either existing source flag is enabled. Its existing Portable Mappable project reference remains in place. No new settings file or source flag was introduced.
+
+The original Clickables solution retains the demo's prior reference selection. Direct project restore/build commands use `/p:SolutionName=IVSoftware.OnePage.Maui.Mappable`, as above. The checkout remains in its original sibling `IVSoftware.OnePage.Maui.Clickables` repository.
+
+Verified on Astralis:
+
+- Offline restore and source graph checks passed: all 10 projects in this demo's dependency chain are present in the Mappable solution, and Interface plus both Mappable libraries resolve to maintained projects.
+- All 151 remaining installed packages matched nuget.org provenance metadata and restored content hashes.
+- Windows Debug BOK: **0 errors, 7 warnings**. Debug strong-name signing was disabled for verification; warnings remained visible.
+- Windows RTS: the dedicated clickable-stack app launched with a visible responsive window and was left running.
+- Runtime limitation: the initial screen currently displays no stack buttons. Existing local diagnostics show two configured button nodes but zero buttons in the portable stack projection. Clickable behavior is not verified; this increment did not modify that preexisting library work.
+- Preserved the new project GUID assigned by the live solution; its dependency paths, configuration entries, and solution-folder membership remain intact.
+- Android and iOS were not built or run. Target frameworks, platform implementation, and application behavior were preserved. Live Visual Studio IntelliSense was not rechecked.
+
+Evidence: [source graph](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/clickablestack-source/source-provenance.json>), [build log](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/clickablestack-source/build.log>), [startup record](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/clickablestack-source/startup.json>), and [startup screenshot](<C:/Users/tgreg/.codex/visualizations/2026/12/15/01a279b5-2267-79a1-b6af-65b08793532e/clickablestack-source/startup.png>).
