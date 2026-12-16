@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import
+    Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
+
 
   <PropertyGroup>
     <TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -37,7 +40,14 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-    <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
+    <ProjectReference Include="..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithMauiMappableSource)' == 'true'" />
+    <PackageReference Include="IVSoftware.OnePage.Maui.Mappable" Version="1.0.0-beta.0" Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithMauiMappableSource)' != 'true'" />
   </ItemGroup>
 
+
+  <ItemGroup Label="OnePageTransitiveSourceOverrides">
+    <ProjectReference
+      Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
+      Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
+  </ItemGroup>
 </Project>
