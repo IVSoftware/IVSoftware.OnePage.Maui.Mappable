@@ -1,61 +1,75 @@
-# Persistent OnePage source selection
+# Independent OnePage source selection
 
-Edit OnePage.Source.props beside IVSoftware.OnePage.Maui.Mappable.sln. It is
-also visible under OnePage.Source.Settings in Solution Explorer. The participating
-project files import this saved file only when SolutionName is IVSoftware.OnePage.Maui.Mappable. Other solutions and standalone project contexts keep their original package references. Visual Studio design-time
-evaluation and command-line builds read the same settings without environment
-variables, custom configurations or C# compilation symbols.
+The settings owner is `D:\Codex\IVSoftware\OnePage (Prisma)\OnePage.Source.prop`,
+outside the repositories. It is visible under `OnePage.Source.Settings` in the
+checkpoint and MAUI Mappable solutions. Keep this required file beside the
+sibling repository checkouts when reproducing the workspace on another machine.
+The historical `OnePage.Source.props` inside Maui.Mappable forwards to it and
+contains no independent settings.
+
+## Three switches
+
+All switches default to false. Edit the values in the shared file:
 
 ```xml
-<PropertyGroup>
-  <OPDebugWithMappableSource>false</OPDebugWithMappableSource>
-  <OPDebugWithInterfaceSource>true</OPDebugWithInterfaceSource>
-</PropertyGroup>
+<OPDebugWithInterfaceSource Condition="'$(OPDebugWithInterfaceSource)' == ''">false</OPDebugWithInterfaceSource>
+<OPDebugWithPortableMappableSource Condition="'$(OPDebugWithPortableMappableSource)' == ''">false</OPDebugWithPortableMappableSource>
+<OPDebugWithMauiMappableSource Condition="'$(OPDebugWithMauiMappableSource)' == ''">false</OPDebugWithMauiMappableSource>
 ```
 
-Either source flag selects Portable.Mappable, Maui.Mappable and Portable.Interface source together. The two current source contracts require each other. OPDebugWithInterfaceSource therefore implies Mappable source, and OPDebugWithMappableSource includes its required Interface source. Today only OPDebugWithInterfaceSource is true.
+Each switch selects only its own repository. It never enables another switch.
+Source references require Configuration=Debug AND the corresponding switch=true.
+Debug alone uses packages for these three dependencies. Release uses packages
+regardless of switch values. These are MSBuild properties, not C# symbols.
+The old coupled `OPDebugWithMappableSource` property is retired.
 
-The settings are independent of Debug and Release. Set both to false to retain
-the original package references and versions. The current unguarded deck DKL
-override requires the maintained Mappable contract; the older pinned package
-does not support that override. Returning those source consumers to packages
-therefore also requires adopting published packages with the matching APIs.
+All 38 main project files explicitly import the shared file, without a solution
+identity condition, so IDE, solution and standalone project evaluation use the
+same selection. Test projects and verification harnesses are explicitly excluded.
 
-## Windows BOK
+Every existing direct dependency on Interface, Portable Mappable or MAUI Mappable
+has an exclusive PackageReference/ProjectReference pair. Existing package versions
+are preserved. Former source-only consumers use these published package defaults:
 
-Allow Visual Studio to reload changed project/solution files, then restore.
-Acceptance includes no IntelliSense error on OPDeckImpl.DKL in the deck source;
-a successful command-line build alone does not establish that IDE result.
+| Repository | Published fallback |
+|---|---|
+| Portable.Interface | 1.0.0-beta.5 |
+| Portable.Mappable | 1.0.0-beta.3 |
+| Maui.Mappable | 1.0.0-beta.0 |
 
-```powershell
-dotnet build .\IVSoftware.OnePage.Maui.Mappable.Demo\IVSoftware.OnePage.Maui.Mappable.Demo.csproj -c Debug -f net10.0-windows10.0.19041.0 /p:SolutionName=IVSoftware.OnePage.Maui.Mappable /p:SignAssembly=false /p:GeneratePackageOnBuild=false /p:TreatWarningsAsErrors=false /p:WarningsAsErrors=
-```
+Other dependencies retain their existing references. Repositories without an
+adopted published package remain source dependencies. No source copies, package
+repacks, automatic restores or source-availability fallbacks are introduced.
 
-The direct-project command supplies only the solution identity; source flags remain saved in OnePage.Source.props. Visual Studio already supplies that identity when the solution is open.
+After publishing a core package, deliberately adopt its version in the consumers,
+then set its switch=false to return to packages. The switch does not update pinned
+package versions or publish packages. A package's transitive dependencies remain
+those of the published artifact; the switch controls authored project references,
+not the internals of immutable published packages. Consumers that inherit a core contract
+through another dependency also get a conditional direct source override for that
+contract. When its switch is false, their original transitive package behavior
+remains in place. No extra package-version pin is added for these overrides.
 
-Do not override TargetFrameworks across this graph: portable projects retain
-netstandard2.0. This Windows verification does not establish Android or iOS
-build/runtime behavior. Stop at BOK; do not deploy or launch the app.
+## Extending the mechanism
 
-## Required source checkout
+Use one switch per repository. For a newly published repository, add a default-false
+property here and corresponding exclusive reference pairs to its direct consumers.
+Keep the Debug gate on source references and preserve deliberate package versions.
+Do not couple switches, key them to solution names or add compilation symbols.
 
-Keep these repositories as siblings under OnePage (Prisma), with their existing
-repository/project/project.csproj layout:
+## Build order and verification
 
-- IVSoftware.OnePage.Portable.Interface
-- IVSoftware.OnePage.Portable.Mappable and IVSoftware.OnePage.Maui.Mappable
-- IVSoftware.OnePage.Portable.Clickables and IVSoftware.OnePage.Maui.Clickables
-- IVSoftware.OnePage.Portable.Views and IVSoftware.OnePage.Maui.Views
-- IVSoftware.OnePage.Portable.Deck and IVSoftware.OnePage.Maui.Deck
-- IVSoftware.OnePage.Portable.NavSearchBar
-- IVSoftware.OnePage.Portable.Demo
+Commit.All.Repos uses explicit solution build dependencies:
+Interface -> Portable Mappable -> platform Mappables -> Portable Clickables ->
+platform Clickables -> remaining libraries and demos. These order source builds;
+they do not substitute source assemblies for a selected package. Individual
+project builds follow their evaluated ProjectReference graph.
 
-The Mappable MAUI demo and these eleven libraries import the solution-owned
-settings for the Mappable solution identity. That file is required when this solution selects the sibling-source checkout.
-Existing project references remain in place. External support packages and the
-separately pinned Nemesis package-verification bench retain their dependencies.
-There is no automatic package fallback when selected source is missing.
+This increment stops after reference evaluation. It does not assert BOK, IDE
+IntelliSense acceptance, or Android/iOS/Windows runtime behavior. All eight Debug
+selections may be evaluated without building; API compatibility fixes across those
+combinations remain outside scope. Missing selected source paths are failures;
+there is no silent package fallback.
 
-Automatic package generation is disabled while either source flag is true.
-Original package versions and project-wide signing policy are preserved.
-OnePageUseSource is retired and no longer participates in reference selection.
+Evaluation evidence and scripts are under
+`../Commit.All.Repos/verification/source-switches-20261216/`.

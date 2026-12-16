@@ -1,8 +1,4 @@
 <Project>
-  <!-- Persistent settings for the IVSoftware.OnePage.Maui.Mappable solution identity. -->
-  <!-- Either source flag selects the compatible Mappable and Interface source chain. -->
-  <PropertyGroup>
-    <OPDebugWithMappableSource>false</OPDebugWithMappableSource>
-    <OPDebugWithInterfaceSource>true</OPDebugWithInterfaceSource>
-  </PropertyGroup>
+  <!-- Compatibility entry point; the umbrella-root file owns all settings. -->
+  <Import Project="$(MSBuildThisFileDirectory)..\OnePage.Source.prop" />
 </Project>

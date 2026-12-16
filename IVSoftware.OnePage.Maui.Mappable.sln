@@ -35,7 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OnePage.Source.Settings", "OnePage.Source.Settings", "{06696B2D-7744-4B79-B6D0-FE2BA560ED73}"
 	ProjectSection(SolutionItems) = preProject
-		OnePage.Source.props = OnePage.Source.props
+		..\OnePage.Source.prop = ..\OnePage.Source.prop
+		SOURCE-BUILD.md = SOURCE-BUILD.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.DeckHost.Demo", "..\IVSoftware.OnePage.Maui.Deck\IVSoftware.OnePage.Maui.DeckHost.Demo\IVSoftware.OnePage.Maui.DeckHost.Demo.csproj", "{8FD351C1-A732-92F6-3594-E568B91664A0}"
