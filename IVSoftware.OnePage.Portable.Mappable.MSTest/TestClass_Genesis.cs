@@ -1,5 +1,6 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
+using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.WinOS.MSTest.Extensions;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 
@@ -10,8 +11,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
     [Agent(AgentGuidance.ExplicitlyNotApproved)]
     public sealed class TestClass_Genesis
     {
-#if false && ABSTRACT
-        
+#if false && GENESIS_ABSTRACT        
         #region O N E    P A G E    D E F I N I T I O N S
         XOP means XElement for OnePage.
         OPM means OnePageMappable (some concrete implemented of IOnePageMappable).
@@ -24,15 +24,27 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         This bound OPID is allowed to be IsAuto().
         #endregion G E N E S I S    I N V A R I A N T S
         
-        #region G E N E S I S
+        #region G E N E S I S   D K L
         Genesis detects when OPM objects join as XBoundAttribute, for example when:
         - An XOP joins Framework
         - An XBA joins an XOP (but only if XOP has already joined the Framework)
-        #endregion G E N E S I S
 
+        Genesis arbitrates the best OPID and distributes it uniformly on the XOP.
+        In the absence of [DualKeyLookupIgnore], Genesis looks for a DKL ancestor and cross-indexes the OPID<=>XOP.
+        It does not replace an identical KVP.
+        #endregion G E N E S I S    D K L
+        
+        #region G E N E S I S   B R I S K
+        The ascension does not stop at the DKL, which itself has an OPID of OnePageDualKeyLookupId which typically IsAuto().
+        The Framework.Model root hosts a brisk dictionary.
+        The ascension ends at the root, having accumulated a complex key for Brisk. 
+        E X A M P L E    o f    M U L T I P L E    D E C K
+        brisk [(OnePageDualKeyLookupId)0, StdSetting.DSL]
+        brisk [(OnePageDualKeyLookupId)1, StdSetting.DSL]
+        #endregion G E N E S I S    B R I S K
 #endif
 
-        [TestMethod]
+        [TestMethod]        
         public void Test_GenesisBatteries()
         {
             string actual, expected;
