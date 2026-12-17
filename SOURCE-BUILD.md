@@ -33,7 +33,7 @@ are preserved. Former source-only consumers use these published package defaults
 
 | Repository | Published fallback |
 |---|---|
-| Portable.Interface | 1.0.0-beta.5 |
+| Portable.Interface | 1.0.0-beta.6 |
 | Portable.Mappable | 1.0.0-beta.3 |
 | Maui.Mappable | 1.0.0-beta.0 |
 

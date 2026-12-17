@@ -1,0 +1,204 @@
+﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
+using IVSoftware.WinOS.MSTest.Extensions;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+
+
+namespace IVSoftware.OnePage.Portable.Mappable.MSTest
+{
+    [TestClass]
+    [Agent(AgentGuidance.ExplicitlyNotApproved)]
+    public sealed class TestClass_Genesis
+    {
+
+        [TestMethod]
+        public void Test_GenesisBatteries()
+        {
+            string actual, expected;
+            List<string> builder = new();
+            OPTMappableImpl opm;
+            Enum? opid;
+
+            subtest_UnattachedXOP_HasOPID();
+            subtest_GenesisBatteries2();
+            subtest_GenesisBatteries3();
+            subtest_GenesisBatteries4();
+            subtest_GenesisBatteries5();
+            subtest_GenesisBatteries6();
+            subtest_GenesisBatteries7();
+            subtest_GenesisBatteries8();
+            subtest_GenesisBatteries9();
+            subtest_GenesisBatteries10();
+
+            #region S U B T E S T S
+            void subtest_UnattachedXOP_HasOPID()
+            {
+                Framework.Model.RemoveAll();
+                opm = new OPTMappableImpl();
+                actual = opm.XOP.ToString();
+
+                // First time
+                opid = opm.OnePageId;
+                Assert.IsTrue(
+                    opid?.IsAuto(),
+                    "Expecting getter fallback, using virtual default value.");
+                // Repeat
+                var opidB4 = opid;
+                opid = opm.OnePageId;
+                Assert.AreEqual(
+                    opid,
+                    opidB4,
+                    "Expecting getter fallback id idempotent.");
+                { }
+
+
+
+                actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                actual.ToClipboardAssert("Expecting result to match.");
+                { }
+            }
+            void subtest_GenesisBatteries2()
+            {
+                opm = new OPTMappableImpl();
+                { }
+                Framework.Model.Add(opm.XOP);
+
+                actual = Framework.Model.ToString();
+                actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                actual.ToClipboardAssert("Expecting result to match.");
+                { }
+            }
+            void subtest_GenesisBatteries3()
+            {
+            }
+            void subtest_GenesisBatteries4()
+            {
+            }
+            void subtest_GenesisBatteries5()
+            {
+            }
+            void subtest_GenesisBatteries6()
+            {
+            }
+            void subtest_GenesisBatteries7()
+            {
+            }
+            void subtest_GenesisBatteries8()
+            {
+            }
+            void subtest_GenesisBatteries9()
+            {
+            }
+            void subtest_GenesisBatteries10()
+            {
+            }
+            #endregion S U B T E S T S
+        }
+
+
+        [TestMethod]
+        public void Test_GenesisUnderDKL()
+        {
+            string actual, expected;
+            List<string> builder = new();
+            OPTMappableImpl opm;
+            subtest_GenesisUnderDKL1();
+            subtest_GenesisUnderDKL2();
+            subtest_GenesisUnderDKL3();
+            subtest_GenesisUnderDKL4();
+            subtest_GenesisUnderDKL5();
+            subtest_GenesisUnderDKL6();
+            subtest_GenesisUnderDKL7();
+            subtest_GenesisUnderDKL8();
+            subtest_GenesisUnderDKL9();
+            subtest_GenesisUnderDKL10();
+
+            #region S U B T E S T S
+            void subtest_GenesisUnderDKL1()
+            {
+            }
+            void subtest_GenesisUnderDKL2()
+            {
+            }
+            void subtest_GenesisUnderDKL3()
+            {
+            }
+            void subtest_GenesisUnderDKL4()
+            {
+            }
+            void subtest_GenesisUnderDKL5()
+            {
+            }
+            void subtest_GenesisUnderDKL6()
+            {
+            }
+            void subtest_GenesisUnderDKL7()
+            {
+            }
+            void subtest_GenesisUnderDKL8()
+            {
+            }
+            void subtest_GenesisUnderDKL9()
+            {
+            }
+            void subtest_GenesisUnderDKL10()
+            {
+            }
+            #endregion S U B T E S T S
+        }
+
+
+        [TestMethod]
+        public void Test_GenesisUnderBrisk()
+        {
+            string actual, expected;
+            List<string> builder = new();
+            OPTMappableImpl opm;
+            subtest_GenesisUnderBrisk1();
+            subtest_GenesisUnderBrisk2();
+            subtest_GenesisUnderBrisk3();
+            subtest_GenesisUnderBrisk4();
+            subtest_GenesisUnderBrisk5();
+            subtest_GenesisUnderBrisk6();
+            subtest_GenesisUnderBrisk7();
+            subtest_GenesisUnderBrisk8();
+            subtest_GenesisUnderBrisk9();
+            subtest_GenesisUnderBrisk10();
+
+            #region S U B T E S T S
+            void subtest_GenesisUnderBrisk1()
+            {
+            }
+            void subtest_GenesisUnderBrisk2()
+            {
+            }
+            void subtest_GenesisUnderBrisk3()
+            {
+            }
+            void subtest_GenesisUnderBrisk4()
+            {
+            }
+            void subtest_GenesisUnderBrisk5()
+            {
+            }
+            void subtest_GenesisUnderBrisk6()
+            {
+            }
+            void subtest_GenesisUnderBrisk7()
+            {
+            }
+            void subtest_GenesisUnderBrisk8()
+            {
+            }
+            void subtest_GenesisUnderBrisk9()
+            {
+            }
+            void subtest_GenesisUnderBrisk10()
+            {
+            }
+            #endregion S U B T E S T S
+        }
+    }
+}

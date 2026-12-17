@@ -25,7 +25,7 @@ This section describes the next update in source. The project still declares
 - Describe the maintained native notification/property-exchange helpers, retained
   peer ownership, independent application BindingContext and XAML namespace.
 - The current library references published Portable.Mappable 1.0.0-beta.3 and
-  Interface 1.0.0-beta.4; source checkouts do not replace those package boundaries.
+  Interface 1.0.0-beta.6; source checkouts do not replace those package boundaries.
 
 ### Verification status
 
