@@ -10,6 +10,27 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
     [Agent(AgentGuidance.ExplicitlyNotApproved)]
     public sealed class TestClass_Genesis
     {
+#if false && ABSTRACT
+        
+        #region O N E    P A G E    D E F I N I T I O N S
+        XOP means XElement for OnePage.
+        OPM means OnePageMappable (some concrete implemented of IOnePageMappable).
+        OPID means OnePageId, a non-nullable property of OPM.
+        #endregion O N E    P A G E    D E F I N I T I O N S
+
+
+        #region G E N E S I S    I N V A R I A N T S
+        An XOP that holds any bound IOnePageMappable must always carry a bound Enum for its OnePageId (OPID).
+        This bound OPID is allowed to be IsAuto().
+        #endregion G E N E S I S    I N V A R I A N T S
+        
+        #region G E N E S I S
+        Genesis detects when OPM objects join as XBoundAttribute, for example when:
+        - An XOP joins Framework
+        - An XBA joins an XOP (but only if XOP has already joined the Framework)
+        #endregion G E N E S I S
+
+#endif
 
         [TestMethod]
         public void Test_GenesisBatteries()
