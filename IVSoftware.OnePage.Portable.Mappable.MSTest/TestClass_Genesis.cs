@@ -1,8 +1,10 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
+using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.WinOS.MSTest.Extensions;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using System.Transactions;
 
 
 namespace IVSoftware.OnePage.Portable.Mappable.MSTest
@@ -44,9 +46,12 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         #endregion G E N E S I S    B R I S K
 #endif
 
-        [TestMethod]        
+        [TestMethod, DoNotParallelize]        
         public void Test_GenesisBatteries()
         {
+            using var te = this.TestableEpoch();
+
+
             string actual, expected;
             List<string> builder = new();
             OPTMappableImpl opm;
@@ -68,28 +73,33 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             {
                 Framework.Model.RemoveAll();
                 opm = new OPTMappableImpl();
-                actual = opm.XOP.ToString();
 
                 // First time
                 opid = opm.OnePageId;
-                Assert.IsTrue(
-                    opid?.IsAuto(),
-                    "Expecting getter fallback, using virtual default value.");
-                // Repeat
-                var opidB4 = opid;
-                opid = opm.OnePageId;
-                Assert.AreEqual(
-                    opid,
-                    opidB4,
-                    "Expecting getter fallback id idempotent.");
-                { }
-
-
-
+                actual = opm.XOP.ToString();
                 actual.ToClipboardExpected();
                 { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting result to match.");
+                actual.ToClipboardAssert("Expecting auto.");
                 { }
+                expected = @" 
+<xop optm=""[OPTMappableImpl]"" opid=""[OnePageMappableId.268435456]"" />";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting auto."
+                );
+
+                // Second time
+                opid = opm.OnePageId;
+                actual = opm.XOP.ToString();
+
+                // Reuse expected
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting auto."
+                );
             }
             void subtest_GenesisBatteries2()
             {
