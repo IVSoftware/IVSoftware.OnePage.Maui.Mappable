@@ -90,8 +90,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 var deck = 
                     new OPDualKeyLookupImpl()
                     .XOP
-                    .WithCustomAutoId<OPDualKeyLookupID>(0)
-                    .WithSortAttributes<StdOnePageXAttributeName>();
+                    .WithCustomAutoId<OPDualKeyLookupID>(0);
                 deck.Name = nameof(StdOnePageXElementName.deck);
                 Framework
                     .Model
@@ -103,9 +102,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"" />
-</model>";
-
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[_OPDKLImpl_]"" />
+</model>"
+                ;
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
@@ -152,7 +151,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"" />
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDKLImpl]"" />
 </model>"
                 ;
 
@@ -171,7 +170,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"">
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDKLImpl]"">
     <xop opid=""[OPTButtonImplId.268435459]"" optb=""[OPTButtonImpl]"" />
   </deck>
 </model>"
@@ -186,7 +185,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             void subtest_JoiningObjectsAdoptOPID()
             {
-                var dkl = deck?.To<IOnePageDualKeyLookup>();
+                var dkl = deck?.To<OPDualKeyLookupImpl>();
                 Assert.IsNotNull(dkl);
                 var xop = dkl[(OPTButtonImplId)268435459];
 
