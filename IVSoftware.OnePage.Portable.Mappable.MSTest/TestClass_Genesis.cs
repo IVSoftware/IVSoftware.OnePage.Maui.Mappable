@@ -51,14 +51,22 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         {
             using var te = this.TestableEpoch();
 
+            using var local = this.WithOnDispose(
+                onInit: (sender, e) =>
+                {
+                    Framework.Model.RemoveAll();
+                },
+                onDispose: (sender, e) =>
+                {
+                    Framework.Model.RemoveAll();
+                });
 
             string actual, expected;
             List<string> builder = new();
-            OPTMappableImpl opm;
             Enum? opid;
 
             subtest_UnattachedXOP_HasOPID();
-            subtest_GenesisBatteries2();
+            subtest_JoiningObjectsAdoptOPID();
             subtest_GenesisBatteries3();
             subtest_GenesisBatteries4();
             subtest_GenesisBatteries5();
@@ -71,18 +79,15 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_UnattachedXOP_HasOPID()
             {
-                Framework.Model.RemoveAll();
-                opm = new OPTMappableImpl();
+                var opm = new OPTMappableImpl();
 
                 // First time
                 opid = opm.OnePageId;
                 actual = opm.XOP.ToString();
                 actual.ToClipboardExpected();
-                { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting auto.");
-                { }
+                { } 
                 expected = @" 
-<xop optm=""[OPTMappableImpl]"" opid=""[OnePageMappableId.268435456]"" />";
+<xop opid=""[OnePageMappableId.268435456]"" optm=""[OPTMappableImpl]"" />";
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
@@ -100,11 +105,18 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     actual.NormalizeResult(),
                     "Expecting auto."
                 );
-            }
-            void subtest_GenesisBatteries2()
-            {
-                opm = new OPTMappableImpl();
-                { }
+
+
+                actual = Framework.Model.ToString();
+                actual.ToClipboardExpected();
+                expected = @" 
+<model />";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting empty model."
+                );
                 Framework.Model.Add(opm.XOP);
 
                 actual = Framework.Model.ToString();
@@ -112,6 +124,22 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { } // <- FIRST TIME ONLY: Adjust the message.
                 actual.ToClipboardAssert("Expecting result to match.");
                 { }
+                expected = @" 
+<model>
+  <xop opid=""[OnePageMappableId.268435456]"" optm=""[OPTMappableImpl]"" />
+</model>";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting result to match."
+                );
+            }
+
+            void subtest_JoiningObjectsAdoptOPID()
+            {
+
+
             }
             void subtest_GenesisBatteries3()
             {
