@@ -83,6 +83,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_SetupDKL()
             {
+                // DKL Should join Model, asserting a custom Id of '0' on the XOP.
                 Framework
                     .Model
                     .Add(new OPDualKeyLookupImpl().XOP.WithCustomAutoId<OPDualKeyLookupID>(0));
