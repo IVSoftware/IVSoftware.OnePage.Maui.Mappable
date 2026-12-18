@@ -79,7 +79,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_UnattachedXOP_HasOPID()
             {
-                var opm = new OPTMappableImpl();
+                var opm = 
+                    new OPTMappableImpl()
+                    .WithRenameAttribute("optm", "optm1");
 
                 // First time
                 opid = opm.OnePageId;
@@ -87,7 +89,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual.ToClipboardExpected();
                 { } 
                 expected = @" 
-<xop opid=""[OnePageMappableId.268435456]"" optm=""[OPTMappableImpl]"" />";
+<xop opid=""[OnePageMappableId.268435456]"" optm1=""[OPTMappableImpl]"" />";
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
