@@ -1,6 +1,7 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Enums;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
 using IVSoftware.Portable.Disposable;
@@ -9,6 +10,7 @@ using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.WinOS.MSTest.Extensions;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using System.Transactions;
+using System.Xml.Linq;
 
 
 namespace IVSoftware.OnePage.Portable.Mappable.MSTest
@@ -68,6 +70,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             string actual, expected;
             List<string> builder = new();
             Enum? opid;
+            XElement? deck;
 
             subtest_SetupDKL();
             subtest_UnattachedXOP_HasOPID();
@@ -84,19 +87,23 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             void subtest_SetupDKL()
             {
                 // DKL Should join Model, asserting a custom Id of '0' on the XOP.
+                var deck = 
+                    new OPDualKeyLookupImpl()
+                    .XOP
+                    .WithCustomAutoId<OPDualKeyLookupID>(0)
+                    .WithSortAttributes<StdOnePageXAttributeName>();
+                deck.Name = nameof(StdOnePageXElementName.deck);
                 Framework
                     .Model
-                    .Add(new OPDualKeyLookupImpl().XOP.WithCustomAutoId<OPDualKeyLookupID>(0));
+                    .Add(deck);
                 { }
 
                 actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
-                { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting DKL with OPID.");
                 { }
                 expected = @" 
 <model>
-  <xop opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.268435456]"" />
+  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"" />
 </model>";
 
                 Assert.AreEqual(
@@ -105,22 +112,21 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     "Expecting DKL with OPID."
                 );
             }
+
             void subtest_UnattachedXOP_HasOPID()
             {
-                var opm = 
-                    new OPTMappableImpl()
-                    .WithRenameAttribute("optm", "optm1");
+                var opm = new OPTButtonImpl();
 
-                // First time
+                // First time. NOTE:
+                // From Framework.GetAutoIncrementUINT()
+                // "We *could* increment per-type, but deliberately choose not to."
+                // ∴ We are *not* expecting OnePageMappableId.268435457.
                 opid = opm.OnePageId;
                 actual = opm.XOP.ToString();
                 actual.ToClipboardExpected();
                 { }
-                // From Framework.GetAutoIncrementUINT()
-                // "We *could* increment per-type, but deliberately choose not to."
-                // ∴ We are *not* expecting OnePageMappableId.268435457.
                 expected = @" 
-<xop opid=""[OnePageMappableId.268435459]"" optm1=""[OPTMappableImpl]"" />"
+<xop opid=""[OPTButtonImplId.268435459]"" optb=""[OPTButtonImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -143,31 +149,33 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
                 actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
-                expected = @" 
-<model />";
-
-                Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting empty model."
-                );
-                Framework.Model.Add(opm.XOP);
-
-                actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
-                { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting result to match.");
                 { }
                 expected = @" 
 <model>
-  <xop opid=""[OnePageMappableId.268435456]"" optm1=""[OPTMappableImpl]"" />
-</model>";
+  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"" />
+</model>"
+                ;
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
-                    "Expecting result to match."
+                    "Expecting DKL only."
                 );
+
+                deck = Framework.Model.Element(nameof(StdOnePageXElementName.deck));
+
+                deck?.Add(opm.XOP);
+
+                actual = Framework.Model.ToString();
+                actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.0]"">
+    <xop opid=""[OPTButtonImplId.268435459]"" optb=""[OPTButtonImpl]"" />
+  </deck>
+</model>"
+                ;
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
@@ -178,8 +186,12 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             void subtest_JoiningObjectsAdoptOPID()
             {
+                var dkl = deck?.To<IOnePageDualKeyLookup>();
+                Assert.IsNotNull(dkl);
+                var xop = dkl[(OPTButtonImplId)268435459];
+
                 var opm =
-                    new OPTMappableImpl()
+                    new OPTEditViewImpl()
                     .WithRenameAttribute("optm", "optm2");
 
                 actual = opm.XOP.ToString();
@@ -222,7 +234,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         {
             string actual, expected;
             List<string> builder = new();
-            OPTMappableImpl opm;
+            OPTButtonImpl opm;
             subtest_GenesisUnderDKL1();
             subtest_GenesisUnderDKL2();
             subtest_GenesisUnderDKL3();
@@ -274,7 +286,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         {
             string actual, expected;
             List<string> builder = new();
-            OPTMappableImpl opm;
+            OPTButtonImpl opm;
             subtest_GenesisUnderBrisk1();
             subtest_GenesisUnderBrisk2();
             subtest_GenesisUnderBrisk3();
