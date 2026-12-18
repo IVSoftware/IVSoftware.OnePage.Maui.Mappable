@@ -83,7 +83,14 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             {
                 Framework
                     .Model
-                    .Add(new OPDualKeyLookupImpl());
+                    .Add(new OPDualKeyLookupImpl().XOP);
+                { }
+
+                actual = Framework.Model.ToString(); ;
+                actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                actual.ToClipboardAssert("Expecting DKL with OPID.");
+                { }
             }
             void subtest_UnattachedXOP_HasOPID()
             {
