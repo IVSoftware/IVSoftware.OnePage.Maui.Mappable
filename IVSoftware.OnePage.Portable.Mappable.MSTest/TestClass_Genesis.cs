@@ -1,9 +1,11 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
+﻿using IVSoftware.OnePage.Portable.Interface.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.WinOS.MSTest.Extensions;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using System.Transactions;
@@ -86,11 +88,21 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     .Add(new OPDualKeyLookupImpl().XOP);
                 { }
 
-                actual = Framework.Model.ToString(); ;
+                actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
                 { } // <- FIRST TIME ONLY: Adjust the message.
                 actual.ToClipboardAssert("Expecting DKL with OPID.");
                 { }
+                expected = @" 
+<model>
+  <xop opdkl=""[OPDKLImpl]"" opid=""[OPDualKeyLookupID.268435456]"" />
+</model>";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting DKL with OPID."
+                );
             }
             void subtest_UnattachedXOP_HasOPID()
             {
