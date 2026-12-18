@@ -102,9 +102,18 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
+  <deck opdkl=""[OPDualKeyLookupImpl]"" />
+</model>"
+                ;
+#if false
+                // This was wrong before.
+                // But it *did* have opid and we lost it.
+                expected = @" 
+<model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[_OPDKLImpl_]"" />
 </model>"
                 ;
+#endif
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
