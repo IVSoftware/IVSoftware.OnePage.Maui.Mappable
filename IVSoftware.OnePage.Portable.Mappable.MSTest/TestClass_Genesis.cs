@@ -85,7 +85,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             {
                 Framework
                     .Model
-                    .Add(new OPDualKeyLookupImpl().XOP);
+                    .Add(new OPDualKeyLookupImpl().XOP.WithCustomAutoId<OPDualKeyLookupID>(0));
                 { }
 
                 actual = Framework.Model.ToString();
@@ -114,9 +114,13 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 opid = opm.OnePageId;
                 actual = opm.XOP.ToString();
                 actual.ToClipboardExpected();
-                { } 
+                { }
+                // From Framework.GetAutoIncrementUINT()
+                // "We *could* increment per-type, but deliberately choose not to."
+                // ∴ We are *not* expecting OnePageMappableId.268435457.
                 expected = @" 
-<xop opid=""[OnePageMappableId.268435456]"" optm1=""[OPTMappableImpl]"" />";
+<xop opid=""[OnePageMappableId.268435459]"" optm1=""[OPTMappableImpl]"" />"
+                ;
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
