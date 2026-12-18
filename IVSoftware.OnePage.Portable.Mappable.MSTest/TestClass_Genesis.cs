@@ -87,6 +87,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             void subtest_SetupDKL()
             {
                 // DKL Should join Model, asserting a custom Id of '0' on the XOP.
+
                 var deck = 
                     new OPDualKeyLookupImpl()
                     .XOP
@@ -102,18 +103,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opdkl=""[OPDualKeyLookupImpl]"" />
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
 </model>"
                 ;
-#if false
-                // This was wrong before.
-                // But it *did* have opid and we lost it.
-                expected = @" 
-<model>
-  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[_OPDKLImpl_]"" />
-</model>"
-                ;
-#endif
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
