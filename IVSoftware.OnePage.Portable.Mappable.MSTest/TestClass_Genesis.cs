@@ -1,6 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Enums;
-using IVSoftware.OnePage.Portable.Interface.Mappable;
-using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
@@ -8,8 +6,6 @@ using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.WinOS.MSTest.Extensions;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
-using System.Transactions;
 using System.Xml.Linq;
 
 
@@ -209,7 +205,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             async Task subtest_JoiningObjectsAdoptOPID()
             {
                 Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
-                Assert.IsTrue(dkl?.Count > 0, "Expecting the first OPM has entered the DKL");
+                Assert.IsTrue(dkl?.EnumKeys.Count > 0, "Expecting the first OPM has entered the DKL");
 
                 var xop = dkl[(OPTButtonImplId)268435459];
 
