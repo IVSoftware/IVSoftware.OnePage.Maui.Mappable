@@ -88,7 +88,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             {
                 XElement deck = 
                     new OPDualKeyLookupImpl()
-                    .WithSelfBind()
+                    .WithSelfBind(StdOnePageXAttributeName.opdkl)
                     .XOP
                     .WithCustomAutoId<OPDualKeyLookupID>(0);
 
@@ -103,11 +103,6 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opid=""[OPDualKeyLookupID.0]"" opdualkeylookupimpl=""[OPDualKeyLookupImpl]"" />
-</model>"
-                ;
-                expected = @" 
-<model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
 </model>"
                 ;
@@ -120,7 +115,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             void subtest_UnattachedXOP_HasOPID()
             {
-                var opm = new OPTButtonImpl();
+                var opm = 
+                    new OPTButtonImpl()
+                    .WithSelfBind();
 
                 // First time. NOTE:
                 // From Framework.GetAutoIncrementUINT()
@@ -131,7 +128,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual.ToClipboardExpected();
                 { }
                 expected = @" 
-<xop opid=""[OPTButtonImplId.268435460]"" optb=""[OPTButtonImpl]"" />"
+<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -177,9 +174,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 expected = @" 
 <model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
-    <xop opid=""[OPTButtonImplId.268435460]"" optb=""[OPTButtonImpl]"" />
+    <xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" />
   </deck>
 </model>"
+                ;
                 ;
 
                 Assert.AreEqual(
