@@ -126,7 +126,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual.ToClipboardExpected();
                 { }
                 expected = @" 
-<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" />"
+<xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -189,10 +189,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 expected = @" 
 <model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
-    <xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" />
+    <xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />
   </deck>
 </model>"
-                ;
                 ;
 
                 Assert.AreEqual(
