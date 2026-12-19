@@ -72,13 +72,13 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             subtest_SetupDKL();
             subtest_UnattachedXOP_HasOPID();
             subtest_JoiningObjectsAdoptOPID();
-            subtest_GenesisBatteries4();
-            subtest_GenesisBatteries5();
-            subtest_GenesisBatteries6();
-            subtest_GenesisBatteries7();
-            subtest_GenesisBatteries8();
-            subtest_GenesisBatteries9();
-            subtest_GenesisBatteries10();
+            subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID();
+            subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
+            subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
+            subtest_DKL_CrossIndexesWinningOPID();
+            subtest_DKL_IdenticalMappingIsNotReplaced();
+            subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
+            subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
 
             #region S U B T E S T S
             void subtest_SetupDKL()
@@ -201,7 +201,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 );
             }
 
-            async Task subtest_JoiningObjectsAdoptOPID()
+            void subtest_JoiningObjectsAdoptOPID()
             {
                 Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
                 Assert.IsTrue(dkl?.EnumKeys.Count > 0, "Expecting the first OPM has entered the DKL");
@@ -258,25 +258,25 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     "Expecting non-auto to commandeer the XOP."
                 );
             }
-            void subtest_GenesisBatteries4()
+            void subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID()
             {
             }
-            void subtest_GenesisBatteries5()
+            void subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
             {
             }
-            void subtest_GenesisBatteries6()
+            void subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
             {
             }
-            void subtest_GenesisBatteries7()
+            void subtest_DKL_CrossIndexesWinningOPID()
             {
             }
-            void subtest_GenesisBatteries8()
+            void subtest_DKL_IdenticalMappingIsNotReplaced()
             {
             }
-            void subtest_GenesisBatteries9()
+            void subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping()
             {
             }
-            void subtest_GenesisBatteries10()
+            void subtest_Brisk_AscendsPastDKLAndDistinguishesDecks()
             {
             }
             #endregion S U B T E S T S
