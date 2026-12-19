@@ -8,7 +8,15 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures
     enum OPTButtonImplId { Create }
     class OPTButtonImpl : OPMappableImpl
     {
-        public override Enum DefaultOnePageId => OPTButtonImplId.Create.Auto();
+        /// <summary>
+        /// Provides a stable default identity allocated once per instance.
+        /// </summary>
+        /// <remarks>
+        /// The property initializer calls Auto() once during construction.
+        /// An expression-bodied getter would allocate on every read, changing
+        /// OnePageId while its backing field remains null.
+        /// </remarks>
+        public override Enum DefaultOnePageId { get; } = OPTButtonImplId.Create.Auto();
     }
 
     class OPTEditViewImpl : OPMappableImpl

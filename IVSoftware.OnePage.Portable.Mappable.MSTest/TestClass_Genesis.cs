@@ -206,34 +206,57 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
                 Assert.IsTrue(dkl?.EnumKeys.Count > 0, "Expecting the first OPM has entered the DKL");
 
-                var xop = dkl[(OPTButtonImplId)268435459];
+                XElement xop = dkl[(OPTButtonImplId)268435457];
+                Assert.IsInstanceOfType<XElement>(
+                    xop,
+                    "Expecting an XOP instance that we can add more XBA to.");
 
 
                 actual = xop.ToString();
                 actual.ToClipboardExpected();
-                { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting result to match.");
                 { }
+                expected = @" 
+<xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
+                ;
 
-                var opm =
-                    new OPTEditViewImpl()
-                    .WithRenameAttribute("optm", "optm2");
+                var opm = new OPTEditViewImpl();
 
                 actual = opm.XOP.ToString();
                 actual.ToClipboardExpected();
-                { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting auto Id that is +1 relative");
                 { }
                 expected = @" 
-<xop opid=""[AddEditDeleteMore.Edit]"" optev=""[OPTEditViewImpl]"" />";
+<xop />"
+                ;
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
-                    "Expecting known ID"
+                    "Expecting empty xop, because we deliberately did not call opm.WithSelfBind() to attach it."
                 );
 
-                
+                xop
+                    .SetBoundAttributeValue(
+                        opm, 
+                        name: opm.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+
+                actual = Framework.Model.ToString();
+                actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                actual.ToClipboardAssert("Expecting non-auto to commandeer the XOP.");
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+  </deck>
+</model>";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting non-auto to commandeer the XOP."
+                );
             }
             void subtest_GenesisBatteries4()
             {
