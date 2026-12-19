@@ -260,6 +260,63 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             }
             void subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID()
             {
+                var optb = new OPTButtonImpl();
+                var optev = new OPTEditViewImpl();
+
+                // Assemble on a plain, detached XOP.
+                // Joining Framework will exercise Genesis arbitration.
+                XElement xop =
+                    new XElement(nameof(StdOnePageXElementName.xop))
+                    .WithBoundOPID(optb.OnePageId);
+
+                xop.SetBoundAttributeValue(optb, name: "optb");
+
+                // Gabriel, you unnecessarily hand-wrote these strings;
+                Assert.AreEqual("optb", optb.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+                xop.SetBoundAttributeValue(optev, name: "optev");
+
+                actual = xop.ToString();
+                actual.ToClipboardExpected();
+                { }
+                expected = @"
+<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting both objects prebound while the detached XOP still carries its auto OPID."
+                );
+
+                Assert.IsNotNull(deck, "Expecting the established deck.");
+                deck.Add(xop);
+
+                actual = Framework.Model.ToString();
+                actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+    <xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+  </deck>
+</model>"
+                ;
+                expected = @"
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+    <xop opid=""[OPTButtonImplId.Create]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+  </deck>
+</model>"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting the prebound XOP to adopt the declared OPID when it joins Framework."
+                );
             }
             void subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
             {
