@@ -71,6 +71,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             List<string> builder = new();
             Enum? opid;
             XElement? deck;
+            Staged.IOnePageDualKeyLookup dkl;
 
             subtest_SetupDKL();
             subtest_UnattachedXOP_HasOPID();
@@ -86,9 +87,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_SetupDKL()
             {
+                dkl = new OPDualKeyLookupImpl()
+                    .WithSelfBind(StdOnePageXAttributeName.opdkl);
                 XElement deck = 
-                    new OPDualKeyLookupImpl()
-                    .WithSelfBind(StdOnePageXAttributeName.opdkl)
+                    dkl
                     .XOP
                     .WithCustomAutoId<OPDualKeyLookupID>(0);
 
@@ -166,7 +168,24 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
                 deck = Framework.Model.Element(nameof(StdOnePageXElementName.deck));
 
-                deck?.Add(opm.XOP);
+
+                using (this.WithOnDispose(
+                    onInit: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping += localBeforeModifyMapping;
+                    },
+                    onDispose: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping -= localBeforeModifyMapping;
+                    }))
+                {
+                    deck?.Add(opm.XOP);
+                }
+
+                void localBeforeModifyMapping(object? sender, BeforeModifyMappingCancelEventArgs e)
+                {
+                    throw new NotImplementedException();
+                }
 
                 actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
@@ -189,7 +208,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             async Task subtest_JoiningObjectsAdoptOPID()
             {
-                var dkl = deck?.To<OPDualKeyLookupImpl>();
+                Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
                 Assert.IsTrue(dkl?.Count > 0, "Expecting the first OPM has entered the DKL");
 
                 var xop = dkl[(OPTButtonImplId)268435459];
@@ -244,7 +263,6 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             }
             #endregion S U B T E S T S
         }
-
 
         [TestMethod]
         public void Test_GenesisUnderDKL()
