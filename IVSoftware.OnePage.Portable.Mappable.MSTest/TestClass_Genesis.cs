@@ -86,12 +86,12 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_SetupDKL()
             {
-                // DKL Should join Model, asserting a custom Id of '0' on the XOP.
-
-                var deck = 
+                XElement deck = 
                     new OPDualKeyLookupImpl()
+                    .WithSelfBind()
                     .XOP
                     .WithCustomAutoId<OPDualKeyLookupID>(0);
+
                 deck.Name = nameof(StdOnePageXElementName.deck);
                 Framework
                     .Model
@@ -101,6 +101,11 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
                 { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdualkeylookupimpl=""[OPDualKeyLookupImpl]"" />
+</model>"
+                ;
                 expected = @" 
 <model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
