@@ -126,7 +126,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual.ToClipboardExpected();
                 { }
                 expected = @" 
-<xop opid=""[OPTButtonImplId.268435459]"" optb=""[OPTButtonImpl]"" />"
+<xop opid=""[OPTButtonImplId.268435460]"" optb=""[OPTButtonImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -152,7 +152,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDKLImpl]"" />
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
 </model>"
                 ;
 
@@ -171,8 +171,8 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 { }
                 expected = @" 
 <model>
-  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDKLImpl]"">
-    <xop opid=""[OPTButtonImplId.268435459]"" optb=""[OPTButtonImpl]"" />
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[OPTButtonImplId.268435460]"" optb=""[OPTButtonImpl]"" />
   </deck>
 </model>"
                 ;
@@ -184,11 +184,19 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 );
             }
 
-            void subtest_JoiningObjectsAdoptOPID()
+            async Task subtest_JoiningObjectsAdoptOPID()
             {
                 var dkl = deck?.To<OPDualKeyLookupImpl>();
-                Assert.IsNotNull(dkl);
+                Assert.IsTrue(dkl?.Count > 0, "Expecting the first OPM has entered the DKL");
+
                 var xop = dkl[(OPTButtonImplId)268435459];
+
+
+                actual = xop.ToString();
+                actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                actual.ToClipboardAssert("Expecting result to match.");
+                { }
 
                 var opm =
                     new OPTEditViewImpl()
@@ -200,9 +208,15 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual.ToClipboardAssert("Expecting auto Id that is +1 relative");
                 { }
                 expected = @" 
-<xop opid=""[OnePageMappableId.268435457]"" optm2=""[OPTMappableImpl]"" />"
-                ;
+<xop opid=""[AddEditDeleteMore.Edit]"" optev=""[OPTEditViewImpl]"" />";
 
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting known ID"
+                );
+
+                
             }
             void subtest_GenesisBatteries4()
             {
