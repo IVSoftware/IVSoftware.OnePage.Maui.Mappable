@@ -90,3 +90,20 @@ removed-type compatibility corrections, while preserving its attachment, PCI and
 native-lifecycle flow. That exception does not approve unrelated future edits.
 Installed-package checks, direct runners and generated-script signing/warning
 defaults follow the canonical developer First Principles.
+
+## Optional OnePage workspace imports
+
+Agreed December 20, 2026. Whenever encountering a OnePage `.csproj`, guard
+optional workspace imports such as `OnePage.Source.prop` with an `Exists(...)`
+condition using the exact existing `Project` path. Check forwarding `.props`
+files as well, and retain any existing condition by adding `And Exists(...)`.
+
+Standalone repositories must evaluate without sibling umbrella files. Preserve
+the current NuGet/source reference conditions, dependency versions, and explicit
+source selections. Keep required SDK/package imports required; a present but
+malformed optional file must still fail normally.
+
+See the [canonical invariant](D:/Codex/IVSoftware/Quatch/Gabriel.Reference/FIRST-PRINCIPLES.md#invariant--optional-onepage-workspace-imports)
+and [core field guide](D:/Codex/IVSoftware/Quatch/Gabriel.Reference/AGENT.README.md)
+for the XML pattern and verification boundaries. This guidance does not authorize
+Git changes, publication, or unrelated project changes.
