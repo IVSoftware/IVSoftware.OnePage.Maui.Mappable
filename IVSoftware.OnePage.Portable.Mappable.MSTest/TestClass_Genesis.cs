@@ -50,6 +50,14 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         #endregion G E N E S I S    B R I S K
 #endif
 
+        [AgentSkill(
+            "Clipboard assistance when authoring test limits",
+            "ToClipboard copies raw output; ToClipboardAssert and ToClipboardExpected prepare text for a developer to paste into test source.",
+            "Clipboard helpers support authoring. Reviewed expected values and assertions define the regression test independently of the clipboard.",
+            "This method guards its clipboard helper calls with Debugger.IsAttached. Preserve those guards and the handwritten test limits.",
+            "Ask the user for clipboard access before running these verifications; helper calls can overwrite the user's current clipboard contents.",
+            "Resolve clipboard permission explicitly rather than omitting handwritten verification, removing authoring helpers, or weakening assertions.",
+            "Review generated limits before accepting them as the expected baseline; never regenerate expected values merely to make a failing test pass.")]
         [TestMethod, DoNotParallelize]        
         public async Task Test_GenesisBatteries()
         {

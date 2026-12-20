@@ -91,6 +91,22 @@ native-lifecycle flow. That exception does not approve unrelated future edits.
 Installed-package checks, direct runners and generated-script signing/warning
 defaults follow the canonical developer First Principles.
 
+## Clipboard assistance when authoring test limits
+
+`IVSoftware.OnePage.Portable.Mappable.MSTest/TestClass_Genesis.cs`, method
+`Test_GenesisBatteries`, demonstrates this skill. `ToClipboard()` copies raw
+output; `ToClipboardAssert()` and `ToClipboardExpected()` prepare text that a
+developer can paste into test source while writing or revising a test. The
+reviewed expected values and assertions define the regression test independently
+of those authoring helpers.
+
+Preserve the method's `Debugger.IsAttached` guards, handwritten expected limits
+and assertions. Ask the user for clipboard access before running these
+verifications, explaining that helper calls can overwrite existing clipboard
+contents. Resolve the permission rather than omitting handwritten verification
+or removing helpers. Review generated limits before accepting a baseline;
+regenerating expected values merely to pass a failure defeats the regression.
+
 ## Optional OnePage workspace imports
 
 Agreed December 20, 2026. Whenever encountering a OnePage `.csproj`, guard
