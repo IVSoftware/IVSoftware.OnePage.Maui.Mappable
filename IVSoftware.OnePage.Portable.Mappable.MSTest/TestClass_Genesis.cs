@@ -7,6 +7,7 @@ using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.WinOS.MSTest.Extensions;
+using System.Diagnostics;
 using System.Xml.Linq;
 
 
@@ -50,7 +51,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 #endif
 
         [TestMethod, DoNotParallelize]        
-        public void Test_GenesisBatteries()
+        public async Task Test_GenesisBatteries()
         {
             using var te = this.TestableEpoch();
 
@@ -68,7 +69,8 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             List<string> builder = new();
             Enum? opid;
             XElement? deck;
-            IOnePageDualKeyLookup dkl;
+            IOnePageDualKeyLookup dkl = new OPDualKeyLookupImpl();
+            await dkl.Ready;
 
             subtest_SetupDKL();
             subtest_UnattachedXOP_HasOPID();
@@ -84,9 +86,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             #region S U B T E S T S
             void subtest_SetupDKL()
             {
-                dkl = new OPDualKeyLookupImpl()
-                    .WithSelfBind(StdOnePageXAttributeName.opdkl);
-                XElement deck = 
+                var xba = dkl.XOP.Attribute(nameof(StdOnePageXAttributeName.opdkl)) as XBoundAttribute;
+                Assert.IsNotNull(xba);
+                Assert.AreSame(dkl, xba.Tag);
+                XElement deck =
                     dkl
                     .XOP
                     .WithCustomAutoId<OPDualKeyLookupID>(0);
@@ -95,10 +98,12 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Framework
                     .Model
                     .Add(deck);
-                { }
+                Assert.AreSame(xba, deck.Attribute(nameof(StdOnePageXAttributeName.opdkl)));
+                Assert.AreSame(dkl, xba.Tag);
+                Assert.AreSame(dkl, deck.To<OPDualKeyLookupImpl>());
 
                 actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <model>
@@ -114,9 +119,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             void subtest_UnattachedXOP_HasOPID()
             {
-                var opm = 
-                    new OPTButtonImpl()
-                    .WithSelfBind();
+                var opm = new OPTButtonImpl();
 
                 // First time. NOTE:
                 // From Framework.GetAutoIncrementUINT()
@@ -124,7 +127,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 // ∴ We are *not* expecting OnePageMappableId.268435457.
                 opid = opm.OnePageId;
                 actual = opm.XOP.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
@@ -149,7 +152,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
 
                 actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <model>
@@ -185,7 +188,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 }
 
                 actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <model>
@@ -204,7 +207,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
             void subtest_JoiningObjectsAdoptOPID()
             {
-                Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
+                Assert.AreSame(dkl, deck?.To<OPDualKeyLookupImpl>());
                 Assert.IsTrue(dkl?.EnumKeys.Count == 1, "Expecting the first OPM has entered the DKL");
 
                 XElement xop = dkl[(OPTButtonImplId)268435457];
@@ -214,7 +217,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
 
                 actual = xop.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
@@ -223,16 +226,16 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 var opm = new OPTEditViewImpl();
 
                 actual = opm.XOP.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
-<xop />"
+<xop opid=""[AddEditDeleteMore.Edit]"" optev=""[OPTEditViewImpl]"" />"
                 ;
 
                 Assert.AreEqual(
                     expected.NormalizeResult(),
                     actual.NormalizeResult(),
-                    "Expecting empty xop, because we deliberately did not call opm.WithSelfBind() to attach it."
+                    "Expecting the edit view to self-bind before it joins the button."
                 );
 
                 xop
@@ -242,9 +245,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
 
                 actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { } // <- FIRST TIME ONLY: Adjust the message.
-                actual.ToClipboardAssert("Expecting non-auto to commandeer the XOP.");
+                if (Debugger.IsAttached) actual.ToClipboardAssert("Expecting non-auto to commandeer the XOP.");
                 { }
                 expected = @" 
 <model>
@@ -278,10 +281,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 xop.SetBoundAttributeValue(optev, name: "optev");
 
                 actual = xop.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
-<xop opid=""[OPTViewImplId.Scan]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />"
+<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -295,7 +298,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Assert.IsTrue(dkl?.EnumKeys.Count == 2, "Expecting the first OPM has entered the DKL");
 
                 actual = Framework.Model.ToString();
-                actual.ToClipboardExpected();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
                 { }
                 expected = @" 
 <model>
