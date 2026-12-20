@@ -1,4 +1,5 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
@@ -67,7 +68,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             List<string> builder = new();
             Enum? opid;
             XElement? deck;
-            Staged.IOnePageDualKeyLookup dkl;
+            IOnePageDualKeyLookup dkl;
 
             subtest_SetupDKL();
             subtest_UnattachedXOP_HasOPID();
