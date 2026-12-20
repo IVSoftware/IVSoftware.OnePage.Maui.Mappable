@@ -204,7 +204,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             void subtest_JoiningObjectsAdoptOPID()
             {
                 Assert.IsNotNull(deck?.To<OPDualKeyLookupImpl>());
-                Assert.IsTrue(dkl?.EnumKeys.Count > 0, "Expecting the first OPM has entered the DKL");
+                Assert.IsTrue(dkl?.EnumKeys.Count == 1, "Expecting the first OPM has entered the DKL");
 
                 XElement xop = dkl[(OPTButtonImplId)268435457];
                 Assert.IsInstanceOfType<XElement>(
@@ -261,7 +261,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             void subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID()
             {
                 var optb = new OPTButtonImpl();
-                var optev = new OPTEditViewImpl();
+                var optev = new OPTViewImpl { OnePageId = OPTViewImplId.Scan };
 
                 // Assemble on a plain, detached XOP.
                 // Joining Framework will exercise Genesis arbitration.
@@ -279,8 +279,8 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 actual = xop.ToString();
                 actual.ToClipboardExpected();
                 { }
-                expected = @"
-<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />"
+                expected = @" 
+<xop opid=""[OPTViewImplId.Scan]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />"
                 ;
 
                 Assert.AreEqual(
@@ -291,6 +291,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
                 Assert.IsNotNull(deck, "Expecting the established deck.");
                 deck.Add(xop);
+                Assert.IsTrue(dkl?.EnumKeys.Count == 2, "Expecting the first OPM has entered the DKL");
 
                 actual = Framework.Model.ToString();
                 actual.ToClipboardExpected();
@@ -299,15 +300,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 <model>
   <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
     <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
-    <xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
-  </deck>
-</model>"
-                ;
-                expected = @"
-<model>
-  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
-    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
-    <xop opid=""[OPTButtonImplId.Create]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+    <xop opid=""[OPTViewImplId.Scan]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />
   </deck>
 </model>"
                 ;
