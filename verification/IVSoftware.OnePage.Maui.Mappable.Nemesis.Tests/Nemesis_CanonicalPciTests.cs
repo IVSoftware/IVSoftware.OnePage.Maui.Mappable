@@ -40,7 +40,9 @@ public sealed class Nemesis_CanonicalPciTests
         Assert.AreSame<object>(pair.Portable, pair.Platform.PortableContext);
         Assert.AreSame(pair.Platform, pair.Portable.PlatformContext);
         Assert.AreSame(pair.Portable.XOP, pair.Mappable.XOP);
-        Assert.AreSame(pair.Portable.XBA, pair.Mappable.XBA);
+        var binding = pair.Portable.ReverseLookupXBA();
+        Assert.IsNotNull(binding);
+        Assert.AreSame(binding, pair.Mappable.ReverseLookupXBA());
         Assert.AreSame(root, pair.Portable.XOP.Parent);
         Assert.IsNull(((Element)pair.Native).Parent);
         Assert.IsNull(((Element)pair.Native).Handler);

@@ -1,0 +1,339 @@
+﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Mappable.Collections;
+using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
+using IVSoftware.Portable.Disposable;
+using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using IVSoftware.WinOS.MSTest.Extensions;
+using System.Diagnostics;
+using System.Xml.Linq;
+
+
+namespace IVSoftware.OnePage.Portable.Mappable.MSTest
+{
+    [TestClass]
+    [Agent(AgentGuidance.ExplicitlyNotApproved)]
+    public sealed class TestClass_Genesis
+    {
+#if false && GENESIS_ABSTRACT        
+        #region O N E    P A G E    D E F I N I T I O N S
+        XOP means XElement for OnePage.
+        OPM means OnePageMappable (some concrete implemented of IOnePageMappable).
+        OPID means OnePageId, a non-nullable property of OPM.
+        #endregion O N E    P A G E    D E F I N I T I O N S
+
+
+        #region G E N E S I S    I N V A R I A N T S
+        An XOP that holds any bound IOnePageMappable must always carry a bound Enum for its OnePageId (OPID).
+        This bound OPID is allowed to be IsAuto().
+        #endregion G E N E S I S    I N V A R I A N T S
+        
+        #region G E N E S I S   D K L
+        Genesis detects when OPM objects join as XBoundAttribute, for example when:
+        - An XOP joins Framework
+        - An XBA joins an XOP (but only if XOP has already joined the Framework)
+
+        Genesis arbitrates the best OPID and distributes it uniformly on the XOP.
+        In the absence of [DualKeyLookupIgnore], Genesis looks for a DKL ancestor and cross-indexes the OPID<=>XOP.
+        It does not replace an identical KVP.
+        #endregion G E N E S I S    D K L
+        
+        #region G E N E S I S   B R I S K
+        The ascension does not stop at the DKL, which itself has an OPID of OnePageDualKeyLookupId which typically IsAuto().
+        The Framework.Model root hosts a brisk dictionary.
+        The ascension ends at the root, having accumulated a complex key for Brisk. 
+        E X A M P L E    o f    M U L T I P L E    D E C K
+        brisk [(OnePageDualKeyLookupId)0, StdSetting.DSL]
+        brisk [(OnePageDualKeyLookupId)1, StdSetting.DSL]
+        #endregion G E N E S I S    B R I S K
+#endif
+
+        [TestMethod, DoNotParallelize]        
+        public async Task Test_GenesisBatteries()
+        {
+            using var te = this.TestableEpoch();
+
+            using var local = this.WithOnDispose(
+                onInit: (sender, e) =>
+                {
+                    Framework.Model.RemoveAll();
+                },
+                onDispose: (sender, e) =>
+                {
+                    Framework.Model.RemoveAll();
+                });
+
+            string actual, expected;
+            List<string> builder = new();
+            Enum? opid;
+            XElement? deck;
+            IOnePageDualKeyLookup dkl = new OPDualKeyLookupImpl();
+            await dkl.Ready;
+
+            subtest_SetupDKL();
+            subtest_UnattachedXOP_HasOPID();
+            subtest_JoiningObjectsAdoptOPID();
+            subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID();
+            subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
+            subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
+            subtest_DKL_CrossIndexesWinningOPID();
+            subtest_DKL_IdenticalMappingIsNotReplaced();
+            subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
+            subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
+
+            #region S U B T E S T S
+            void subtest_SetupDKL()
+            {
+                var xba = dkl.XOP.Attribute(nameof(StdOnePageXAttributeName.opdkl)) as XBoundAttribute;
+                Assert.IsNotNull(xba);
+                Assert.AreSame(dkl, xba.Tag);
+                XElement deck =
+                    dkl
+                    .XOP
+                    .WithCustomAutoId<OPDualKeyLookupID>(0);
+
+                deck.Name = nameof(StdOnePageXElementName.deck);
+                Framework
+                    .Model
+                    .Add(deck);
+                Assert.AreSame(xba, deck.Attribute(nameof(StdOnePageXAttributeName.opdkl)));
+                Assert.AreSame(dkl, xba.Tag);
+                Assert.AreSame(dkl, deck.To<OPDualKeyLookupImpl>());
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
+</model>"
+                ;
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting DKL with OPID."
+                );
+            }
+
+            void subtest_UnattachedXOP_HasOPID()
+            {
+                var opm = new OPTButtonImpl();
+
+                // First time. NOTE:
+                // From Framework.GetAutoIncrementUINT()
+                // "We *could* increment per-type, but deliberately choose not to."
+                // ∴ We are *not* expecting OnePageMappableId.268435457.
+                opid = opm.OnePageId;
+                actual = opm.XOP.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting auto."
+                );
+
+                // Second time
+                opid = opm.OnePageId;
+                actual = opm.XOP.ToString();
+
+                // Reuse expected
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting auto."
+                );
+
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"" />
+</model>"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting DKL only."
+                );
+
+                deck = Framework.Model.Element(nameof(StdOnePageXElementName.deck));
+
+
+                using (this.WithOnDispose(
+                    onInit: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping += localBeforeModifyMapping;
+                    },
+                    onDispose: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping -= localBeforeModifyMapping;
+                    }))
+                {
+                    deck?.Add(opm.XOP);
+                }
+
+                void localBeforeModifyMapping(object? sender, BeforeModifyMappingCancelEventArgs e)
+                {
+                    throw new NotImplementedException();
+                }
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />
+  </deck>
+</model>"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting result to match."
+                );
+            }
+
+            void subtest_JoiningObjectsAdoptOPID()
+            {
+                Assert.AreSame(dkl, deck?.To<OPDualKeyLookupImpl>());
+                Assert.IsTrue(dkl?.EnumKeys.Count == 1, "Expecting the first OPM has entered the DKL");
+
+                XElement xop = dkl[(OPTButtonImplId)268435457];
+                Assert.IsInstanceOfType<XElement>(
+                    xop,
+                    "Expecting an XOP instance that we can add more XBA to.");
+
+
+                actual = xop.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<xop opid=""[OPTButtonImplId.268435457]"" optb=""[OPTButtonImpl]"" />"
+                ;
+
+                var opm = new OPTEditViewImpl();
+
+                actual = opm.XOP.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<xop opid=""[AddEditDeleteMore.Edit]"" optev=""[OPTEditViewImpl]"" />"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting the edit view to self-bind before it joins the button."
+                );
+
+                xop
+                    .SetBoundAttributeValue(
+                        opm, 
+                        name: opm.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { } // <- FIRST TIME ONLY: Adjust the message.
+                if (Debugger.IsAttached) actual.ToClipboardAssert("Expecting non-auto to commandeer the XOP.");
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+  </deck>
+</model>";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting non-auto to commandeer the XOP."
+                );
+            }
+            void subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID()
+            {
+                var optb = new OPTButtonImpl();
+                var optev = new OPTViewImpl { OnePageId = OPTViewImplId.Scan };
+
+                // Assemble on a plain, detached XOP.
+                // Joining Framework will exercise Genesis arbitration.
+                XElement xop =
+                    new XElement(nameof(StdOnePageXElementName.xop))
+                    .WithBoundOPID(optb.OnePageId);
+
+                xop.SetBoundAttributeValue(optb, name: "optb");
+
+                // Gabriel, you unnecessarily hand-wrote these strings;
+                Assert.AreEqual("optb", optb.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+                xop.SetBoundAttributeValue(optev, name: "optev");
+
+                actual = xop.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<xop opid=""[OPTButtonImplId.268435458]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting both objects prebound while the detached XOP still carries its auto OPID."
+                );
+
+                Assert.IsNotNull(deck, "Expecting the established deck.");
+                deck.Add(xop);
+                Assert.IsTrue(dkl?.EnumKeys.Count == 2, "Expecting the first OPM has entered the DKL");
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                { }
+                expected = @" 
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[AddEditDeleteMore.Edit]"" optb=""[OPTButtonImpl]"" optev=""[OPTEditViewImpl]"" />
+    <xop opid=""[OPTViewImplId.Scan]"" optb=""[OPTButtonImpl]"" optev=""[OPTViewImpl]"" />
+  </deck>
+</model>"
+                ;
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting the prebound XOP to adopt the declared OPID when it joins Framework."
+                );
+            }
+            void subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
+            {
+            }
+            void subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
+            {
+            }
+            void subtest_DKL_CrossIndexesWinningOPID()
+            {
+            }
+            void subtest_DKL_IdenticalMappingIsNotReplaced()
+            {
+            }
+            void subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping()
+            {
+            }
+            void subtest_Brisk_AscendsPastDKLAndDistinguishesDecks()
+            {
+            }
+            #endregion S U B T E S T S
+        }
+    }
+}

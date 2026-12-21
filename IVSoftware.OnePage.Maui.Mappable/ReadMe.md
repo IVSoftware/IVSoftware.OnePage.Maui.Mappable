@@ -82,7 +82,7 @@ The portable foundation retains no MAUI dependency.
 
 This library targets .NET 10 MAUI on Android, iOS, Mac Catalyst and Windows.
 Its current source consumes Portable.Mappable 1.0.0-beta.3 and Interface
-1.0.0-beta.4 through published package references.
+1.0.0-beta.6 through published package references.
 
 The December 13 canonical-lateral bench passed all 12 handler-free managed cases
 for ContentView and Button construction, peer retention, property round trips,

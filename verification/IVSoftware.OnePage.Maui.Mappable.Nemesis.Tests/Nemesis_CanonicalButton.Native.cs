@@ -137,8 +137,6 @@ public partial class OPNemesisPciButton : Button, IOnePagePlatformContext
 
     public XElement XOP => PortableContext.XOP;
 
-    public XBoundAttribute XBA => PortableContext.XBA;
-
     public XElement PXOP
     {
         get => PortableContext.PXOP;

@@ -41,7 +41,7 @@ usage, [AGENT.README.md](AGENT.README.md) for construction and PCI details, and
 ## Source scope
 
 The library consumes published IVSoftware.OnePage.Portable.Mappable 1.0.0-beta.3
-and IVSoftware.OnePage.Portable.Interface 1.0.0-beta.4 packages. Current helpers coordinate native/bindable
+and IVSoftware.OnePage.Portable.Interface 1.0.0-beta.6 packages. Current helpers coordinate native/bindable
 property notifications, declared peer exchanges and native component lifetime
 reporting. Application navigation policy, domain models and component layout
 remain with their established owners.
