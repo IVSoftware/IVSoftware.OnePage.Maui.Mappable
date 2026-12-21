@@ -1,4 +1,4 @@
-<Project>
+﻿<Project>
   <!-- Compatibility entry point; the umbrella-root file owns all settings. -->
-  <Import Project="$(MSBuildThisFileDirectory)..\OnePage.Source.prop" Condition="Exists('$(MSBuildThisFileDirectory)..\OnePage.Source.prop')" />
+  <Import Project="$(MSBuildThisFileDirectory)..\Commit.All.Repos.Atlas\OnePage.Source.prop" Condition="Exists('$(MSBuildThisFileDirectory)..\Commit.All.Repos.Atlas\OnePage.Source.prop')" />
 </Project>
