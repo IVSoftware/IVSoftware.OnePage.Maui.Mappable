@@ -84,6 +84,7 @@
 
 	<!-- Selected source overrides also reach consumers of transitive package contracts. -->
 	<ItemGroup Label="OnePageTransitiveSourceOverrides">
+		<PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-beta.5" Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
 			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
