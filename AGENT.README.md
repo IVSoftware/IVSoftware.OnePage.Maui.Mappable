@@ -90,3 +90,10 @@ removed-type compatibility corrections, while preserving its attachment, PCI and
 native-lifecycle flow. That exception does not approve unrelated future edits.
 Installed-package checks, direct runners and generated-script signing/warning
 defaults follow the canonical developer First Principles.
+
+## Optional workspace imports
+
+Optional OnePage.Source.prop imports, including this repository's forwarding
+OnePage.Source.props, require an Exists condition on the identical Project path.
+Preserve existing conditions and explicit reference selections; standalone
+evaluation must not require developer umbrella files. SDK/package imports remain required.

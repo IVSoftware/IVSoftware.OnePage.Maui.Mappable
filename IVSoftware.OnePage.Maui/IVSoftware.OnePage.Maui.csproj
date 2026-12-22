@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop" />
+		Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop" Condition="Exists('$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop')" />
 
 
 	<PropertyGroup>
