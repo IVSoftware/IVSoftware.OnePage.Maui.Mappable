@@ -185,7 +185,7 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-rc.0" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 
 	<ItemGroup
@@ -209,6 +209,6 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-rc.0" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 </Project>
