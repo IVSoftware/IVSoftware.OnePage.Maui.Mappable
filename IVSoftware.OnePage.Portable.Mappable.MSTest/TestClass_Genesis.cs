@@ -1,4 +1,5 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
+﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Agent.Staged;
@@ -93,7 +94,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             await subtest_PlainDKLUpgradesToOnePageDKLOnObjectBound();
             await subtest_DKL_CrossIndexesWinningOPID();
             await subtest_DKL_IdenticalMappingIsNotReplaced();
-            subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
+            await subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
             subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
 
             #region S U B T E S T S
@@ -333,9 +334,26 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     message: "Expecting the established deck."
                 );
                 deck.Add(xop);
-                Assert.IsTrue(
-                    condition: dkl?.EnumKeys.Count == 2,
-                    message: "Expecting the first OPM has entered the DKL"
+                var edit = deck.Elements().First();
+                Assert.AreEqual(
+                    expected: (Enum)AddEditDeleteMore.Edit,
+                    actual: edit.ToOPID()
+                );
+                Assert.IsFalse(dkl.TryGetValue(edit, out _));
+                Assert.IsFalse(dkl.TryGetValue(AddEditDeleteMore.Edit, out _));
+
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.EnumKeys.Count,
+                    message: "Only Scan participates in the lookup. Edit retains its bound identity."
+                );
+                Assert.AreSame(
+                    expected: xop,
+                    actual: dkl[OPTViewImplId.Scan]
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Scan,
+                    actual: dkl[xop]
                 );
 
                 actual = Framework.Model.ToString();
@@ -734,8 +752,131 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 void onCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
                     => changes.Add(e.Action);
             }
-            void subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping()
+            async Task subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                dkl = new OPDualKeyLookupImpl();
+                await dkl.Ready;
+                subtest_SetupDKL();
+                deck = dkl.XOP;
+
+                Enum apply = ApplyCancel.Apply;
+                var changes = new List<NotifyCollectionChangedAction>();
+                using (this.WithOnDispose(
+                    onInit: (sender, e) => dkl.CollectionChanged += onCollectionChanged,
+                    onDispose: (sender, e) => dkl.CollectionChanged -= onCollectionChanged))
+                {
+                    // Two separate buttons can declare Apply in the same deck.
+                    var first = new OPTButtonImpl { OnePageId = apply };
+                    var second = new OPTButtonImpl { OnePageId = apply };
+                    deck.Add(first.XOP, second.XOP);
+
+                    actual = Framework.Model.ToString();
+                    if (Debugger.IsAttached) actual.ToClipboardExpected();
+                    expected = @"
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[ApplyCancel.Apply]"" optb=""[OPTButtonImpl]"" />
+    <xop opid=""[ApplyCancel.Apply]"" optb=""[OPTButtonImpl]"" />
+  </deck>
+</model>";
+
+                    Assert.AreEqual(
+                        expected: expected.NormalizeResult(),
+                        actual: actual.NormalizeResult(),
+                        message: "Expecting two independent Apply buttons on the same deck."
+                    );
+                    Assert.AreNotSame(
+                        notExpected: first.XOP,
+                        actual: second.XOP
+                    );
+                    foreach (var button in new[] { first, second })
+                    {
+                        Assert.AreSame(
+                            expected: deck,
+                            actual: button.XOP.Parent
+                        );
+                        Assert.AreEqual(
+                            expected: apply,
+                            actual: button.OnePageId
+                        );
+                        Assert.AreEqual(
+                            expected: apply,
+                            actual: button.XOP.ToOPID()
+                        );
+                        Assert.IsFalse(dkl.TryGetValue(button.XOP, out _));
+                    }
+                    Assert.IsFalse(dkl.TryGetValue(apply, out _));
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: dkl.EnumKeys.Count
+                    );
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: changes.Count,
+                        message: "Direct admission of ignored identities must leave the lookup untouched."
+                    );
+
+                    // A third button already owns an indexed automatic identity.
+                    var optb = new OPTButtonImpl();
+                    var xop = optb.XOP;
+                    var originalOPID = optb.OnePageId;
+                    Assert.IsTrue(originalOPID.IsAuto());
+                    deck.Add(xop);
+
+                    Assert.AreSame(
+                        expected: xop,
+                        actual: dkl[originalOPID]
+                    );
+                    Assert.AreEqual(
+                        expected: originalOPID,
+                        actual: dkl[xop]
+                    );
+
+                    // Apply wins arbitration and displaces the temporary mapping.
+                    var optv = new OPTViewImpl { OnePageId = apply };
+                    xop.SetBoundAttributeValue(
+                        optv,
+                        name: optv.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+                    Assert.AreEqual(
+                        expected: apply,
+                        actual: xop.ToOPID()
+                    );
+                    Assert.AreEqual(
+                        expected: apply,
+                        actual: optb.OnePageId,
+                        message: "An ignored identity still participates in Genesis distribution."
+                    );
+                    Assert.AreEqual(
+                        expected: apply,
+                        actual: optv.OnePageId
+                    );
+                    Assert.IsFalse(
+                        condition: dkl.TryGetValue(originalOPID, out _),
+                        message: "Expecting the superseded automatic mapping to be retired."
+                    );
+                    Assert.IsFalse(dkl.TryGetValue(xop, out _));
+                    Assert.IsFalse(dkl.TryGetValue(apply, out _));
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: dkl.Count
+                    );
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: dkl.EnumKeys.Count
+                    );
+                    CollectionAssert.AreEqual(
+                        expected: new[] { NotifyCollectionChangedAction.Add, NotifyCollectionChangedAction.Remove },
+                        actual: changes,
+                        message: "Only the temporary mapping should enter and leave the lookup."
+                    );
+                }
+
+                void onCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+                    => changes.Add(e.Action);
             }
             void subtest_Brisk_AscendsPastDKLAndDistinguishesDecks()
             {
