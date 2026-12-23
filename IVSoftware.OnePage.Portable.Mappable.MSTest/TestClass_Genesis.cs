@@ -85,7 +85,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             subtest_JoiningObjectsAdoptOPID();
             subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID();
             await subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
-            subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
+            await subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
             subtest_DKL_CrossIndexesWinningOPID();
             subtest_DKL_IdenticalMappingIsNotReplaced();
             subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
@@ -368,8 +368,55 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Assert.AreEqual((Enum)OPTViewImplId.Settings, optb.OnePageId,
                     "Expecting Genesis to distribute the winning OPID to the original button.");
             }
-            void subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
+            async Task subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                dkl = new OPDualKeyLookupImpl();
+                await dkl.Ready;
+                subtest_SetupDKL();
+                deck = dkl.XOP;
+
+                // The button owns this self-bound XOP before it joins the deck.
+                var optb = new OPTButtonImpl();
+                var xop = optb.XOP;
+                var originalOPID = optb.OnePageId;
+
+                Assert.IsTrue(originalOPID.IsAuto());
+                Assert.AreEqual(originalOPID, xop.ToOPID());
+                Assert.IsNull(xop.Parent);
+                Assert.AreEqual(0, dkl.EnumKeys.Count);
+
+                var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                xop.SetBoundAttributeValue(
+                    optv,
+                    name: optv.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+                actual = xop.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                expected = @"
+<xop opid=""[OPTViewImplId.Settings]"" optb=""[OPTButtonImpl]"" optv=""[OPTViewImpl]"" />";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting Genesis arbitration on the detached XOP."
+                );
+
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, xop.ToOPID());
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, optb.OnePageId);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, optv.OnePageId);
+                Assert.IsNull(xop.Parent);
+                Assert.AreEqual(0, dkl.EnumKeys.Count,
+                    "Expecting indexing to wait for Framework admission.");
+
+                deck.Add(xop);
+
+                Assert.AreSame(deck, xop.Parent);
+                Assert.AreEqual(1, dkl.EnumKeys.Count);
+                Assert.AreSame(xop, dkl[OPTViewImplId.Settings]);
+                Assert.IsFalse(dkl.TryGetValue(originalOPID, out _));
             }
             void subtest_DKL_CrossIndexesWinningOPID()
             {
