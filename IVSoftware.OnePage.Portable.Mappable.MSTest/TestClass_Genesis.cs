@@ -61,7 +61,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         [TestMethod, DoNotParallelize]        
         public async Task Test_GenesisBatteries()
         {
-            using var te = this.TestableEpoch();
+            using var te = this.OnePageTestableEpoch();
 
             using var local = this.WithOnDispose(
                 onInit: (sender, e) =>
@@ -84,7 +84,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             subtest_UnattachedXOP_HasOPID();
             subtest_JoiningObjectsAdoptOPID();
             subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID();
-            subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
+            await subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
             subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
             subtest_DKL_CrossIndexesWinningOPID();
             subtest_DKL_IdenticalMappingIsNotReplaced();
@@ -323,8 +323,50 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     "Expecting the prebound XOP to adopt the declared OPID when it joins Framework."
                 );
             }
-            void subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
+            async Task subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                dkl = new OPDualKeyLookupImpl();
+                await dkl.Ready;
+                subtest_SetupDKL();
+                deck = dkl.XOP;
+
+                var optb = new OPTButtonImpl();
+                var xop = optb.XOP;
+                deck.Add(xop);
+
+                Assert.AreSame(deck, xop.Parent);
+                Assert.IsTrue(optb.OnePageId.IsAuto());
+                Assert.AreEqual(optb.OnePageId, xop.ToOPID(out var opidBinding));
+                Assert.IsNotNull(opidBinding);
+
+                var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                var name = optv.GetType().ToLowerCaseNameFromUpperCaseCharacters();
+                xop.SetBoundAttributeValue(optv, name: name);
+
+                actual = Framework.Model.ToString();
+                if (Debugger.IsAttached) actual.ToClipboardExpected();
+                expected = @"
+<model>
+  <deck opid=""[OPDualKeyLookupID.0]"" opdkl=""[OPDualKeyLookupImpl]"">
+    <xop opid=""[OPTViewImplId.Settings]"" optb=""[OPTButtonImpl]"" optv=""[OPTViewImpl]"" />
+  </deck>
+</model>";
+
+                Assert.AreEqual(
+                    expected.NormalizeResult(),
+                    actual.NormalizeResult(),
+                    "Expecting the incoming declaration to win on the attached XOP."
+                );
+
+                Assert.AreSame(optv, (xop.Attribute(name) as XBoundAttribute)?.Tag);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, xop.ToOPID(out var winningBinding));
+                Assert.AreSame(opidBinding, winningBinding);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, optv.OnePageId);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, optb.OnePageId,
+                    "Expecting Genesis to distribute the winning OPID to the original button.");
             }
             void subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
             {
