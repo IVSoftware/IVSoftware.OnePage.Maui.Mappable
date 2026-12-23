@@ -13,6 +13,9 @@
 					<Namespace>System.ComponentModel</Namespace>
 				</Import>
 				<Import>
+					<Namespace>System.Threading.Tasks</Namespace>
+				</Import>
+				<Import>
 					<Namespace>System.Runtime.CompilerServices</Namespace>
 				</Import>
 				<Import>
@@ -83,6 +86,8 @@ public partial class OP$name$ : $base$, IOnePagePlatformContext
 		Framework.FrameworkEventRaised += OnFrameworkEvent;
         ((IOnePagePlatformContext)this).PortableContext = portable;
     }
+
+    public Task Ready => ((IOnePageMappable)PortableContext).Ready;
 
     public Type? DerivedOnePageInterface => ((IOnePageMappable)PortableContext).DerivedOnePageInterface;
 

@@ -11,14 +11,14 @@ Start with the packaged `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippe
 Expand the sibling Portable Mappable's opportable template with the same bare
 component name. The result is IOnePageName, OPNameImpl and OPName. These are the
 paired component templates. MAUI Mappable also ships `snippets/opxbvp.snippet`
-for a two-way bindable-property declaration, making three snippets across the
-two packages. The superseded opplatform file has been removed.
+for a two-way bindable-property declaration. Portable.Mappable also provides
+four general helpers in `snippets/one-page.snippet`. The superseded opplatform file has been removed.
 
 Use a native base that fits the component. Do not replace it with a template,
 another control or a different layout just to obtain OnePage behavior.
 The shared component contract derives from IOnePageMappable. The platform owns
 IOnePagePlatformContext; the portable base owns IOnePagePortableContext.
-Keep those roles distinct. The native class forwards XBA, XOP, DKL, OnePageId,
+Keep those roles distinct. The native class forwards Ready, XOP, DKL, OnePageId,
 DerivedOnePageInterface and PXOP to the retained portable owner.
 
 The paired implementation types are public so Common's loaded exported-type

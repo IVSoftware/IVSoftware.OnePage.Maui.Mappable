@@ -22,7 +22,7 @@ They are in the restored package folders, normally beneath
 `%USERPROFILE%\.nuget\packages`. Type `opportable` or `opmaui` and press **Tab**
 twice. Use `opxbvp` to add the existing two-way `BindableProperty` declaration;
 its placeholders select the property type, name, and declaring class. These
-three shortcuts make up the packaged snippet set.
+three shortcuts are the starting points for MAUI component authoring.
 
 `opxbvp` generates the static bindable-property declaration. Supply the matching
 CLR property and its portable behavior in your component partials; the snippet
@@ -36,7 +36,7 @@ such as `ContentView` or `Button`, when expanding opmaui. Add the portable
 component's namespace import when the two projects use different namespaces.
 
 The shared contract derives from IOnePageMappable, not from the portable context
-role. The generated platform forwards XOP, XBA, identity and model admission to
+role. The generated platform forwards XOP, Ready, identity and model admission to
 its retained portable owner. It does not create a second owner for those values.
 
 Either side can start the pair: `new OPStatusView()` creates its portable peer;
