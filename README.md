@@ -34,7 +34,7 @@ The current source prepares this three-snippet set:
 its matching CLR property and portable behavior. The obsolete opplatform file
 has been removed.
 
-See the package [ReadMe](IVSoftware.OnePage.Maui.Mappable/ReadMe.md) for import and
+See the package [README](IVSoftware.OnePage.Maui.Mappable/README.md) for import and
 usage, [AGENT.README.md](AGENT.README.md) for construction and PCI details, and
 [release notes](RELEASE-NOTES.md) for beta.1.
 
