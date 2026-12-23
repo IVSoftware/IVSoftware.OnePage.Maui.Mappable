@@ -1,24 +1,24 @@
 # Gabriel's MAUI lateral field guide
 
-Updated December 12, 2026. This agent guide is also included in the NuGet.
+For Maui.Mappable 1.0.0-beta.1 with Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1. This agent guide is also included in the NuGet.
 It supplements developer instructions and the sibling portable Mappable guide;
 it does not authorize implementation, Git or publication changes.
 Source paths below are relative to this repository.
 
 ## What I scaffold
 
-Start with the packaged `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`.
+Start with the packaged `snippets/opmaui.snippet`.
 Expand the sibling Portable Mappable's opportable template with the same bare
 component name. The result is IOnePageName, OPNameImpl and OPName. These are the
 paired component templates. MAUI Mappable also ships `snippets/opxbvp.snippet`
-for a two-way bindable-property declaration, making three snippets across the
-two packages. The superseded opplatform file has been removed.
+for a two-way bindable-property declaration. Portable.Mappable also provides
+four general helpers in `snippets/one-page.snippet`. The superseded opplatform file has been removed.
 
 Use a native base that fits the component. Do not replace it with a template,
 another control or a different layout just to obtain OnePage behavior.
 The shared component contract derives from IOnePageMappable. The platform owns
 IOnePagePlatformContext; the portable base owns IOnePagePortableContext.
-Keep those roles distinct. The native class forwards XBA, XOP, DKL, OnePageId,
+Keep those roles distinct. The native class forwards Ready, XOP, DKL, OnePageId,
 DerivedOnePageInterface and PXOP to the retained portable owner.
 
 The paired implementation types are public so Common's loaded exported-type
@@ -72,7 +72,7 @@ work does not silently break the iOS path.
 
 ## Source anchors and limits
 
-- `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`: canonical expansion.
+- `snippets/opmaui.snippet`: canonical expansion.
 - `IVSoftware.OnePage.Maui.Mappable/Extensions.cs`: native stream qualification,
   CLR/bindable reconciliation and declared property exchange.
 - The unpublished composed PCI prototype was retired before the first MAUI package.
@@ -90,6 +90,22 @@ removed-type compatibility corrections, while preserving its attachment, PCI and
 native-lifecycle flow. That exception does not approve unrelated future edits.
 Installed-package checks, direct runners and generated-script signing/warning
 defaults follow the canonical developer First Principles.
+
+## Clipboard assistance when authoring test limits
+
+`IVSoftware.OnePage.Portable.Mappable.MSTest/TestClass_Genesis.cs`, method
+`Test_GenesisBatteries`, demonstrates this skill. `ToClipboard()` copies raw
+output; `ToClipboardAssert()` and `ToClipboardExpected()` prepare text that a
+developer can paste into test source while writing or revising a test. The
+reviewed expected values and assertions define the regression test independently
+of those authoring helpers.
+
+Preserve the method's `Debugger.IsAttached` guards, handwritten expected limits
+and assertions. Ask the user for clipboard access before running these
+verifications, explaining that helper calls can overwrite existing clipboard
+contents. Resolve the permission rather than omitting handwritten verification
+or removing helpers. Review generated limits before accepting a baseline;
+regenerating expected values merely to pass a failure defeats the regression.
 
 ## Optional OnePage workspace imports
 

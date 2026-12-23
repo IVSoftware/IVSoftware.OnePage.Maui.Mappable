@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <!-- Discover the local checkpoint during evaluation, before choosing references. -->
   <PropertyGroup>
     <_OnePageRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</_OnePageRoot>
@@ -29,18 +28,27 @@
 	<ItemGroup>
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8"
+			Version="1.0.0-rc.1"
 			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj"
 			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3"
+			Version="1.0.0-rc.0"
 			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
 			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
+	</ItemGroup>
+
+	<!-- Exercise the real host only in the source workspace. Keep package-only consumers independent of Deck. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true' And Exists('..\..\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck.csproj')">
+		<DefineConstants>$(DefineConstants);DECK_HOST_SOURCE</DefineConstants>
+		<DeckHostSource>..\..\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck.csproj</DeckHostSource>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(DeckHostSource)' != ''">
+		<ProjectReference Include="$(DeckHostSource)" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -17,7 +17,7 @@ Keep value, native-storage, model/peer identity, authority lifetime, silent-equa
 assignment and foreign-peer rejection checks meaningful. Never weaken expectations,
 skip failing cases or regenerate historical snapshots merely to obtain green.
 
-Consume the actual Portable.Mappable 1.0.0-beta.3 and Interface 1.0.0-beta.0
+Consume the actual Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1
 NuGets from nuget.org or verified canonical installed packages. The linked
 Extensions.cs is this repository's real maintained production source under test.
 Do not transcribe dependency implementations or substitute source projects.

@@ -1,4 +1,4 @@
-﻿<Project
+<Project
 	Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -71,6 +71,7 @@
 	<ItemGroup
 		Label="OnePageTransitiveSourceOverrides">
 		
+		
 	</ItemGroup>
 
 	<PropertyGroup
@@ -101,19 +102,25 @@
 		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0" />
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0" />
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 </Project>

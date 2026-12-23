@@ -1,4 +1,4 @@
-﻿<Project
+<Project
 	Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -34,7 +34,7 @@
 	<PropertyGroup>
 		<Title>IVSoftware.OnePage.Maui.Mappable</Title>
 		<PackageId>IVSoftware.OnePage.Maui.Mappable</PackageId>
-		<Description>.NET MAUI class library for OnePage mappable components. Initial beta package scaffold.</Description>
+		<Description>Build native .NET MAUI controls with a portable OnePage peer. Coordinate native notifications and two-way bindings, and generate component scaffolding with the opmaui and opxbvp Visual Studio snippets.</Description>
 		<PackageTags>onepage;maui;cross-platform;android;ios;maccatalyst;windows;mappable;prisma</PackageTags>
 		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Mappable.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
@@ -42,7 +42,7 @@
 		<RootNamespace>IVSoftware.OnePage.Maui.Mappable</RootNamespace>
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>beta.0</VersionSuffix>
+		<VersionSuffix>beta.1</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
@@ -51,29 +51,28 @@
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
-		<PackageReadmeFile>ReadMe.md</PackageReadmeFile>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>Includes opxbvp for two-way bindable-property declarations. Canonical opmaui scaffold paired with opportable; current Interface contracts, XBA forwarding and discoverable public component types. Updated onboarding, packaged AGENT.README.md and RELEASE-NOTES.md. Existing attachment, PCI and native-lifecycle flow is preserved. Retire the unused composed PCI prototype before first publication; the Nemesis-owned canonical snippet bench passes all 12 managed cases.</PackageReleaseNotes>
+		<PackageReleaseNotes>1.0.0-beta.1 pairs opmaui with Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1. Forward Ready to the retained portable peer, coordinate native and bindable property changes, and declare two-way bindable properties with opxbvp.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
-	<PropertyGroup
-		Condition="'$(Configuration)' != 'Debug'">
+	<PropertyGroup>
 		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
 		<SignAssembly>true</SignAssembly>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<None
-			Remove="ReadMe.md;snippets/opmaui.snippet;snippets/opxbvp.snippet" />
+			Remove="README.md;snippets/opmaui.snippet;snippets/opxbvp.snippet" />
 		<None
 			Remove="Resources\Fonts\icon-basics\config.json" />
 		<None
 			Remove="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
 		<None
-			Include="ReadMe.md"
+			Include="README.md"
 			Pack="true"
 			PackagePath="/" />
 		<None
@@ -168,7 +167,7 @@
 		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3" />
+			Version="1.0.0-rc.0" />
 		<PackageReference
 			Include="IVSoftware.Portable.Common"
 			Version="1.1.2" />
@@ -186,14 +185,14 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3" />
+			Version="1.0.0-rc.0" />
 		<PackageReference
 			Include="IVSoftware.Portable.Common"
 			Version="1.1.2" />
@@ -211,6 +210,6 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 </Project>

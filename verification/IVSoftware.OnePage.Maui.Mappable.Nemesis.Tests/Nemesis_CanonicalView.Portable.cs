@@ -1,34 +1,98 @@
-// Nemesis-owned canonical snippet expansion.
-// Native boilerplate is expanded directly from opmaui; preserve it.
-// Component-specific values live in the separate Nemesis_CanonicalValues.cs partials.
-using IVSoftware.OnePage.Portable.Interface.Mappable;
+// Nemesis-owned expansion of opportable for ContentView.
+// Keep component behavior in Nemesis_CanonicalValues.cs.
+using System;
+using System.ComponentModel;
+using System.Threading.Tasks;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
+
 namespace IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis;
 
 public enum OPNemesisPciViewId { Create, }
 
-/// <summary>
-/// Shares this component's contract between its portable and platform laterals.
-/// </summary>
-public interface IOnePageNemesisPciView : IOnePageMappable, INemesisPciValues
-{
-}
+    public interface IOnePageNemesisPciView
+    : IOnePageMappable, INemesisPciValues
+    { }
 
-/// <summary>
-/// Owns portable behavior while the base retains OnePage identity and model participation.
-/// </summary>
-public partial class OPNemesisPciViewImpl : OPMappableImpl, IOnePageNemesisPciView
-{
-    /// <summary>
-    /// Discovers an optional platform peer through the shared construction pipeline.
-    /// </summary>
-    public OPNemesisPciViewImpl() : this(null) { }
+	[OnePageSnippetGuidance("Recommended: Copy to a separate file to implement the specialized interface.")]
+    partial class OPNemesisPciViewImpl
+	: IOnePageNemesisPciView
+    { }
 
     /// <summary>
-    /// Retains the supplied platform endpoint or permits headless operation when discovery finds none.
+    /// Owns this component's portable behavior through the shared mappable base.
     /// </summary>
-    public OPNemesisPciViewImpl(IOnePagePlatformContext? platform) : base(platform)
+	[Agent(AgentGuidance.ExplicitlyNotApproved)]
+    public partial class OPNemesisPciViewImpl
+	: OPMappableImpl
+	, IOnePagePortableContext
     {
-        
+        /// <summary>
+        /// Discovers the platform peer through the shared construction pipeline.
+        /// </summary>
+        public OPNemesisPciViewImpl() : this(null) { }
+
+        /// <summary>
+        /// Retains the supplied platform peer without discovering another.
+        /// </summary>
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
+        public OPNemesisPciViewImpl(IOnePagePlatformContext? platformContext)
+            : base(platformContext)
+        { }
+
+        /// <summary>
+        /// Customization hook - defer, cancel, or customize self-binding of XBoundAttribute.
+        /// </summary>
+        /// <remarks>
+        /// - Provides "substantial compliance" with the intent of getting clear
+        ///   of the constructor.
+        /// - When an OPMappableImpl subclass implements IOnePageMappable by
+        ///   composition, it is especially important to be clear of the constructor
+        ///   before accessing XOP. Reciprocal peer attachment may still be underway.
+        /// - The base implementation owns self-binding and XOP provisioning.
+        /// - Technically, initialization can begin while construction is still underway.
+        /// - Remove this override when no additional initialization is required.
+        /// </remarks>
+        protected override async Task InitializeAsync()
+        {
+            await base.InitializeAsync();
+        }
+
+		/// <summary>
+        /// Provides a stable default identity allocated once per instance.
+        /// </summary>
+        /// <remarks>
+        /// The property initializer calls Auto() once during construction.
+        /// An expression-bodied getter would allocate on every read, changing
+        /// OnePageId while its backing field remains null.
+        /// </remarks>
+        public override Enum DefaultOnePageId { get; } = OPNemesisPciViewId.Create.Auto();
+
+        private string DebuggerDisplay => OnePageId.ToFullKey();
+
+        /// <summary>
+        /// Exposes the platform peer through the shared component contract.
+        /// </summary>
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
+        public new IOnePageNemesisPciView? PlatformContext
+        {
+            get => (IOnePageNemesisPciView?)base.PlatformContext;
+        }
+
+        /// <summary>
+        /// Keeps component-specific reactions within the shared property authority epoch.
+        /// </summary>
+        [Agent(AgentGuidance.ExplicitlyNotApproved)]
+        protected override void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            var auth = PCIAuthorities[e.PropertyName ?? string.Empty];
+            using (auth.RequestAuthority(Provenance.Portable))
+            {
+                base.OnPropertyChanged(sender, e);
+            }
+        }
     }
-}
