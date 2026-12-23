@@ -1,13 +1,13 @@
 # Gabriel's MAUI lateral field guide
 
-Updated December 12, 2026. This agent guide is also included in the NuGet.
+For Maui.Mappable 1.0.0-beta.1 with Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1. This agent guide is also included in the NuGet.
 It supplements developer instructions and the sibling portable Mappable guide;
 it does not authorize implementation, Git or publication changes.
 Source paths below are relative to this repository.
 
 ## What I scaffold
 
-Start with the packaged `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`.
+Start with the packaged `snippets/opmaui.snippet`.
 Expand the sibling Portable Mappable's opportable template with the same bare
 component name. The result is IOnePageName, OPNameImpl and OPName. These are the
 paired component templates. MAUI Mappable also ships `snippets/opxbvp.snippet`
@@ -72,7 +72,7 @@ work does not silently break the iOS path.
 
 ## Source anchors and limits
 
-- `IVSoftware.OnePage.Maui.Mappable/snippets/opmaui.snippet`: canonical expansion.
+- `snippets/opmaui.snippet`: canonical expansion.
 - `IVSoftware.OnePage.Maui.Mappable/Extensions.cs`: native stream qualification,
   CLR/bindable reconciliation and declared property exchange.
 - The unpublished composed PCI prototype was retired before the first MAUI package.

@@ -36,28 +36,12 @@ has been removed.
 
 See the package [ReadMe](IVSoftware.OnePage.Maui.Mappable/ReadMe.md) for import and
 usage, [AGENT.README.md](AGENT.README.md) for construction and PCI details, and
-[release notes](RELEASE-NOTES.md) for the upcoming update and dated verification.
+[release notes](RELEASE-NOTES.md) for beta.1.
 
 ## Source scope
 
-The library consumes published IVSoftware.OnePage.Portable.Mappable 1.0.0-beta.3
-and IVSoftware.OnePage.Portable.Interface 1.0.0-beta.6 packages. Current helpers coordinate native/bindable
-property notifications, declared peer exchanges and native component lifetime
-reporting. Application navigation policy, domain models and component layout
-remain with their established owners.
-
-The library targets .NET 10 MAUI on Android, iOS, Mac Catalyst and Windows.
-The demo and verification projects have their own dependency and execution scope.
-
-## Release preparation
-
-The next update stages `opxbvp` and refreshed onboarding. Its release version has
-not been assigned; the project still declares 1.0.0-beta.0. Changed package
-contents require a new version before publication.
-
-The [December 13 verification](verification/MAUI-MAPPABLE-PREPUBLICATION-20261213.md)
-records a clean Windows Debug build, 12/12 managed canonical-lateral checks and
-a signed four-target Release package. That evidence predates the added `opxbvp`
-package item and the current Interface dependency. Final package verification
-for the upcoming update remains outstanding. Managed checks and cross-platform
-compilation do not establish native Android/iOS handlers or application RTS.
+Release uses Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1.
+Keep optional workspace imports guarded with `Exists`. The managed verification
+project exercises the generated ContentView and Button pairs against those
+packages. The [December 13 report](verification/MAUI-MAPPABLE-PREPUBLICATION-20261213.md)
+records the earlier baseline.

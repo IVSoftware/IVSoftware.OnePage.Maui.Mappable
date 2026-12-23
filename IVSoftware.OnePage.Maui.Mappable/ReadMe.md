@@ -1,44 +1,60 @@
-# IVSoftware.OnePage.Maui.Mappable
+# Give your portable OnePage component a MAUI control
 
-Keep the native control you need, and give its behavior a portable home.
-OnePage's portable peer owns component behavior and model identity; the MAUI
-lateral presents it through a native control while your application keeps its
-own BindingContext.
+**[Install the Visual Studio code snippets](#install-the-snippets)**
 
-Declarative enums describe identities and relationships. XBoundObject binds live
-enum and object instances to an inspectable XElement model, so components can
-find collaborators through identity and contracts. A portable component can be
-developed headless and later presented by its native peer.
+Picking up where the [Portable.Mappable README](https://www.nuget.org/packages/IVSoftware.OnePage.Portable.Mappable/1.0.0-rc.0#readme-body-tab)
+left off, let's give `OPStatusViewImpl` a native `ContentView`. Keep your
+page's `BindingContext`. The control has a separate `PortableContext` for
+OnePage behavior, identity and property synchronization.
 
-## Canonical snippets
+1. In your portable project, expand the **`opportable`** Visual Studio code
+   snippet with `StatusView` to generate `IOnePageStatusView` and `OPStatusViewImpl`.
+2. In your MAUI project, expand **`opmaui`** with the same name and choose
+   `ContentView` as the base. Import the portable namespace if needed.
+3. Create the generated control and await the portable peer's readiness.
 
-This package includes `snippets/opmaui.snippet` and `snippets/opxbvp.snippet`.
-**IVSoftware.OnePage.Portable.Mappable** includes the matching
-`snippets/opportable.snippet`. These supersede the older generic `opplatform`
-and earlier lateral boilerplate for new Mappable components.
+```csharp
+var view = new OPStatusView();
+await view.Ready;
+OPStatusViewImpl status = view.PortableContext;
+```
 
-Import the files with **Tools > Code Snippets Manager > Visual C# > Import**.
-They are in the restored package folders, normally beneath
-`%USERPROFILE%\.nuget\packages`. Type `opportable` or `opmaui` and press **Tab**
-twice. Use `opxbvp` to add the existing two-way `BindableProperty` declaration;
-its placeholders select the property type, name, and declaring class. These
-three shortcuts are the starting points for MAUI component authoring.
+The control forwards `Ready` and `XOP` to the same portable instance.
+Choose `Button` as the base instead when you want native button behavior.
 
-`opxbvp` generates the static bindable-property declaration. Supply the matching
-CLR property and its portable behavior in your component partials; the snippet
-does not create either accessor or a synchronization policy. It declares a
-`null` default value, so review that default for the chosen property type.
+## Install the snippets
 
-Use the same bare `name` in both expansions, without prefixes or suffixes:
-`StatusView` produces the shared `IOnePageStatusView` contract, the portable
-`OPStatusViewImpl` and the native `OPStatusView`. Choose the native `base`,
-such as `ContentView` or `Button`, when expanding opmaui. Add the portable
-component's namespace import when the two projects use different namespaces.
+After restoring the packages, run `tools/Install-IVSSnippets.ps1` from
+`IVSoftware.OnePage.Portable.Interface` 1.0.0-rc.1 to discover the snippets.
+Or use **Tools > Code Snippets Manager > Visual C# > Import** in Visual Studio.
+Under `%USERPROFILE%\.nuget\packages`, open each restored version's `snippets` folder.
 
-The shared contract derives from IOnePageMappable, not from the portable context
-role. The generated platform forwards XOP, Ready, identity and model admission to
-its retained portable owner. It does not create a second owner for those values.
+| Package | Import |
+| --- | --- |
+| IVSoftware.OnePage.Portable.Mappable 1.0.0-rc.0 | `opportable.snippet` |
+| IVSoftware.OnePage.Maui.Mappable 1.0.0-beta.1 | `opmaui.snippet` and `opxbvp.snippet` |
 
+Type a shortcut in the C# editor and press **Tab** twice.
+
+## Give the control a bindable caption
+
+In a separate `OPStatusView` partial, expand **`opxbvp`** with `Caption`,
+`string` and `OPStatusView`. It generates `CaptionProperty` with a two-way
+default binding mode and a null default value. Add the CLR wrapper yourself.
+
+```csharp
+public string? Caption
+{
+    get => (string?)GetValue(CaptionProperty);
+    set => SetValue(CaptionProperty, value);
+}
+```
+
+Now a page can bind `Caption="{Binding Status}"`. If the portable component
+also needs this value, declare its peer exchange in your component code.
+The two-way MAUI binding and the portable exchange are separate decisions.
+
+## Choosing the starting side
 Either side can start the pair: `new OPStatusView()` creates its portable peer;
 `new OPStatusViewImpl()` can discover the public native candidate when its
 assembly is loaded. PreviewType gives the application a choice when discovery
@@ -81,13 +97,7 @@ The portable foundation retains no MAUI dependency.
 ## Platform and verification scope
 
 This library targets .NET 10 MAUI on Android, iOS, Mac Catalyst and Windows.
-Its current source consumes Portable.Mappable 1.0.0-beta.3 and Interface
-1.0.0-beta.6 through published package references.
-
-The December 13 canonical-lateral bench passed all 12 handler-free managed cases
-for ContentView and Button construction, peer retention, property round trips,
-dependent updates and rejected foreign attachments. A signed four-target Release
-package was also built at that checkpoint. Those results predate the added
-opxbvp package item and the current Interface dependency. Final package validation
-for the upcoming update remains pending; these checks do not establish native
-Android/iOS handler behavior, rendering or application startup.
+It uses Portable.Mappable 1.0.0-rc.0 and Interface 1.0.0-rc.1.
+The 12 managed ContentView and Button checks exercise peer attachment and
+property synchronization without native handlers. Rendering and layout
+still need verification in your app.

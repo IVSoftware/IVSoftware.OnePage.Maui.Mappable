@@ -15,8 +15,8 @@ The active fixtures expand the actual canonical opportable and opmaui snippets
 for a ContentView and a Button. Native boilerplate is unchanged after literal
 expansion. Nemesis_CanonicalValues.cs supplies application-owned partials and a
 declared two-way Count/numeric-ARGB contract. The tests link the real production
-Extensions.cs and consume the published Portable.Mappable 1.0.0-beta.3 and
-Interface 1.0.0-beta.6 packages. No dependency implementation is transcribed.
+Extensions.cs and consume the published Portable.Mappable 1.0.0-rc.0 and
+Interface 1.0.0-rc.1 packages. No dependency implementation is transcribed.
 
 ## Cases
 

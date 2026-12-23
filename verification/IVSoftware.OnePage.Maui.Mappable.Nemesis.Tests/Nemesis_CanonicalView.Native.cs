@@ -1,26 +1,26 @@
-// Nemesis-owned canonical snippet expansion.
-// Native boilerplate is expanded directly from opmaui; preserve it.
-// Component-specific values live in the separate Nemesis_CanonicalValues.cs partials.
+// Nemesis-owned expansion of opmaui for ContentView.
+// Keep component behavior in Nemesis_CanonicalValues.cs.
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using IVSoftware.Portable.Common.Attributes;
-using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq;
 using Microsoft.Maui.Controls;
 using IVSoftware.OnePage.Maui.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+
 namespace IVSoftware.OnePage.Maui.Mappable.Verification.Nemesis;
 
-/// <summary>
-/// Implement IOnePageNemesisPciView in a separate class/file.
-/// </summary>
-public partial class OPNemesisPciView : IOnePageNemesisPciView { }
+[OnePageSnippetGuidance("Recommended: Copy to a separate file to implement the specialized interface.")]
+partial class OPNemesisPciView : IOnePageNemesisPciView
+{ }
 
 /// <summary>
 /// Presents the portable boilerplate peer through the selected native control.
@@ -45,6 +45,8 @@ public partial class OPNemesisPciView : ContentView, IOnePagePlatformContext
 		Framework.FrameworkEventRaised += OnFrameworkEvent;
         ((IOnePagePlatformContext)this).PortableContext = portable;
     }
+
+    public Task Ready => ((IOnePageMappable)PortableContext).Ready;
 
     public Type? DerivedOnePageInterface => ((IOnePageMappable)PortableContext).DerivedOnePageInterface;
 
@@ -96,8 +98,6 @@ public partial class OPNemesisPciView : ContentView, IOnePagePlatformContext
     }
 
     public IOnePagePlatformContext PlatformContext => this;
-
-
 
     private void InitializeComponent()
     {
@@ -226,7 +226,7 @@ public partial class OPNemesisPciView : ContentView, IOnePagePlatformContext
 
     private void OnPortablePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (ReferenceEquals(sender, _portableContext))
+        if (ReferenceEquals(sender, PortableContext))
         {
             OnPropertyChanged(sender, e);
         }
