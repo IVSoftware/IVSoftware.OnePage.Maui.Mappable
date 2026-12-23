@@ -86,7 +86,8 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID();
             await subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID();
             await subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
-            subtest_DKL_CrossIndexesWinningOPID();
+            await subtest_PlainDKLUpgradesToOnePageDKLOnObjectBound();
+            await subtest_DKL_CrossIndexesWinningOPID();
             subtest_DKL_IdenticalMappingIsNotReplaced();
             subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
             subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
@@ -418,8 +419,78 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Assert.AreSame(xop, dkl[OPTViewImplId.Settings]);
                 Assert.IsFalse(dkl.TryGetValue(originalOPID, out _));
             }
-            void subtest_DKL_CrossIndexesWinningOPID()
+            async Task subtest_PlainDKLUpgradesToOnePageDKLOnObjectBound()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                var scan = new XElement(nameof(StdOnePageXElementName.xop));
+                var settings = new XElement(nameof(StdOnePageXElementName.xop));
+                IDualKeyLookup plain = new DualKeyLookup
+                {
+                    [OPTViewImplId.Scan] = scan,
+                    [OPTViewImplId.Settings] = settings
+                };
+
+                // Inspect the live Tag before either host joins Framework.Model.
+                const string name = nameof(StdOnePageXAttributeName.opdkl);
+                var first = new XElement(nameof(StdOnePageXElementName.deck));
+                first.SetBoundAttributeValue(plain, name: name);
+                var binding = first.Attribute(name) as XBoundAttribute;
+                Assert.IsNotNull(binding);
+                Assert.AreNotSame(plain, binding.Tag);
+                Assert.IsInstanceOfType<IOnePageDualKeyLookup>(binding.Tag);
+                var upgraded = (IOnePageDualKeyLookup)binding.Tag;
+                await upgraded.Ready;
+
+                Assert.AreEqual(2, upgraded.EnumKeys.Count);
+                Assert.AreSame(scan, upgraded[OPTViewImplId.Scan]);
+                Assert.AreSame(settings, upgraded[OPTViewImplId.Settings]);
+                Assert.AreEqual((Enum)OPTViewImplId.Scan, upgraded[scan]);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, upgraded[settings]);
+
+                // A fresh binding exercises ObjectBound again with a OnePage lookup.
+                var second = new XElement(nameof(StdOnePageXElementName.deck));
+                second.SetBoundAttributeValue(upgraded, name: name);
+                var retained = second.Attribute(name) as XBoundAttribute;
+                Assert.IsNotNull(retained);
+                Assert.AreSame(upgraded, retained.Tag,
+                    "Expecting an existing OnePage lookup to be retained by reference.");
+                Assert.AreSame(upgraded, binding.Tag);
+            }
+
+            async Task subtest_DKL_CrossIndexesWinningOPID()
+            {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                dkl = new OPDualKeyLookupImpl();
+                await dkl.Ready;
+                subtest_SetupDKL();
+                deck = dkl.XOP;
+
+                var optb = new OPTButtonImpl();
+                var xop = optb.XOP;
+                var originalOPID = optb.OnePageId;
+                Assert.IsTrue(originalOPID.IsAuto());
+                deck.Add(xop);
+
+                Assert.AreSame(xop, dkl[originalOPID]);
+                Assert.AreEqual(originalOPID, dkl[xop]);
+                Assert.AreEqual(1, dkl.Count);
+                Assert.AreEqual(1, dkl.EnumKeys.Count);
+
+                var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                xop.SetBoundAttributeValue(
+                    optv,
+                    name: optv.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+
+                Assert.AreSame(xop, dkl[OPTViewImplId.Settings]);
+                Assert.AreEqual((Enum)OPTViewImplId.Settings, dkl[xop]);
+                Assert.IsFalse(dkl.TryGetValue(originalOPID, out _),
+                    "Expecting the superseded automatic OPID to be retired.");
+                Assert.AreEqual(1, dkl.Count);
+                Assert.AreEqual(1, dkl.EnumKeys.Count);
             }
             void subtest_DKL_IdenticalMappingIsNotReplaced()
             {
