@@ -35,7 +35,7 @@
 			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.5"
+			Version="1.0.0-rc.0"
 			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
