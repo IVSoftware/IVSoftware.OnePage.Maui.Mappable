@@ -42,6 +42,15 @@
 			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
 	</ItemGroup>
 
+	<!-- Exercise the real host only in the source workspace. Keep package-only consumers independent of Deck. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true' And Exists('..\..\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck.csproj')">
+		<DefineConstants>$(DefineConstants);DECK_HOST_SOURCE</DefineConstants>
+		<DeckHostSource>..\..\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck\IVSoftware.OnePage.Portable.Deck.csproj</DeckHostSource>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(DeckHostSource)' != ''">
+		<ProjectReference Include="$(DeckHostSource)" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
 	</ItemGroup>

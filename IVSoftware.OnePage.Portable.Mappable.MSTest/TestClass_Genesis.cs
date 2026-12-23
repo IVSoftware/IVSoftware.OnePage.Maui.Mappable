@@ -1,4 +1,8 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
+﻿#if DECK_HOST_SOURCE
+using IVSoftware.OnePage.Portable.Interface.Deck;
+using IVSoftware.OnePage.Portable.Deck;
+#endif
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
@@ -43,14 +47,6 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
         It does not replace an identical KVP.
         #endregion G E N E S I S    D K L
         
-        #region G E N E S I S   B R I S K
-        The ascension does not stop at the DKL, which itself has an OPID of OnePageDualKeyLookupId which typically IsAuto().
-        The Framework.Model root hosts a brisk dictionary.
-        The ascension ends at the root, having accumulated a complex key for Brisk. 
-        E X A M P L E    o f    M U L T I P L E    D E C K
-        brisk [(OnePageDualKeyLookupId)0, StdSetting.DSL]
-        brisk [(OnePageDualKeyLookupId)1, StdSetting.DSL]
-        #endregion G E N E S I S    B R I S K
 #endif
 
         [AgentSkill(
@@ -95,7 +91,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             await subtest_DKL_CrossIndexesWinningOPID();
             await subtest_DKL_IdenticalMappingIsNotReplaced();
             await subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
-            subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
+#if DECK_HOST_SOURCE
+            await subtest_DeckHost_DistinguishesDeckScopedSettings();
+#endif
 
             #region S U B T E S T S
             void subtest_SetupDKL()
@@ -878,10 +876,109 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 void onCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
                     => changes.Add(e.Action);
             }
-            void subtest_Brisk_AscendsPastDKLAndDistinguishesDecks()
+#if false && ABSTRACT
+            A SasQuatch DeckHost can serve several UI instances over shared data.
+            Each window has a deck. An OPID is a key, never a position in the model.
+            The host binds one dictionary to its XOP. The final Settings lookup
+            belongs to the selected deck's DKL. No global Brisk path is required.
+#endif
+#if DECK_HOST_SOURCE
+            async Task subtest_DeckHost_DistinguishesDeckScopedSettings()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+                var host = new OPDeckHostImpl();
+                var deck42 = new OPDeckImpl();
+                var deck7 = new OPDeckImpl();
+                await Task.WhenAll(host.Ready, deck42.Ready, deck7.Ready);
+
+                var decks = host.XOP.To<Dictionary<Enum, IOnePageDeck>>();
+                Assert.IsNotNull(decks);
+                Assert.AreSame(
+                    expected: host.Decks,
+                    actual: decks
+                );
+
+                deck42.XOP.WithCustomAutoId<OPDeckId>(42);
+                deck7.XOP.WithCustomAutoId<OPDeckId>(7);
+                host.AdoptDeck(deck42);
+                Framework.Model.Add(host.XOP);
+                host.XOP.Add(deck7.XOP);
+                Assert.AreSame(
+                    expected: deck42,
+                    actual: host.Deck
+                );
+                Assert.AreEqual(
+                    expected: 2,
+                    actual: decks.Count
+                );
+                Assert.AreSame(
+                    expected: deck42,
+                    actual: decks[(OPDeckId)42]
+                );
+                Assert.AreSame(
+                    expected: deck7,
+                    actual: decks[(OPDeckId)7]
+                );
+
+                var settings42 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                var settings7 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                await Task.WhenAll(settings42.Ready, settings7.Ready);
+                deck42.XOP.Add(settings42.XOP);
+                deck7.XOP.Add(settings7.XOP);
+                Assert.AreSame(
+                    expected: settings42.XOP,
+                    actual: decks[(OPDeckId)42].DKL![OPTViewImplId.Settings]
+                );
+                Assert.AreSame(
+                    expected: settings7.XOP,
+                    actual: decks[(OPDeckId)7].DKL![OPTViewImplId.Settings]
+                );
+
+                deck42.XOP.Remove();
+                Assert.IsFalse(decks.ContainsKey((OPDeckId)42));
+                Assert.AreSame(
+                    expected: settings7.XOP,
+                    actual: decks[(OPDeckId)7].DKL![OPTViewImplId.Settings]
+                );
+
+                deck7.XOP.Remove();
+                Assert.AreEqual(
+                    expected: 0,
+                    actual: decks.Count
+                );
+                Assert.AreSame(
+                    expected: Framework.Model,
+                    actual: host.XOP.Parent
+                );
+
+                // The host can receive a later request after the last visible window closes.
+                var reopened = new OPDeckImpl();
+                await reopened.Ready;
+                reopened.XOP.WithCustomAutoId<OPDeckId>(42);
+                host.AdoptDeck(reopened);
+                Assert.AreSame(
+                    expected: reopened,
+                    actual: decks[(OPDeckId)42]
+                );
+                Assert.AreSame(
+                    expected: reopened,
+                    actual: host.Deck
+                );
+
+                Framework.Model.RemoveAll();
+                Assert.AreEqual(
+                    expected: 0,
+                    actual: decks.Count
+                );
+                Assert.AreSame(
+                    expected: decks,
+                    actual: host.XOP.To<Dictionary<Enum, IOnePageDeck>>()
+                );
             }
+#endif
             #endregion S U B T E S T S
         }
+
     }
 }
