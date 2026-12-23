@@ -1,12 +1,14 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Mappable.Agent.Staged;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.WinOS.MSTest.Extensions;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Xml.Linq;
 
@@ -58,6 +60,8 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             "Ask the user for clipboard access before running these verifications; helper calls can overwrite the user's current clipboard contents.",
             "Resolve clipboard permission explicitly rather than omitting handwritten verification, removing authoring helpers, or weakening assertions.",
             "Review generated limits before accepting them as the expected baseline; never regenerate expected values merely to make a failing test pass.")]
+        [AgentSkill<IVSCodeStyleAgentSkill>(IVSCodeStyleAgentSkill.NamedAssertionArguments,
+            "Trace each setup, action and result through the Genesis subtests.")]
         [TestMethod, DoNotParallelize]        
         public async Task Test_GenesisBatteries()
         {
@@ -88,7 +92,7 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             await subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin();
             await subtest_PlainDKLUpgradesToOnePageDKLOnObjectBound();
             await subtest_DKL_CrossIndexesWinningOPID();
-            subtest_DKL_IdenticalMappingIsNotReplaced();
+            await subtest_DKL_IdenticalMappingIsNotReplaced();
             subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping();
             subtest_Brisk_AscendsPastDKLAndDistinguishesDecks();
 
@@ -97,7 +101,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
             {
                 var xba = dkl.XOP.Attribute(nameof(StdOnePageXAttributeName.opdkl)) as XBoundAttribute;
                 Assert.IsNotNull(xba);
-                Assert.AreSame(dkl, xba.Tag);
+                Assert.AreSame(
+                    expected: dkl,
+                    actual: xba.Tag
+                );
                 XElement deck =
                     dkl
                     .XOP
@@ -107,9 +114,18 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Framework
                     .Model
                     .Add(deck);
-                Assert.AreSame(xba, deck.Attribute(nameof(StdOnePageXAttributeName.opdkl)));
-                Assert.AreSame(dkl, xba.Tag);
-                Assert.AreSame(dkl, deck.To<OPDualKeyLookupImpl>());
+                Assert.AreSame(
+                    expected: xba,
+                    actual: deck.Attribute(nameof(StdOnePageXAttributeName.opdkl))
+                );
+                Assert.AreSame(
+                    expected: dkl,
+                    actual: xba.Tag
+                );
+                Assert.AreSame(
+                    expected: dkl,
+                    actual: deck.To<OPDualKeyLookupImpl>()
+                );
 
                 actual = Framework.Model.ToString();
                 if (Debugger.IsAttached) actual.ToClipboardExpected();
@@ -120,9 +136,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 </model>"
                 ;
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting DKL with OPID."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting DKL with OPID."
                 );
             }
 
@@ -143,9 +159,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting auto."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting auto."
                 );
 
                 // Second time
@@ -154,9 +170,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 
                 // Reuse expected
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting auto."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting auto."
                 );
 
 
@@ -170,9 +186,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting DKL only."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting DKL only."
                 );
 
                 deck = Framework.Model.Element(nameof(StdOnePageXElementName.deck));
@@ -208,21 +224,28 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting result to match."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting result to match."
                 );
             }
 
             void subtest_JoiningObjectsAdoptOPID()
             {
-                Assert.AreSame(dkl, deck?.To<OPDualKeyLookupImpl>());
-                Assert.IsTrue(dkl?.EnumKeys.Count == 1, "Expecting the first OPM has entered the DKL");
+                Assert.AreSame(
+                    expected: dkl,
+                    actual: deck?.To<OPDualKeyLookupImpl>()
+                );
+                Assert.IsTrue(
+                    condition: dkl?.EnumKeys.Count == 1,
+                    message: "Expecting the first OPM has entered the DKL"
+                );
 
                 XElement xop = dkl[(OPTButtonImplId)268435457];
                 Assert.IsInstanceOfType<XElement>(
-                    xop,
-                    "Expecting an XOP instance that we can add more XBA to.");
+                    value: xop,
+                    message: "Expecting an XOP instance that we can add more XBA to."
+                );
 
 
                 actual = xop.ToString();
@@ -242,9 +265,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting the edit view to self-bind before it joins the button."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting the edit view to self-bind before it joins the button."
                 );
 
                 xop
@@ -266,9 +289,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 </model>";
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting non-auto to commandeer the XOP."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting non-auto to commandeer the XOP."
                 );
             }
             void subtest_PreboundXOPJoinsFramework_ArbitratesAndDistributesOPID()
@@ -285,7 +308,10 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 xop.SetBoundAttributeValue(optb, name: "optb");
 
                 // Gabriel, you unnecessarily hand-wrote these strings;
-                Assert.AreEqual("optb", optb.GetType().ToLowerCaseNameFromUpperCaseCharacters());
+                Assert.AreEqual(
+                    expected: "optb",
+                    actual: optb.GetType().ToLowerCaseNameFromUpperCaseCharacters()
+                );
 
                 xop.SetBoundAttributeValue(optev, name: "optev");
 
@@ -297,14 +323,20 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting both objects prebound while the detached XOP still carries its auto OPID."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting both objects prebound while the detached XOP still carries its auto OPID."
                 );
 
-                Assert.IsNotNull(deck, "Expecting the established deck.");
+                Assert.IsNotNull(
+                    value: deck,
+                    message: "Expecting the established deck."
+                );
                 deck.Add(xop);
-                Assert.IsTrue(dkl?.EnumKeys.Count == 2, "Expecting the first OPM has entered the DKL");
+                Assert.IsTrue(
+                    condition: dkl?.EnumKeys.Count == 2,
+                    message: "Expecting the first OPM has entered the DKL"
+                );
 
                 actual = Framework.Model.ToString();
                 if (Debugger.IsAttached) actual.ToClipboardExpected();
@@ -319,9 +351,9 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 ;
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting the prebound XOP to adopt the declared OPID when it joins Framework."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting the prebound XOP to adopt the declared OPID when it joins Framework."
                 );
             }
             async Task subtest_XBAJoinsAttachedXOP_ArbitratesAndDistributesOPID()
@@ -338,9 +370,15 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 var xop = optb.XOP;
                 deck.Add(xop);
 
-                Assert.AreSame(deck, xop.Parent);
+                Assert.AreSame(
+                    expected: deck,
+                    actual: xop.Parent
+                );
                 Assert.IsTrue(optb.OnePageId.IsAuto());
-                Assert.AreEqual(optb.OnePageId, xop.ToOPID(out var opidBinding));
+                Assert.AreEqual(
+                    expected: optb.OnePageId,
+                    actual: xop.ToOPID(out var opidBinding)
+                );
                 Assert.IsNotNull(opidBinding);
 
                 var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
@@ -357,17 +395,32 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 </model>";
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting the incoming declaration to win on the attached XOP."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting the incoming declaration to win on the attached XOP."
                 );
 
-                Assert.AreSame(optv, (xop.Attribute(name) as XBoundAttribute)?.Tag);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, xop.ToOPID(out var winningBinding));
-                Assert.AreSame(opidBinding, winningBinding);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, optv.OnePageId);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, optb.OnePageId,
-                    "Expecting Genesis to distribute the winning OPID to the original button.");
+                Assert.AreSame(
+                    expected: optv,
+                    actual: (xop.Attribute(name) as XBoundAttribute)?.Tag
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: xop.ToOPID(out var winningBinding)
+                );
+                Assert.AreSame(
+                    expected: opidBinding,
+                    actual: winningBinding
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: optv.OnePageId
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: optb.OnePageId,
+                    message: "Expecting Genesis to distribute the winning OPID to the original button."
+                );
             }
             async Task subtest_XBAJoinsDetachedXOP_DefersIndexingUntilFrameworkJoin()
             {
@@ -385,9 +438,15 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 var originalOPID = optb.OnePageId;
 
                 Assert.IsTrue(originalOPID.IsAuto());
-                Assert.AreEqual(originalOPID, xop.ToOPID());
+                Assert.AreEqual(
+                    expected: originalOPID,
+                    actual: xop.ToOPID()
+                );
                 Assert.IsNull(xop.Parent);
-                Assert.AreEqual(0, dkl.EnumKeys.Count);
+                Assert.AreEqual(
+                    expected: 0,
+                    actual: dkl.EnumKeys.Count
+                );
 
                 var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
                 xop.SetBoundAttributeValue(
@@ -400,23 +459,44 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
 <xop opid=""[OPTViewImplId.Settings]"" optb=""[OPTButtonImpl]"" optv=""[OPTViewImpl]"" />";
 
                 Assert.AreEqual(
-                    expected.NormalizeResult(),
-                    actual.NormalizeResult(),
-                    "Expecting Genesis arbitration on the detached XOP."
+                    expected: expected.NormalizeResult(),
+                    actual: actual.NormalizeResult(),
+                    message: "Expecting Genesis arbitration on the detached XOP."
                 );
 
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, xop.ToOPID());
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, optb.OnePageId);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, optv.OnePageId);
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: xop.ToOPID()
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: optb.OnePageId
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: optv.OnePageId
+                );
                 Assert.IsNull(xop.Parent);
-                Assert.AreEqual(0, dkl.EnumKeys.Count,
-                    "Expecting indexing to wait for Framework admission.");
+                Assert.AreEqual(
+                    expected: 0,
+                    actual: dkl.EnumKeys.Count,
+                    message: "Expecting indexing to wait for Framework admission."
+                );
 
                 deck.Add(xop);
 
-                Assert.AreSame(deck, xop.Parent);
-                Assert.AreEqual(1, dkl.EnumKeys.Count);
-                Assert.AreSame(xop, dkl[OPTViewImplId.Settings]);
+                Assert.AreSame(
+                    expected: deck,
+                    actual: xop.Parent
+                );
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.EnumKeys.Count
+                );
+                Assert.AreSame(
+                    expected: xop,
+                    actual: dkl[OPTViewImplId.Settings]
+                );
                 Assert.IsFalse(dkl.TryGetValue(originalOPID, out _));
             }
             async Task subtest_PlainDKLUpgradesToOnePageDKLOnObjectBound()
@@ -438,25 +518,49 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 first.SetBoundAttributeValue(plain, name: name);
                 var binding = first.Attribute(name) as XBoundAttribute;
                 Assert.IsNotNull(binding);
-                Assert.AreNotSame(plain, binding.Tag);
+                Assert.AreNotSame(
+                    notExpected: plain,
+                    actual: binding.Tag
+                );
                 Assert.IsInstanceOfType<IOnePageDualKeyLookup>(binding.Tag);
                 var upgraded = (IOnePageDualKeyLookup)binding.Tag;
                 await upgraded.Ready;
 
-                Assert.AreEqual(2, upgraded.EnumKeys.Count);
-                Assert.AreSame(scan, upgraded[OPTViewImplId.Scan]);
-                Assert.AreSame(settings, upgraded[OPTViewImplId.Settings]);
-                Assert.AreEqual((Enum)OPTViewImplId.Scan, upgraded[scan]);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, upgraded[settings]);
+                Assert.AreEqual(
+                    expected: 2,
+                    actual: upgraded.EnumKeys.Count
+                );
+                Assert.AreSame(
+                    expected: scan,
+                    actual: upgraded[OPTViewImplId.Scan]
+                );
+                Assert.AreSame(
+                    expected: settings,
+                    actual: upgraded[OPTViewImplId.Settings]
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Scan,
+                    actual: upgraded[scan]
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: upgraded[settings]
+                );
 
                 // A fresh binding exercises ObjectBound again with a OnePage lookup.
                 var second = new XElement(nameof(StdOnePageXElementName.deck));
                 second.SetBoundAttributeValue(upgraded, name: name);
                 var retained = second.Attribute(name) as XBoundAttribute;
                 Assert.IsNotNull(retained);
-                Assert.AreSame(upgraded, retained.Tag,
-                    "Expecting an existing OnePage lookup to be retained by reference.");
-                Assert.AreSame(upgraded, binding.Tag);
+                Assert.AreSame(
+                    expected: upgraded,
+                    actual: retained.Tag,
+                    message: "Expecting an existing OnePage lookup to be retained by reference."
+                );
+                Assert.AreSame(
+                    expected: upgraded,
+                    actual: binding.Tag
+                );
             }
 
             async Task subtest_DKL_CrossIndexesWinningOPID()
@@ -475,25 +579,160 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                 Assert.IsTrue(originalOPID.IsAuto());
                 deck.Add(xop);
 
-                Assert.AreSame(xop, dkl[originalOPID]);
-                Assert.AreEqual(originalOPID, dkl[xop]);
-                Assert.AreEqual(1, dkl.Count);
-                Assert.AreEqual(1, dkl.EnumKeys.Count);
+                Assert.AreSame(
+                    expected: xop,
+                    actual: dkl[originalOPID]
+                );
+                Assert.AreEqual(
+                    expected: originalOPID,
+                    actual: dkl[xop]
+                );
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.Count
+                );
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.EnumKeys.Count
+                );
 
                 var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
                 xop.SetBoundAttributeValue(
                     optv,
                     name: optv.GetType().ToLowerCaseNameFromUpperCaseCharacters());
 
-                Assert.AreSame(xop, dkl[OPTViewImplId.Settings]);
-                Assert.AreEqual((Enum)OPTViewImplId.Settings, dkl[xop]);
-                Assert.IsFalse(dkl.TryGetValue(originalOPID, out _),
-                    "Expecting the superseded automatic OPID to be retired.");
-                Assert.AreEqual(1, dkl.Count);
-                Assert.AreEqual(1, dkl.EnumKeys.Count);
+                Assert.AreSame(
+                    expected: xop,
+                    actual: dkl[OPTViewImplId.Settings]
+                );
+                Assert.AreEqual(
+                    expected: (Enum)OPTViewImplId.Settings,
+                    actual: dkl[xop]
+                );
+                Assert.IsFalse(
+                    condition: dkl.TryGetValue(originalOPID, out _),
+                    message: "Expecting the superseded automatic OPID to be retired."
+                );
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.Count
+                );
+                Assert.AreEqual(
+                    expected: 1,
+                    actual: dkl.EnumKeys.Count
+                );
             }
-            void subtest_DKL_IdenticalMappingIsNotReplaced()
+            async Task subtest_DKL_IdenticalMappingIsNotReplaced()
             {
+                Framework.Model.RemoveAll();
+                te.ResetEpoch();
+
+                dkl = new OPDualKeyLookupImpl();
+                await dkl.Ready;
+                subtest_SetupDKL();
+                deck = dkl.XOP;
+
+                var optb = new OPTButtonImpl { OnePageId = OPTViewImplId.Settings };
+                var xop = optb.XOP;
+                var opid = optb.OnePageId;
+                var originalBinding = xop.Attribute(nameof(StdOnePageXAttributeName.opid));
+                Assert.IsNotNull(originalBinding);
+
+                int modifications = 0;
+                var changes = new List<NotifyCollectionChangedAction>();
+
+                using (this.WithOnDispose(
+                    onInit: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping += onBeforeModifyMapping;
+                        dkl.CollectionChanged += onCollectionChanged;
+                    },
+                    onDispose: (sender, e) =>
+                    {
+                        dkl.BeforeModifyMapping -= onBeforeModifyMapping;
+                        dkl.CollectionChanged -= onCollectionChanged;
+                    }))
+                {
+                    // Establish the mapping with both observers in place.
+                    deck.Add(xop);
+
+                    Assert.AreEqual(
+                        expected: 1,
+                        actual: changes.Count,
+                        message: "Expecting the initial mapping to be added."
+                    );
+                    Assert.AreEqual(
+                        expected: NotifyCollectionChangedAction.Add,
+                        actual: changes[0]
+                    );
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: modifications
+                    );
+                    Assert.AreSame(
+                        expected: xop,
+                        actual: dkl[opid]
+                    );
+
+                    // A second participant declares the same identity.
+                    var optv = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                    var name = optv.GetType().ToLowerCaseNameFromUpperCaseCharacters();
+                    xop.SetBoundAttributeValue(optv, name: name);
+
+                    actual = xop.ToString();
+                    if (Debugger.IsAttached) actual.ToClipboardExpected();
+                    expected = @"
+<xop opid=""[OPTViewImplId.Settings]"" optb=""[OPTButtonImpl]"" optv=""[OPTViewImpl]"" />";
+
+                    Assert.AreEqual(
+                        expected: expected.NormalizeResult(),
+                        actual: actual.NormalizeResult(),
+                        message: "Expecting both participants on the original XOP."
+                    );
+                    Assert.AreSame(
+                        expected: optv,
+                        actual: (xop.Attribute(name) as XBoundAttribute)?.Tag
+                    );
+
+                    // The original mapping must survive without replacement.
+                    Assert.AreEqual(
+                        expected: 0,
+                        actual: modifications,
+                        message: "An identical mapping must not request replacement."
+                    );
+                    Assert.AreEqual(
+                        expected: 1,
+                        actual: changes.Count,
+                        message: "The initial addition must remain the only mutation."
+                    );
+
+                    Assert.AreSame(
+                        expected: originalBinding,
+                        actual: xop.Attribute(nameof(StdOnePageXAttributeName.opid))
+                    );
+                    Assert.AreSame(
+                        expected: xop,
+                        actual: dkl[opid]
+                    );
+                    Assert.AreEqual(
+                        expected: opid,
+                        actual: dkl[xop]
+                    );
+                    Assert.AreEqual(
+                        expected: 1,
+                        actual: dkl.Count
+                    );
+                    Assert.AreEqual(
+                        expected: 1,
+                        actual: dkl.EnumKeys.Count
+                    );
+                }
+
+                void onBeforeModifyMapping(object? sender, BeforeModifyMappingCancelEventArgs e)
+                    => modifications++;
+
+                void onCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+                    => changes.Add(e.Action);
             }
             void subtest_DualKeyLookupIgnore_PreservesOPIDWithoutDKLMapping()
             {
