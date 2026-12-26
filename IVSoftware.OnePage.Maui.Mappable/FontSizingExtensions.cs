@@ -30,13 +30,17 @@ public static partial class Extensions
             (!double.IsFinite(maximum) || maximum < minimumFontSize))
             throw new ArgumentOutOfRangeException(nameof(maximumFontSize));
 
+        // A queued fit can outlive the window while the button still has a handler.
+        if (button.Dispatcher.IsDispatchRequired ||
+            button.Window?.Handler is null || !button.IsLoaded ||
+            button.Handler?.MauiContext is not { } context)
+            return false;
+
         var padding = button.Padding;
         var border = Math.Max(0, button.BorderWidth) * 2;
         var width = button.Width - padding.Left - padding.Right - border;
         var height = button.Height - padding.Top - padding.Bottom - border;
-        if (button.Dispatcher.IsDispatchRequired ||
-            button.Handler?.MauiContext is not { } context ||
-            string.IsNullOrWhiteSpace(button.Text) ||
+        if (string.IsNullOrWhiteSpace(button.Text) ||
             !double.IsFinite(width) || width <= 0 ||
             !double.IsFinite(height) || height <= 0)
             return false;
