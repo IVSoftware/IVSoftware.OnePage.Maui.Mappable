@@ -6,7 +6,7 @@ using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
-using IVSoftware.OnePage.Portable.Mappable.Agent.Staged;
+using IVSoftware.OnePage.Portable.Mappable.Agent;
 using IVSoftware.OnePage.Portable.Mappable.Collections;
 using IVSoftware.OnePage.Portable.Mappable.MSTest.TestFixtures;
 using IVSoftware.Portable.Disposable;
