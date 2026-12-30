@@ -7,19 +7,14 @@ namespace IVSoftware.OnePage.Maui.Mappable;
 public partial class OPTabManager : IOnePageTabManager
 {
     /// <summary>
-    /// Creates and selects a tab on the portable manager.
-    /// </summary>
-    public int CreateTab() => PortableContext.CreateTab();
-
-    /// <summary>
     /// Reports the selected index, or -1 before the first creation.
     /// </summary>
     public int ActiveTab => PortableContext.ActiveTab;
 
     /// <summary>
-    /// Requests selection without replacing the tab's retained state.
+    /// Selects a tab or creates one when the index is outside the retained range.
     /// </summary>
-    public int ActivateTab(uint index) => PortableContext.ActivateTab(index);
+    public int ActivateTab(uint index = 0) => PortableContext.ActivateTab(index);
 
     /// <summary>
     /// Shares the portable manager's live lookup scopes.
