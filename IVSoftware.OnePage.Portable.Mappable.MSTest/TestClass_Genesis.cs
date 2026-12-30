@@ -877,104 +877,31 @@ namespace IVSoftware.OnePage.Portable.Mappable.MSTest
                     => changes.Add(e.Action);
             }
 #if false && ABSTRACT
-            A SasQuatch DeckHost can serve several UI instances over shared data.
-            Each window has a deck. An OPID is a key, never a position in the model.
-            The host binds one dictionary to its XOP. The final Settings lookup
-            belongs to the selected deck's DKL. No global Brisk path is required.
+            The canonical tab manager retains a separate lookup for each UI instance.
 #endif
 #if DECK_HOST_SOURCE
             async Task subtest_DeckHost_DistinguishesDeckScopedSettings()
             {
-                Framework.Model.RemoveAll();
-                te.ResetEpoch();
-                var host = new OPDeckHostImpl();
-                var deck42 = new OPDeckImpl();
-                var deck7 = new OPDeckImpl();
-                await Task.WhenAll(host.Ready, deck42.Ready, deck7.Ready);
+                var tabs = Framework.Tabs;
+                var previous = tabs.ActiveTab;
+                try
+                {
+                    var first = tabs.ActivateTab(uint.MaxValue);
+                    var deck42 = new OPDeckImpl();
+                    deck42.XOP.WithCustomAutoId<OPDeckId>(42);
+                    var settings42 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                    var second = tabs.ActivateTab(uint.MaxValue);
+                    var deck7 = new OPDeckImpl();
+                    deck7.XOP.WithCustomAutoId<OPDeckId>(7);
+                    var settings7 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
+                    await Task.WhenAll(deck42.Ready, deck7.Ready, settings42.Ready, settings7.Ready);
 
-                var decks = host.XOP.To<Dictionary<Enum, IOnePageDeck>>();
-                Assert.IsNotNull(decks);
-                Assert.AreSame(
-                    expected: host.Decks,
-                    actual: decks
-                );
-
-                deck42.XOP.WithCustomAutoId<OPDeckId>(42);
-                deck7.XOP.WithCustomAutoId<OPDeckId>(7);
-                host.AdoptDeck(deck42);
-                Framework.Model.Add(host.XOP);
-                host.XOP.Add(deck7.XOP);
-                Assert.AreSame(
-                    expected: deck42,
-                    actual: host.Deck
-                );
-                Assert.AreEqual(
-                    expected: 2,
-                    actual: decks.Count
-                );
-                Assert.AreSame(
-                    expected: deck42,
-                    actual: decks[(OPDeckId)42]
-                );
-                Assert.AreSame(
-                    expected: deck7,
-                    actual: decks[(OPDeckId)7]
-                );
-
-                var settings42 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
-                var settings7 = new OPTViewImpl { OnePageId = OPTViewImplId.Settings };
-                await Task.WhenAll(settings42.Ready, settings7.Ready);
-                deck42.XOP.Add(settings42.XOP);
-                deck7.XOP.Add(settings7.XOP);
-                Assert.AreSame(
-                    expected: settings42.XOP,
-                    actual: decks[(OPDeckId)42].DKL![OPTViewImplId.Settings]
-                );
-                Assert.AreSame(
-                    expected: settings7.XOP,
-                    actual: decks[(OPDeckId)7].DKL![OPTViewImplId.Settings]
-                );
-
-                deck42.XOP.Remove();
-                Assert.IsFalse(decks.ContainsKey((OPDeckId)42));
-                Assert.AreSame(
-                    expected: settings7.XOP,
-                    actual: decks[(OPDeckId)7].DKL![OPTViewImplId.Settings]
-                );
-
-                deck7.XOP.Remove();
-                Assert.AreEqual(
-                    expected: 0,
-                    actual: decks.Count
-                );
-                Assert.AreSame(
-                    expected: Framework.Model,
-                    actual: host.XOP.Parent
-                );
-
-                // The host can receive a later request after the last visible window closes.
-                var reopened = new OPDeckImpl();
-                await reopened.Ready;
-                reopened.XOP.WithCustomAutoId<OPDeckId>(42);
-                host.AdoptDeck(reopened);
-                Assert.AreSame(
-                    expected: reopened,
-                    actual: decks[(OPDeckId)42]
-                );
-                Assert.AreSame(
-                    expected: reopened,
-                    actual: host.Deck
-                );
-
-                Framework.Model.RemoveAll();
-                Assert.AreEqual(
-                    expected: 0,
-                    actual: decks.Count
-                );
-                Assert.AreSame(
-                    expected: decks,
-                    actual: host.XOP.To<Dictionary<Enum, IOnePageDeck>>()
-                );
+                    Assert.AreSame(tabs.Tab[first], deck42.XOP);
+                    Assert.AreSame(tabs.Tab[second], deck7.XOP);
+                    Assert.AreSame(settings42.XOP, tabs.Decks[(OPDeckId)42].DKL![OPTViewImplId.Settings]);
+                    Assert.AreSame(settings7.XOP, tabs.Decks[(OPDeckId)7].DKL![OPTViewImplId.Settings]);
+                }
+                finally { tabs.ActivateTab((uint)previous); }
             }
 #endif
             #endregion S U B T E S T S

@@ -13,8 +13,6 @@
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
 
-    <op:OPDeckHost
-        x:Name="DeckHost">
         <Grid
             Padding="32,28"
             RowDefinitions="Auto,*,Auto, Auto"
@@ -73,5 +71,4 @@
                 HeightRequest="40"
                 Configuration="{x:Type op:AddEditDeleteMore}"/>
         </Grid>
-    </op:OPDeckHost>
 </ContentPage>

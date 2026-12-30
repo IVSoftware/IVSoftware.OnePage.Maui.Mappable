@@ -18,7 +18,7 @@ public static class ModelAttachment
             if (view is not IOnePageMappable mapped) return;
             if (mapped.PortableContext is not IOnePageMappable component) return;
             // A cancelled host must remain detached when its native view loads.
-            if (component is IVSoftware.OnePage.Portable.Interface.Deck.IOnePageDeckHost) return;
+            if (component is IVSoftware.OnePage.Portable.Interface.Deck.IOnePageTabPresentation) return;
             if (component.XOP.Parent is not null) return;
 
             for (var parent = view.Parent; parent is not null; parent = parent.Parent)

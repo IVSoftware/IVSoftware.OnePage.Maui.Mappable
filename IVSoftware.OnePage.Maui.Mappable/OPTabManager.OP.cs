@@ -20,15 +20,6 @@ namespace IVSoftware.OnePage.Maui.Mappable;
 public partial class OPTabManager : View, IOnePagePlatformContext
 {
     /// <summary>
-    /// Creates the portable peer around this platform endpoint.
-    /// </summary>
-    public OPTabManager()
-    {
-        Framework.FrameworkEventRaised += OnFrameworkEvent;
-        PortableContext = new OPTabManagerImpl(this);
-    }
-
-    /// <summary>
     /// Retains the supplied portable peer.
     /// </summary>
     public OPTabManager(IOnePagePortableContext portable)
