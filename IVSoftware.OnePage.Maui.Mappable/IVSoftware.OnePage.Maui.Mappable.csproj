@@ -140,6 +140,11 @@
 		<DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
 	</PropertyGroup>
 
+	<!-- The pinned packages predate IOnePageTabManager. Remove this exclusion after cutover. -->
+	<ItemGroup Condition="'$(Configuration)' != 'Debug'">
+		<Compile Remove="OPTabManager.cs;OPTabManager.OP.cs" />
+	</ItemGroup>
+
 	<ItemGroup
 		Condition="'$(Configuration)' == 'Debug'">
 		<ProjectReference
